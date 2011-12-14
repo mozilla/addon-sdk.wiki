@@ -25,8 +25,8 @@ Exports `promptFileOpenPicker` function for a file picker prompt
 
 ## Web APIs ##
 
- [Add APIs to web content](https://github.com/mozilla/f1/blob/develop/extensions/firefox-share/src/modules/injector.js)
- (ie: extending the navigator object), from Mozilla F1 
+- [Add APIs to web content](https://github.com/mozilla/f1/blob/develop/extensions/firefox-share/src/modules/injector.js)
+  (ie: extending the navigator object), from Mozilla F1 
 
 ## Browser Internals ##
 
