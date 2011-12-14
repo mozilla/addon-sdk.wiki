@@ -1,4 +1,4 @@
-This page lists some community-developed libraries / modules not included in the SDK. Feel free to link yours to share with a community!
+This page lists some community-developed libraries / modules not included in the SDK. Feel free to link yours to share with the community!
 
 ## Browser UI ##
 
