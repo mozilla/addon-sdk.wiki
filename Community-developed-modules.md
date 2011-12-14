@@ -20,6 +20,8 @@ Exports `promptFileOpenPicker` function for a file picker prompt
   Allows one to compile user scripts (used by Scriptish and Greasemonkey) with their add-on, or package.
 - [Sys tray](https://github.com/ochameau/jetintray) by [@ochameau]
   Jetpack library to create system tray.
+- [Chrome-mod](https://github.com/ochameau/tree-tabs/blob/master/lib/chrome-mod.js) by [@ochameau].
+  Like page-mod, but for chrome documents. Allows modifying browser UI with a chrome script.
 
 ## Web APIs ##
 
