@@ -1,0 +1,109 @@
+This page lists some community-developed libraries / modules not included in the SDK. Feel free to link yours to share with a community!
+
+## Browser UI ##
+
+- [Prompts](gitorious.org/addon-sdk/bugzilla-triage-scripts/blobs/master/lib/prompts.js) by [@Mcepl].
+Exports `promptFileOpenPicker` function for a file picker prompt
+- [set new-tab page content](https://raw.github.com/gist/737796/bda263a7742364bfe2e829a68d174c81f5d8ec67/newtab.js) by [@autonome]
+- [module for interacting with Panorama](https://bugzilla.mozilla.org/show_bug.cgi?id=615590) by [@Mitcho]
+  _work in progress_
+- [Badged Widgets](http://autonome.wordpress.com/2011/03/27/badged-widgets-with-the-firefox-4-add-on-sdk/) by [@autonome]
+- [awesomebar](http://autonome.wordpress.com/2011/06/08/extensibly-awesome/) by [@autonome]
+- [awesomebar](https://github.com/erikvold/awesomebar-jplib) by [@erikvold]
+- [Toolbar Buttons](https://github.com/erikvold/toolbarbutton-jplib) by [@erikvold].
+  Allows one to add normal buttons to toolbars, instead of widgets.
+- [Menuitems](https://github.com/voldsoftware/menuitems-jplib) by [@erikvold].
+  Allows one to easily add menu items to the main menus like 'File', 'Edit', 'Tools', etc.. 
+- [XUL Hotkeys](https://github.com/erikvold/xulkeys-jplib) by [@erikvold].
+  Allows one to easily create XUL `<key>` elements.
+- [User Scripts](https://github.com/scriptish/userscripts-jetpack-package) by [@erikvold].
+  Allows one to compile user scripts (used by Scriptish and Greasemonkey) with their add-on, or package.
+- [Sys tray](https://github.com/ochameau/jetintray) by [@ochameau]
+  Jetpack library to create system tray.
+
+## Web APIs ##
+
+ [Add APIs to web content](https://github.com/mozilla/f1/blob/develop/extensions/firefox-share/src/modules/injector.js)
+ (ie: extending the navigator object), from Mozilla F1 
+
+## Browser Internals ##
+
+- [Awesomebar Search](https://gist.github.com/669262) by [@autonome]
+  Query the datasource that powers the Firefox awesomebar.
+- [Places Query Module](https://github.com/autonome/Jetpack-Modules/blob/master/places.js) by [@autonome] and [@mak77]
+  Query your bookmarks and history, with a fantastical set of options
+- [Browser Commands](https://gist.github.com/709681) by [@autonome]
+  search for and execute browser commands (eg: reload, zoom, bookmark page, open URL).
+- [Define custom URI protocols](http://hg.mozilla.org/users/avarma_mozilla.com/atul-packages/file/793c25db8523/packages/cuddlefish-lab/lib/cuddlefish-lab.js) by [@toolness]
+- [Define custom URI protocols](https://github.com/Gozala/jetpack-protocol) by [@gozala]
+  Supports async protocol handlers.
+- [Sync for Panorama](https://github.com/ttaubert/sync-for-panorama) by [@ttaubert]
+  show synchronized devices as dedicated groups in Panorama
+- [UserStyles](https://github.com/erikvold/userstyles-jplib) by [@erikvold]
+  Allows one to add CSS to any page, including chrome URIs with user styles
+  (used by [Stylish](https://addons.mozilla.org/en-US/firefox/addon/stylish/)) that they can include with their
+  add-on or package. 
+- [IO](https://github.com/Gozala/jetpack-io) by [@gozala]
+  NodeJS style IO for jetpack.
+- [subprocesses](https://github.com/ochameau/jetpack-subprocess) by [@ochameau]
+  API to spawn and kill child processes and manipulate their stdin/out.
+- [moz-js](https://github.com/ochameau/moz-js) by [@ochameau]
+  Collection of low level APIs mimicking Node.js APIs.
+
+## Async JavaScript APIs ##
+
+- [Actors](https://github.com/Gozala/actor) by [@gozala]
+  Generators based implementation of scala like Actor's for writing calbackless async code.
+- [Q](https://github.com/Gozala/q) by [@kriskowal] _port to SDK by [@gozala]_
+  Library for working with promises.
+- [meta-promise](https://github.com/Gozala/meta-promise) by [@gozala]
+  Experimental implementation of promises on top of
+  [ES Harmony Proxies](http://wiki.ecmascript.org/doku.php?id=harmony:proxies)
+
+## Storage/persistence ##
+
+- [sqlite-jetpack](https://bitbucket.org/julianceballos/sqlite-jetpack/) by [@julianceballos]
+
+## Dev tools ##
+
+- [repl](https://github.com/Gozala/jep4repl) by [@gozala] 
+  Telnet based [REPL](http://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop) for jetpack
+- [Jetpack runner](https://github.com/ochameau/jetpack-runner) by [@ochameau]
+  Jetpack application/extension runner, JS based alternative to `cfx`.
+- [graphquire](https://github.com/Gozala/graphquire) by [@gozala]
+  Dependency management (node.js based) tool for installing third party dependencies.
+
+## Miscellaneous ##
+
+- [QR code utilities](https://bitbucket.org/peregrino/jetpack-packages/src/tip/packages/selection-qr-panels/) by [@peregrinogris]
+- [Module for choosing and loading an external editor](https://gist.github.com/723173) by [@autonome]
+  Ported from the Ubiquity add-on.
+- [Socket API](https://github.com/Gozala/jetpack-net) by [@gozala]
+  implements nodejs's [Socket API](http://nodejs.org/docs/v0.4.0/api/net.html#net.Socket)
+- [Smarter console](https://gist.github.com/1002838) by [@ongaeshi]
+  `console.log` that pretty-prints objects (for details see [blog post](http://d.hatena.ne.jp/tuto0621/20110606/1307372130))
+- [Localization (l10n)](https://github.com/erikvold/l10n-jplib) by [@erikvold]
+  Allows one to localize their add-on until a better method is introduced. 
+- [Alien FX LED lights manipulation](https://github.com/ochameau/jetalienfx) by [@ochameau]
+  Alien FX library for LED lights manipulation on Alienware laptops.
+
+## Wanted ##
+
+- [DirectoryWatcher](#)
+  Polls a directory, notifies listeners of events like file added, deleted, changed, etc.
+- [IndexDB interface](#)
+  Provides a discrete module for storing and accessing data in IndexDB, with tests!  
+
+[@Mcepl]:https://gitorious.org/~mcepl "Matěj Cepl"
+[@autonome]:https://github.com/autonome/ "Dietrich Ayala"
+[@Mitcho]:https://github.com/mitcho
+[@erikvold]:https://github.com/erikvold "Erik Vold"
+[@ttaubert]:https://github.com/ttaubert/ "Tim Taubert"
+[@toolness]:https://github.com/toolness "Atul Varma"
+[@gozala]:https://github.com/Gozala "Irakli Gozalishvili"
+[@kriskowal]:https://github.com/kriskowal "Kris Kowal"
+[@peregrinogris]:https://github.com/peregrinogris "Hernán Colmeiro"
+[@ongaeshi]:https://github.com/ongaeshi
+[@mak77]:#mak77
+[@julianceballos]:https://bitbucket.org/julianceballos "Julián Ceballos"
+[@ochameau]:https://github.com/ochameau "Alexandre Poirot"
