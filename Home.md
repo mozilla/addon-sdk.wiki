@@ -2,4 +2,4 @@ Welcome to the Jetpack Project! Jetpack's mission is to make it easy to create a
 
 ## Developing Add-ons with the SDK ##
 
-- [Community developed modules](Community-developed-modules)
+- [Community developed modules](wiki/Community-developed-modules)
