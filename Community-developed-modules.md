@@ -9,12 +9,12 @@ Exports `promptFileOpenPicker` function for a file picker prompt
   _work in progress_
 - [Badged Widgets](http://autonome.wordpress.com/2011/03/27/badged-widgets-with-the-firefox-4-add-on-sdk/) by [@autonome]
 - [awesomebar](http://autonome.wordpress.com/2011/06/08/extensibly-awesome/) by [@autonome]
-- [awesomebar](https://github.com/erikvold/awesomebar-jplib) by [@erikvold]
-- [Toolbar Buttons](https://github.com/erikvold/toolbarbutton-jplib) by [@erikvold].
+- [awesomebar](https://github.com/voldsoftware/awesomebar-jplib) by [@erikvold]
+- [Toolbar Buttons](https://github.com/voldsoftware/toolbarbutton-jplib) by [@erikvold].
   Allows one to add normal buttons to toolbars, instead of widgets.
 - [Menuitems](https://github.com/voldsoftware/menuitems-jplib) by [@erikvold].
   Allows one to easily add menu items to the main menus like 'File', 'Edit', 'Tools', etc.. 
-- [XUL Hotkeys](https://github.com/erikvold/xulkeys-jplib) by [@erikvold].
+- [XUL Hotkeys](https://github.com/voldsoftware/xulkeys-jplib) by [@erikvold].
   Allows one to easily create XUL `<key>` elements.
 - [User Scripts](https://github.com/scriptish/userscripts-jetpack-package) by [@erikvold].
   Allows one to compile user scripts (used by Scriptish and Greasemonkey) with their add-on, or package.
@@ -41,7 +41,7 @@ Exports `promptFileOpenPicker` function for a file picker prompt
   Supports async protocol handlers.
 - [Sync for Panorama](https://github.com/ttaubert/sync-for-panorama) by [@ttaubert]
   show synchronized devices as dedicated groups in Panorama
-- [UserStyles](https://github.com/erikvold/userstyles-jplib) by [@erikvold]
+- [UserStyles](https://github.com/voldsoftware/userstyles-jplib) by [@erikvold]
   Allows one to add CSS to any page, including chrome URIs with user styles
   (used by [Stylish](https://addons.mozilla.org/en-US/firefox/addon/stylish/)) that they can include with their
   add-on or package. 
@@ -84,7 +84,7 @@ Exports `promptFileOpenPicker` function for a file picker prompt
   implements nodejs's [Socket API](http://nodejs.org/docs/v0.4.0/api/net.html#net.Socket)
 - [Smarter console](https://gist.github.com/1002838) by [@ongaeshi]
   `console.log` that pretty-prints objects (for details see [blog post](http://d.hatena.ne.jp/tuto0621/20110606/1307372130))
-- [Localization (l10n)](https://github.com/erikvold/l10n-jplib) by [@erikvold]
+- [Localization (l10n)](https://github.com/voldsoftware/l10n-jplib) by [@erikvold]
   Allows one to localize their add-on until a better method is introduced. 
 - [Alien FX LED lights manipulation](https://github.com/ochameau/jetalienfx) by [@ochameau]
   Alien FX library for LED lights manipulation on Alienware laptops.
