@@ -4,7 +4,7 @@ This page lists some community-developed libraries / modules not included in the
 
 - [Prompts](gitorious.org/addon-sdk/bugzilla-triage-scripts/blobs/master/lib/prompts.js) by [@Mcepl].
 Exports `promptFileOpenPicker` function for a file picker prompt
-- [set new-tab page content](https://raw.github.com/gist/737796/bda263a7742364bfe2e829a68d174c81f5d8ec67/newtab.js) by [@autonome]
+- [set new-tab page content](https://github.com/autonome/Jetpack-Modules/blob/master/newtab.js) by [@autonome]
 - [module for interacting with Panorama](https://bugzilla.mozilla.org/show_bug.cgi?id=615590) by [@Mitcho]
   _work in progress_
 - [Badged Widgets](http://autonome.wordpress.com/2011/03/27/badged-widgets-with-the-firefox-4-add-on-sdk/) by [@autonome]
