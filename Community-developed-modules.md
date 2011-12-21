@@ -2,7 +2,7 @@ This page lists some community-developed libraries / modules not included in the
 
 ## Browser UI ##
 
-- [Prompts](gitorious.org/addon-sdk/bugzilla-triage-scripts/blobs/master/lib/prompts.js) by [@Mcepl].
+- [Prompts](http://gitorious.org/addon-sdk/bugzilla-triage-scripts/blobs/master/lib/prompts.js) by [@Mcepl].
 Exports `promptFileOpenPicker` function for a file picker prompt
 - [set new-tab page content](https://github.com/autonome/Jetpack-Modules/blob/master/newtab.js) by [@autonome]
 - [module for interacting with Panorama](https://bugzilla.mozilla.org/show_bug.cgi?id=615590) by [@Mitcho]
