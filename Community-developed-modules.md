@@ -22,7 +22,7 @@ Exports `promptFileOpenPicker` function for a file picker prompt
   Jetpack library to create system tray.
 - [Chrome-mod](https://github.com/ochameau/tree-tabs/blob/master/lib/chrome-mod.js) by [@ochameau].
   Like page-mod, but for chrome documents. Allows modifying browser UI with a chrome script.
-- [Addon Provider](https://github.com/erikvold/addonprovider-jplib) by [erikvold].
+- [Addon Provider](https://github.com/erikvold/addonprovider-jplib) by [@erikvold].
   Allows one to easily extend the Extension Manager with a new addon type.
 
 ## Web APIs ##
