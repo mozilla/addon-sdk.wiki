@@ -11,19 +11,19 @@ Exports `promptFileOpenPicker` function for a file picker prompt
 - [awesomebar](http://autonome.wordpress.com/2011/06/08/extensibly-awesome/) by [@autonome]
 - [awesomebar](https://github.com/voldsoftware/awesomebar-jplib) by [@erikvold]
 - [Toolbar Buttons](https://github.com/voldsoftware/toolbarbutton-jplib) by [@erikvold].
-  Allows one to add normal buttons to toolbars, instead of widgets.
+  Adds buttons (ie: `toolbarbutton`) to toolbars, instead of widgets.
 - [Menuitems](https://github.com/voldsoftware/menuitems-jplib) by [@erikvold].
-  Allows one to easily add menu items to the main menus like 'File', 'Edit', 'Tools', etc.. 
+  Adds menu items to the main menus like 'File', 'Edit', 'Tools', etc.. 
 - [XUL Hotkeys](https://github.com/voldsoftware/xulkeys-jplib) by [@erikvold].
-  Allows one to easily create XUL `<key>` elements.
+  Creates XUL `<key>` elements.
 - [User Scripts](https://github.com/scriptish/userscripts-jetpack-package) by [@erikvold].
-  Allows one to compile user scripts (used by Scriptish and Greasemonkey) with their add-on, or package.
+  Runs user scripts (used by Scriptish and Greasemonkey).
 - [Sys tray](https://github.com/ochameau/jetintray) by [@ochameau]
   Jetpack library to create system tray.
 - [Chrome-mod](https://github.com/ochameau/tree-tabs/blob/master/lib/chrome-mod.js) by [@ochameau].
   Like page-mod, but for chrome documents. Allows modifying browser UI with a chrome script.
 - [Addon Provider](https://github.com/erikvold/addonprovider-jplib) by [@erikvold].
-  Allows one to easily extend the Extension Manager with a new addon type.
+  Extends the Extension Manager with a new addon type.
 
 ## Web APIs ##
 
@@ -44,9 +44,8 @@ Exports `promptFileOpenPicker` function for a file picker prompt
 - [Sync for Panorama](https://github.com/ttaubert/sync-for-panorama) by [@ttaubert]
   show synchronized devices as dedicated groups in Panorama
 - [UserStyles](https://github.com/voldsoftware/userstyles-jplib) by [@erikvold]
-  Allows one to add CSS to any page, including chrome URIs with user styles
-  (used by [Stylish](https://addons.mozilla.org/en-US/firefox/addon/stylish/)) that they can include with their
-  add-on or package. 
+  Add CSS to any page, including chrome URIs with user styles
+  (used by [Stylish](https://addons.mozilla.org/en-US/firefox/addon/stylish/)). 
 - [IO](https://github.com/Gozala/jetpack-io) by [@gozala]
   NodeJS style IO for jetpack.
 - [subprocesses](https://github.com/ochameau/jetpack-subprocess) by [@ochameau]
@@ -87,7 +86,7 @@ Exports `promptFileOpenPicker` function for a file picker prompt
 - [Smarter console](https://gist.github.com/1002838) by [@ongaeshi]
   `console.log` that pretty-prints objects (for details see [blog post](http://d.hatena.ne.jp/tuto0621/20110606/1307372130))
 - [Localization (l10n)](https://github.com/voldsoftware/l10n-jplib) by [@erikvold]
-  Allows one to localize their add-on until a better method is introduced. 
+  Simple localization for add-ons, until a better method is introduced. 
 - [Alien FX LED lights manipulation](https://github.com/ochameau/jetalienfx) by [@ochameau]
   Alien FX library for LED lights manipulation on Alienware laptops.
 
