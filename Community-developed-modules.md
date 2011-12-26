@@ -92,9 +92,9 @@ Exports `promptFileOpenPicker` function for a file picker prompt
 
 ## Wanted ##
 
-- [DirectoryWatcher](#)
+- **DirectoryWatcher**
   Polls a directory, notifies listeners of events like file added, deleted, changed, etc.
-- [IndexDB interface](#)
+- **IndexDB interface**
   Provides a discrete module for storing and accessing data in IndexDB, with tests!  
 
 [@Mcepl]:https://gitorious.org/~mcepl "Matěj Cepl"
