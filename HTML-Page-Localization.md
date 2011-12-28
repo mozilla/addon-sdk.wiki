@@ -10,7 +10,7 @@ The Mozilla platform supports the localization of XUL documents and XHTML pages 
 
 ### Static Localization ###
 
-For localization of static text in pages, we implement a localization processor via a stream converter that parses addon pages and replaces property references (i.e. references to locale-specific text strings in .properties files) with their localized text referents while the pages are being loaded. Property references are property keys delimited by dollar-sign-prefixed curly braces (`${key}`), and their referents are stored in the same .properties files that support localization of addon main programs.
+For localization of static text in pages, we integrate a localization processor into the addon:// protocol handler, which is being implemented as part of the Add-on Pages API in [bug 644595](https://bugzilla.mozilla.org/show_bug.cgi?id=644595). The localization processor parses those pages while they are being loaded and replaces property references (i.e. references to locale-specific text strings in .properties files) with their localized text referents. Property references are property keys delimited by dollar-sign-prefixed curly braces (`${key}`), and their referents are stored in the same .properties files that support localization of addon main programs.
 
 *[Alternative delimiter styles under consideration: mustaches (`{{key}}`), character entities (`&key;`); one consideration is avoiding conflicts with client-side template processors like jQuery Templates and mustache.js].*
 
@@ -41,7 +41,7 @@ The page would be processed to:
       </body>
     </html>
 
-The localization processor operates on addon pages loaded via addon:// URLs, which are being implemented as part of the Add-on Pages API in [bug 644595](https://bugzilla.mozilla.org/show_bug.cgi?id=644595). It contextually escapes the text it inserts into the page using something like the approach described in [Using type inference to make web templates robust against XSS](http://js-quasis-libraries-and-repl.googlecode.com/svn/trunk/safetemplate.html).
+The locale processor's parser is context-aware and escapes the text it inserts into the page using something like the approach described in [Using type inference to make web templates robust against XSS](http://js-quasis-libraries-and-repl.googlecode.com/svn/trunk/safetemplate.html).
 
 ### Dynamic Localization ###
 
@@ -88,8 +88,6 @@ Would display an alert dialog with the text:
 * https://jetpack.etherpad.mozilla.org/localization-picture
 * https://jetpack.etherpad.mozilla.org/localization
 * https://wiki.mozilla.org/Features/Jetpack/Add-on_SDK_Localization_API_and_Service
-* http://mxr.mozilla.org/mozilla-central/source/netwerk/base/public/nsIContentSniffer.idl
-* http://mxr.mozilla.org/mozilla-central/source/netwerk/streamconv/public/nsIStreamConverter.idl
 * http://code.google.com/chrome/extensions/i18n.html
 * http://api.jquery.com/category/plugins/templates/
 * https://github.com/janl/mustache.js
