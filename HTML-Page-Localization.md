@@ -45,6 +45,8 @@ The page would be processed to:
 
 The locale processor's parser is context-aware and escapes the text it inserts into the page using something like the approach described in [Using type inference to make web templates robust against XSS](http://js-quasis-libraries-and-repl.googlecode.com/svn/trunk/safetemplate.html).
 
+Keys can be the localized strings themselves, and property references whose keys are not found in a .properties file are replaced with the key itself (i.e. `<title>${Simple Page}</title>` becomes `<title>Simple Page</title>` if there is no *Simple Page* key in the .properties file), supporting gettext-style localization.
+
 ### Dynamic Localization of Text ###
 
 For dynamic localization of text in pages, i.e. plaintext strings that are inserted into the DOM of a page by a page script after the page is loaded, the SDK injects an API into the pages that is like the one provided by the l10n CommonJS module for addon main programs.
