@@ -12,7 +12,7 @@ The Mozilla platform supports the localization of XUL documents and XHTML pages 
 
 For localization of static text in pages, we integrate a localization processor into the addon:// protocol handler, which is being implemented as part of the Add-on Pages API in [bug 644595](https://bugzilla.mozilla.org/show_bug.cgi?id=644595). The localization processor parses pages while they are being loaded and replaces property references (i.e. references to locale-specific text strings in .properties files) with their localized text referents. Property references are property keys delimited by dollar-sign-prefixed curly braces (`${key}`), and their referents are stored in the same .properties files that support localization of addon main programs.
 
-*[Alternative delimiter styles under consideration: mustaches (`{{key}}`), character entities (`&key;`); one consideration is avoiding conflicts with client-side template processors like jQuery Templates and mustache.js].*
+*[Alternative delimiter styles under consideration: mustaches (`{{key}}`), character entities (`&key;`). One consideration is avoiding conflicts with client-side template processors like jQuery Templates and mustache.js. We might make it possible to disable localization if we find that users encounter conflicts we cannot easily resolve, although we must work hard to minimize the risk of conflicts, since we want addons to be localizable, and addon developers want that too.]*
 
 For example, the following page includes two references:
 
