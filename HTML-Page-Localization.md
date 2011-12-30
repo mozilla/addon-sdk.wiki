@@ -14,6 +14,8 @@ For localization of static text in pages, we integrate a localization processor 
 
 *[Alternative delimiter styles under consideration: mustaches (`{{key}}`), character entities (`&key;`). One consideration is avoiding conflicts with client-side template processors like jQuery Templates and mustache.js. We might make it possible to disable localization if we find that users encounter conflicts we cannot easily resolve, although we must work hard to minimize the risk of conflicts, since we want addons to be localizable, and addon developers want that too.]*
 
+*[Alternately, we could make the processor identify all text nodes (and localizable attributes, like the `alt` attribute to the `<img>` tag) and use their values as keys automatically, so users wouldn't have to specify delimited keys. It is unclear how feasible or preferable this alternative is.]*
+
 For example, the following page includes two references:
 
     <html>
