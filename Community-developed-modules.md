@@ -89,6 +89,7 @@ Exports `promptFileOpenPicker` function for a file picker prompt
   Simple localization for add-ons, until a better method is introduced. 
 - [Alien FX LED lights manipulation](https://github.com/ochameau/jetalienfx) by [@ochameau]
   Alien FX library for LED lights manipulation on Alienware laptops.
+- [OrderedMap](http://fidesfit-client.git.sourceforge.net/git/gitweb.cgi?p=fidesfit-client/orseis-common;a=blob_plain;f=ordered_map.js;hb=HEAD) by [@madarche], a structure to hold ordered key/value mappings (like Python dict, Ruby Hash or Java HashMap) with a "max_items" option to delete oldest key/value mappings when maximum count is reached.
 
 ## Wanted ##
 
@@ -110,3 +111,4 @@ Exports `promptFileOpenPicker` function for a file picker prompt
 [@mak77]:#mak77
 [@julianceballos]:https://bitbucket.org/julianceballos "Julián Ceballos"
 [@ochameau]:https://github.com/ochameau "Alexandre Poirot"
+[@madarche]:https://developer.mozilla.org/User:madarche "Marc-Aurèle Darche"
