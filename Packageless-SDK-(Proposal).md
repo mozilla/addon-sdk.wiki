@@ -1,5 +1,3 @@
-# Proposal
-
 This page describes how package-less SDK and may look like & steps
 required to get there.
 
