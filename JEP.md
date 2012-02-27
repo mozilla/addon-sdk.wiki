@@ -14,3 +14,4 @@ To champion a JEP, assign it the next available integer and create a wiki page f
 # Proposals
 
 - [Packageless](JEP-packageless)
+- [Addon URLs](JEP-addon-urls)
