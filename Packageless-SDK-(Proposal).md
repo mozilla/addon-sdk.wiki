@@ -12,26 +12,19 @@ required to get there.
 
 ## What is an add-on
 
-Add-on is just a directory with an entry point module in it. In a common
+Add-on is just a directory with a package descriptor and an entry point module in it. In a common
 case this will look as follows:
 
 ```
-${PWD}/main.js
+${PWD}/package.json
+     ./main.js
      ./data/icon.png
      ./tests/all.js
 ```
 
-Both `data` and `tests` are optional. By default entry level module name is
-assumed to be `${PWD}/main.js`, but it can be different. **cfx** should be
-able to use any other specified module:
-
-```sh
-cfx xpi alternative.js
-```
-
 ## Module dependencies
 
-Module may depend on other modules. There  are several type of dependencies:
+Any module may require other modules. There are several type of requirements:
 
 #### standard library modules
 
@@ -51,7 +44,7 @@ require('@jetpack/system')
 require('@jetpack/window/events')
 ```
  
-#### local modules 
+#### local modules
     
 This are modules that are located somewhere near the entry point module
 and can be referenced via relative path. All such modules are required via
@@ -79,34 +72,19 @@ extension is optional. Also `://` is replaced by `!`*
 ## Assets
 
 Community modules that are written for being used by third parties must specify dependencies
-of assets they will need. *Still not sure about this* but we may provide one of following
-options to do that:
-
-- Via special require statements:
+of assets they will need via special require statements:
 
 ```js
 var iconURI = require('asset!./icon.png')
 ```
 
-- Via JS label annotations in the source:
-
-```js
-asset: './icon.png'
-asset: './index.html'
-```
-- Via module metadata whatever format we'll end up using.
-
 ## Mechanics
 
 Add-on may be build by running `cfx xpi` command  from the add-on directory.
-Optionally entry point module may be specified as an argument (will default
-to `main.js` otherwise): `cfx xpi core.js`
-
 When XPI is build all `.js` files in `${PWD}` and it's nested directories
 (except  `${PWD}/tests/` and `${pwd}/@modules/`) will be included into XPI
 in exact same layout as presented on filesystem. In addition `data` folder
 with all it's assets will be included.
-
 
 #### local modules
 
@@ -147,11 +125,11 @@ require('@api-utils/system')  //=> resource://jid/@modules/@api-utils/system.js
 
 Note: in other words STD modules are copied to a special `@modules` folder along
 with other dependencies. Also, it won't conflict with other dependencies since
-only STD modules start with `@`.
+only STD modules will start with `@`.
 
 #### Third party modules
 
-Third party module dependencies are also included int XPI and are copied to a
+Third party module dependencies are also included into XPI and are copied to a
 special `@modules` folder. Since only third party modules are prefixed with `!`
 `http!` or `https!` the won't conflict with other dependencies. also they will
 be available under associated URLs:
@@ -171,7 +149,9 @@ require("@${name}/${path}[.js][;${version}]")
 require('@addon/panel;1.4')
 require('@addon/system')
 ```
-    
+
+## Backwards compatibility
+
 - Make it possible to omit `@` in which case cfx will
    perform search:
 
