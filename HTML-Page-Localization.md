@@ -8,7 +8,48 @@ The Mozilla platform supports the localization of XUL documents and XHTML pages 
 
 ## Proposal ##
 
+### DOM Localization ###
+
+For localization of static text in pages, we watch all HTML documents used in our addon. Each time a document is displayed, we search for all DOM nodes having a `data-l10n-id` attribute and replace their text content with a string fetched from .properties files. We take the value whose key is equal to the `data-l10n-id` attribute.
+
+This operation has to be done before the document is displayed and only after DOM tree is loaded. We start by hiding the document as soon as it is created (on `document-element-inserted` event, that fires when the HTML parser is done loading the document), then we wait for `DOMContentLoaded` event before processing the DOM tree. Finally, when we are done, we unhide the document. In order to hide/unhide the document we can simply use `visiblity` css attribute on document root element. It has the benefit to allow displaying the document background color until the end of this process. ([bug 737003](https://bugzilla.mozilla.org/show_bug.cgi?id=737003) ask for some additional CSS feature in order to avoid messing with document CSS.)
+
+Here is an HTML document example:
+
+    <html>
+      <head>
+        <title data-l10n-id="title"></title>
+      </head>
+      <body>
+        <p data-l10n-id="greeting"></p>
+      </body>
+    </html>
+
+Given this English .properties file in a browser set to the en-US locale:
+
+    title = Simple Page
+    greeting = Hello, world!
+
+The page would be processed to:
+
+    <html>
+      <head>
+        <title data-l10n-id="title">Simple Page</title>
+      </head>
+      <body>
+        <p data-l10n-id="greeting">Hello, world!</p>
+      </body>
+    </html>
+
+*[Alternately, we can use html content instead of text content, but we will have to implement and execute some processing in order to avoid XSS. I'd prefer keeping text content by default and offer an HTML feature in a next iteration. We can for example specify in .properties files that we want to use HTML by using `#html` suffix after the key. Like: `greetings#html = Hello, <b>John</b>` instead of `greetings = Hellow, John`]*
+
+*[Alternative DOM attribute could be `l10n-id` instead of `data-l10n-id`. The pro of `l10n-id` is that it could become a standard if l20n ends up keeping this name and succeed in making an official standard. Whereas `data-l10n-id` is an already valid HTML attribute.]*
+
+*[In its current state, this method forces developers to create a .properties file. Whereas they do not have to when using `l10n` module for dynamic localization. We could allow such feature by supporting another DOM attribute called `data-l10n`, that, if set, uses text content of the node as a key. So that the following HTML `<title data-l10n>Simple Page</title>` would be translated to `<title data-l10n>Page d'example</title>` if the related .properties file is `Simple Page=Page d'example`]*
+
 ### Static Localization ###
+
+**The static/template localization was the initial proposal. It ended up being challenging to implement due to [bug 736046](https://bugzilla.mozilla.org/show_bug.cgi?id=736046). In parallel, some Mozilla projects (l20n and Boot2Gecko) aimed to implement the same feature, but with a DOM approach. We finally moved our focus in order to have a common way of translating HTML.**
 
 For localization of static text in pages, we integrate a localization processor into the addon:// protocol handler, which is being implemented as part of the Add-on Pages API in [bug 644595](https://bugzilla.mozilla.org/show_bug.cgi?id=644595). The localization processor parses pages while they are being loaded and replaces property references (i.e. references to locale-specific text strings in .properties files) with their localized text referents. Property references are property keys delimited by dollar-sign-prefixed curly braces (`${key}`), and their referents are stored in the same .properties files that support localization of addon main programs.
 
