@@ -45,8 +45,6 @@ The page would be processed to:
 
 *[Alternative DOM attribute could be `l10n-id` instead of `data-l10n-id`. The pro of `l10n-id` is that it could become a standard if l20n ends up keeping this name and succeed in making an official standard. Whereas `data-l10n-id` is an already valid HTML attribute.]*
 
-*[In its current state, this method forces developers to create a .properties file. Whereas they do not have to when using `l10n` module for dynamic localization. We could allow such feature by supporting another DOM attribute called `data-l10n`, that, if set, uses text content of the node as a key. So that the following HTML `<title data-l10n>Simple Page</title>` would be translated to `<title data-l10n>Page d'example</title>` if the related .properties file is `Simple Page=Page d'example`]*
-
 ### Static Localization ###
 
 **The static/template localization was the initial proposal. It ended up being challenging to implement due to [bug 736046](https://bugzilla.mozilla.org/show_bug.cgi?id=736046). In parallel, some Mozilla projects (l20n and Boot2Gecko) aimed to implement the same feature, but with a DOM approach. We finally moved our focus in order to have a common way of translating HTML.**
