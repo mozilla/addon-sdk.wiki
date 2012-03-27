@@ -19,105 +19,107 @@ Add-on is just a directory with a package descriptor and an entry point module i
 case this will look as follows:
 
 ```
-${PWD}/package.json
+${pwd}/package.json
      ./main.js
-     ./data/icon.png
-     ./tests/all.js
+     ./icon.png
+     ./test/all.js
 ```
 
 ## Module dependencies
 
-Any module may require other modules. There are several form of modules:
+Module may express it's dependencies via `require` statements. SDK will
+recognize following types of dependencies:
 
-#### standard library
+### Standard library
 
-These modules have a special require form (`@` prefix) in order to signify the
-fact that they are part of platform:
+Standard library modules IDs have a special require form that starts
+with `@` character. Distinct form signifies the fact that component
+implementation is part of the runtime platform:
 
-```
-require("@${name}/${path}[.js][;${version}]")
+```js
+require("@[${name}/]${path}[.js][;${version}]")
 ```
         
-(`${name}` is a unique identifier for a groups of modules. Since firefox
-features may eventually be developed using SDK, it will be useful to group
-feature related modules in a group).
-  
-```js      
-require('@jetpack/system')
-require('@jetpack/window/events')
-require('@jetpack/panel;1.5')
+- `${name}` is a unique module group identifier. As firefox features will
+be implemented using SDK, such groups can be created for feature specific
+APIs. For convenience `${name}/` can be omitted, in which case default
+group `"sdk"` will be used.
+- `${path}` is a module file path with in a group.
+- `${version}` is a string like `1.5`. Versions suffix is just a convention
+that SDK **MAY** recognize in order to allow smoother transition from
+deprecated APIs.
+
+```js
+require('@tabs')
+require('@sdk/window/events')
+require('@devtools/scratchpad')
+require('@panel;1.5')
 ```
 
-Also note that last example uses optional `;1.5` version, which may be
-used by platform to allow smoother transition from deprecated APIs. This
-form should be used rarely if ever.
-
-This form equivalent of harmony's standard library form:
+Please not that `@` prefix for standard library modules is intentionally
+replicates harmony's standard library form:
 
 ```js
 module stdlib at '@std'; // => var stdlib = require('@std')
 ```
 
-#### local
+### Local modules
     
-This are modules located somewhere near their requirer module and can be
-referenced via given relative path. All such modules are required via
-require form that takes id starting with `.` character (`'./foo', '../bar'`).
+Addons code may be authored in multiple modules located near each other.
+This type of modules, or more explicitly, modules that can be referenced
+via relative path are considered as local. All local module requirements
+IDs start with `.` character (`'./foo', '../bar'`):
 
-```js       
-require('./foo')
-require('./utils/bar')
-require('../../outside/of/the/addon/dir')
+```js
+require('./toolbar')
+require('./toolbar/view')
+require('../../outside/of/addon')
 ```
 
-#### remote
-        
-User space / third party modules are modules that are  developed by 
-community and have persistent URL:
+### External dependencies
 
-```js  
-require('!git.io/streamer')
-require('https!raw.github.com/gist/1733262/d98dd3f854eed5deb129122e2459de10a5e609a0/recovery.js')
-```
-            
-*Note: Id's map to a URL they are located at. Both protocol
-(http, https, ..) and file extension (.js) are optional. Also
-`://` is replaced by `!`*
-
-This form is somewhat equivalent of harmony's remote modules:
-
-```
-module _ at 'http://underscorejs.org/underscore.js'; // => var _ = require('!underscorejs.org/underscore')
-```
-
-Difference is that unlike harmony's remote modules (that are loaded at
-runtime) this modules just look like URLs and are bundled with
-an add-on. Also keep in mind that `!` prefix is just a simple convention
-that automates process of manually downloading file from the associated
-url and saving it into a place that is guaranteed to don't have any
-conflicts with other modules. 
-
-*Note: While full url may feel too long, remember that that's the
-way web works today and will work with harmony modules. Also issues
-of lengthy names can be easily fixed with module registries for example:
-`!js.io/underscore'*
-
-#### glue / adapters
-
-glue / adapter modules is a group of modules that have a following form:
+Modules are all about sharing reusable pieces of code. Most of the
+reusable code does not needs to be in core for add-on's to use it.
+Dependencies on such third party developed modules / libraries are
+considered as remote (as it's not part of add-on code). These
+modules are also visually distinct as they don't start with `@` or
+`.` characters:
 
 ```js
 require('fs')
-require('socket')
+require('streamer')
+require('backbone/model')
 ```
-Such modules are discouraged, but possible for providing an adapters to other
-CommonJS-ish environments. Also some tools may use them to provide alternative
-more `npm` like code sharing mechanics.   
 
-## Assets
+### Special forms
 
-Remote modules written for third party consumption may depend on other assets.
-Such dependencies may be declared via special require form:
+Multiple different tools may be used in order to organize external
+dependencies. SDK will come with have built-in tool to will make
+dependency management seamless for external dependencies that will
+have a distinct forms:
+
+
+#### URLs
+
+External dependencies that have form of http / https URLs (for
+convenience `http://` and `https://` may be omitted) will be
+recognized by an SDK and instilled at build time so that they
+will be requireable at runtime:
+ 
+```js
+require('http://git.io/streamer.js') // => require('git.io/streamer')
+require('raw.github.com/gist/1733262/d98dd3f854eed5deb129122e2459de10a5e609a0/recovery')
+```
+Not that modules are not fetched from the URLs at runtime, those
+modules are bundled with add-on during build time and are somewhat
+equivalent of JS files in HTML app-cache manifest. Also this form
+intentionally resembles on from Harmony.
+
+#### Assets
+
+Remote modules written for third party consumption may depend on other
+assets. Such dependencies may be declared via special require form that
+SDK will recognize and bundle with an add-on.
 
 ```js
 var iconURI = require('asset!./icon.png')
@@ -125,76 +127,79 @@ var iconURI = require('asset!./icon.png')
 
 ## Mechanics
 
-Add-on may be build by running `cfx xpi` command  from the add-on directory.
-When XPI is build all `.js` files in `${PWD}` and it's nested directories
-(except  `${PWD}/tests/` and `${pwd}/@modules/`) will be included into XPI
-in exact same layout as presented on filesystem. In addition `data` folder
-with all it's assets will be included.
+Add-on may be build by running `cfx xpi` command from an add-on directory.
+When XPI is build all `.js` files in `${pwd}` and it's nested directories
+(except  `${pwd}/test/` and `${pwd}/@modules/`) will be included into XPI
+in exact same layout as presented on filesystem. In addition `${pwd}/data/`
+`${pwd}/icon.png` and `${pwd}/index.html` will be included
 
-#### local modules
-
-All the local modules (any file with `.js` extension in the add-on directory
-and it's nested directories) are included in a xpi with a same layout as
-presented in the add-on folder. Such modules will be available under associated
-resource URIs:
-
-```js        
-require('./foo/bar')  // =>         resource://jid/foo/bar.
-require('../../baz')  // =>         resource://jid/@modules/__/__/baz.js
-```
-
-Local modules that are out of the add-on folder will be copied into special
-`@modules` directory. And path will be transformed as shown in example above.
-        
-#### standard library modules
+### Standard library
     
 Standard library modules in a future will be shipped with a firefox and will
-directly map to an associated URIs:
+directly map to an associated resource URIs:
 
 ```            
-@${name}/${path/to}[;${version}] => resource://${name}[;${version}]/${path/to}.js
+@${name}/${path/to}[;${version}] => resource://modules/${name}[;${version}]/${path/to}.js
 ```
     
-```js        
-require('@addon-kit/panel;1.4')  //=> resource://addon-kit;1.4/panel.js
-require('@api-utils/system')     //=> resource://api-utils/system.js
+```js
+require('@tabs')                 // require('resource://modules/sdk/tabs.js')
+require('@sdk/window/events')    // require('resource://modules/sdk/window/events.js')
+require('@devtools/scratchpad')  // require('resource://modules/devtools/scratchpad.js')
+require('@panel;1.5')            // require('resource://modules/sdk;1.5/panel.js')
 ```
 
-Untill then standard library modules will be included into XPI and will be
+Until then standard library modules will be included into XPI and will be
 available under special URIs:
 
-```js         
-require('@addon-kit/panel')   //=> resource://jid/@modules/@addon-kit/panel.js
-require('@api-utils/system')  //=> resource://jid/@modules/@api-utils/system.js
+```js
+require('@tabs')                 // require('resource://jid/@modules/@sdk/tabs.js')
+require('@sdk/window/events')    // require('resource://jid/@modules/@sdk/window/events.js')
 ```
 
 Note: STD modules are copied to a special `@modules` folder along with other
-dependencies. Also, they won't conflict with other dependencies since only STD
-modules start with `@` character.
+dependencies. Also, they won't conflict with other dependencies since they
+have `@` prefix.
 
-#### Remote modules
+### Local modules
 
-Remote module dependencies are also included into XPI and are copied to a special
-`@modules` folder. Since third party modules are prefixed with `!` `http!` or
-`https!` the won't conflict with other dependencies. also they will be available
-under associated URLs:
-
-```js
-require('!git.io/streamer')         // => resource://jid/@modules/!git.io/streamer.js
-require('http!host.com/module.js')  // => resource://http!host.com/module.js
-```
-
-#### Glue / adapter modules
-
-All adapter / glue modules are expected to be available under the `@modules` folder:
+All the local modules (any file with `.js` extension in the add-on directory
+and it's nested directories except `${pwd}/test/` and `${pwd}/@modules/`) are
+included in a xpi with a same layout as presented in the source directory.
+These files will be mapped to an associated resource URIs:
 
 ```js
-require('foo/bar')         // => resource://jid/@modules/foo/bar.js
+require('./foo')                    // => require('resource://${jid}/foo.js')
+require('./foo/bar')                // => require('resource://${jid}/foo/bar.js')
+require('../../bla')                // => require('resource://${jid}/@modules/__/__/bla.js')
 ```
 
-Also note that remote modules are just a conventional form of glue modules, community
-may build alternative tools like "npm" to manage their dependencies in the `@modules`
-in a different ways.
+Local modules that are out of the add-on folder will be copied into special
+`@modules` directory. And path will be transformed as shown in example
+above.
+
+#### External dependencies
+
+External dependencies are also included into XPI as long as they are located
+under the special `@modules` folder:
+
+```js
+require('fs')                                      // => require('resource://${jid}/@modules/fs.js')
+require('underscorejs.org/underscore')             // => require('resource://${jid}/@modules/underscorejs.org/underscore.js')
+```
+
+External dependencies that have special forms supported by SDK will be
+automatically downloaded and correctly organized in special `@modules`
+folder:
+
+```
+// Special
+require('http://underscorejs.org/underscore.js')   // => require('underscorejs.org/underscore')
+```
+
+Alternatively users may choose to use [npm](http://npmjs.org/) like
+package managers for more complicated cases to organizing dependencies
+in a special `@modules` directory.
 
 ## TODO:
  
@@ -231,10 +236,8 @@ from one of the following locations:
 
   1. https://git.io/streamer
   2. http://git.io/streamer
-  3. ftp://git.io/streamer
-  4. https://git.io/streamer.js
-  5. http://git.io/streamer.js
-  6. ftp://git.io/streamer.js
+  3. https://git.io/streamer.js
+  4. http://git.io/streamer.js
    
 *Note: That that if require term contains protocol scheme `http!git.io/streamer` then
 discovery will be limited to given protocol only.*
