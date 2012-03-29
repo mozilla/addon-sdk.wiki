@@ -45,7 +45,7 @@ spit out stream of requirement nodes:
     }
     />
 
-## Requirement type detection
+## 2. Requirement type detection
 
 In this iteration node of the generate graph are expanded to include
 information about requirement type ('local', 'system', 'remote') and
@@ -71,35 +71,35 @@ expected paths:
       requirer: './main.js',
       root: './addon/,
       type: 'system',
-      path: './@devtools/scratchpad.js'
+      path: './devtools/scratchpad.js'
     }
     {
       requirement: 'fs',
       requirer: './main.js',
       root: './addon',
       type: 'external',
-      path: './@modules/fs.js'
+      path: './fs.js'
     }
     {
       requirement: 'tabs',
       requirer: './main.js',
       root: './addon',
       type: 'external',
-      path: './@modules/tabs.js'
+      path: './tabs.js'
     }
     {
       requirement: 'foo/bar',
       requirer: './main.js',
       root: './addon',
       type: 'external',
-      path: './@modules/foo/bar.js'
+      path: './foo/bar.js'
     }
     />
 
 *Note: `path` on 'local' and 'external' nodes are relative to add-on
 `root`. For 'system' nodes it is relative to an add-on SDK `lib`.*
  
-## Locating requirements
+## 3. Locating requirements
 
 In this iteration linker locates module requirements from graph in the
 filesystem. This process is type specific, so requirements grpah is
@@ -149,8 +149,8 @@ existence:
 ### external
 
 External dependencies are located under under the node `path` relative
-to the add-on `root`. Nodes are expanded with an information of file
-existence:
+to `@modules` directory in an add-on `root`. Nodes are expanded with an
+information of file existence:
 
    <stream
    {
@@ -158,7 +158,7 @@ existence:
       requirer: './main.js',
       root: './addon',
       type: 'external',
-      path: './@modules/fs.js',
+      path: './fs.js',
       located: true
     }
     {
@@ -166,7 +166,7 @@ existence:
       requirer: './main.js',
       root: './addon',
       type: 'external',
-      path: './@modules/tabs.js',
+      path: './tabs.js',
       located: false
     }
     {
@@ -174,9 +174,72 @@ existence:
       requirer: './main.js',
       root: './addon',
       type: 'external',
-      path: './@modules/foo/bar.js',
+      path: './foo/bar.js',
       located: false
     }
     />
 
-## Requirement analyzes 
+## 4. Backwards compatibility
+
+In this iteration graph is fork-joined for nodes that were not
+located (node `located` is `false`). Graph is also fork-joined by
+node `type`.
+
+### local
+
+If graph contains local dependency that was not located, linker
+exits with error that says that given requirement for the given
+module is missing.
+
+### system
+
+For system modules we log a message that says that add-on will
+expect to have a given module in the system.
+
+### remote
+
+On missing remote modules we make several attempt of locating them
+only for backwards compatibility:
+
+#### system ?
+
+Assuming that user meant system module we fork-join sub-graph to
+refine nodes that meant system modules instead. If modules are
+discovered in add-on SDK `lib` node's are expanded with an
+appropriate information:
+
+    {
+      requirement: 'tabs',
+      requirer: './main.js',
+      root: './addon',
+      type: 'deprecated',
+      correction: { type: 'system', requirement: '@tabs' },
+      path: './sdk/tabs.js',
+      located: true
+    }
+
+#### local ?
+
+Assuming that user meant local module we fork-join sub-graph to
+refine nodes that meant system modules instead. If modules are
+discovered in add-on SDK `lib` node's are expanded with an
+appropriate information:
+
+   {
+      requirement: 'foo/bar',
+      requirer: './main.js',
+      root: './addon',
+      type: 'deprecated',
+      correction: { type: 'local', requirement: './foo/bar' },
+      path: './foo/bar.js',
+      located: true
+    }
+
+#### test magic ?
+
+If we run linker for test mode we fork-join sub-graph to refine
+nodes that could have being discovered if we were running `cfx test`
+in older cfx-py. If node `path` exists relative to add-on root we
+we enhance node accordingly.
+
+
