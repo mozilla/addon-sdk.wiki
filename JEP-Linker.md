@@ -181,32 +181,14 @@ information of file existence:
 
 ## 4. Backwards compatibility
 
-In this iteration graph is fork-joined for nodes that were not
-located (node `located` is `false`). Graph is also fork-joined by
-node `type`.
+In this iteration graph is fork-joined for `external` type nodes
+that were not located (node `located` is `false`). We do this
+several times, once per fallback algorithm:
 
-### local
-
-If graph contains local dependency that was not located, linker
-exits with error that says that given requirement for the given
-module is missing.
-
-### system
-
-For system modules we log a message that says that add-on will
-expect to have a given module in the system.
-
-### remote
-
-On missing remote modules we make several attempt of locating them
-only for backwards compatibility:
-
-#### system ?
+### system ?
 
 Assuming that user meant system module we fork-join sub-graph to
-refine nodes that meant system modules instead. If modules are
-discovered in add-on SDK `lib` node's are expanded with an
-appropriate information:
+refine nodes that can be discovered in add-on SDK `lib`:
 
     {
       requirement: 'tabs',
@@ -218,12 +200,11 @@ appropriate information:
       located: true
     }
 
-#### local ?
+### local ?
 
-Assuming that user meant local module we fork-join sub-graph to
-refine nodes that meant system modules instead. If modules are
-discovered in add-on SDK `lib` node's are expanded with an
-appropriate information:
+Assuming that user meant local module (located relative to a
+requirer) we fork-join sub-graph to refine nodes that can be
+found under the node `path` resolved to it's `requirer`:
 
    {
       requirement: 'foo/bar',
@@ -235,11 +216,28 @@ appropriate information:
       located: true
     }
 
-#### test magic ?
+### test magic ?
 
-If we run linker for test mode we fork-join sub-graph to refine
+If we run linker in test mode we fork-join sub-graph to refine
 nodes that could have being discovered if we were running `cfx test`
-in older cfx-py. If node `path` exists relative to add-on root we
-we enhance node accordingly.
+in older versions of cfx. If node `path` relative to add-on `root`
+exists we enhance node accordingly.
 
+## 5. Graph analyzes
 
+In this iteration we filter graph by nodes of `deprecated` type and
+log deprecation warnings with instructions of correct requirement
+forms. Then we filter graph by all non-system type nodes that could
+not be located report errors and quit.
+
+## 6. Traverse tree
+
+In this iteration we traverse nested requirements by processing each
+node through linker process described by this document. Once we're
+done traversing a tree we flatten in down.
+
+## 7. Normalization
+
+In this iteration we normalize manifest to standard compilation ready
+form **MOST LIKELY TO A CURRENT MANIFEST FORM, BUT NEED TO STUDY IT
+FIRST** 
