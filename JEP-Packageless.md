@@ -30,16 +30,15 @@ ${pwd}/package.json
 Module may express it's dependencies via `require` statements. SDK will
 recognize following types of dependencies:
 
-### Standard library
+### System
 
-Standard library modules IDs have a special require form that starts
-with `@` character. Distinct form signifies the fact that component
-implementation is part of the runtime platform:
+System modules IDs have a special require form that starts with `@`
+character. 
 
 ```js
 require("@[${name}/]${path}[.js][;${version}]")
 ```
-        
+
 - `${name}` is a unique module group identifier. As firefox features will
 be implemented using SDK, such groups can be created for feature specific
 APIs. For convenience `${name}/` can be omitted, in which case default
@@ -56,14 +55,32 @@ require('@devtools/scratchpad')
 require('@panel;1.5')
 ```
 
-Please not that `@` prefix for standard library modules is intentionally
-replicates harmony's standard library form:
+System modules intentionally have a visually distinct form
+and independent namespace:
 
+1. To signify the fact that such module are provided by a runtime & may
+not even have associated JS file.
+2. Having distinct namespace avoids conflicts with other dependencies
+which would have introduced room for surprises. With shared namespace
+either system or non-system module would have win the conflict, which
+is not problem free in both cases. System wins approach used by nodejs
+is not well suited for SDK, since deployment platform (Firefox) is very
+different, it may changes and introduce conflicting modules in a future
+releases causing add-on breakage. Non-system wins approach is also
+problematic, since it may be confusing for people coming from nodejs,
+in addition nested dependencies may shadow system modules without users
+knowledge or a way to load system modules.
+3. SDK has no way of knowing what will be available in the deployment
+runtime, while for system modules assumption that module is shipped with
+runtime is not-comforting sharing same namespace with other types of
+modules will SDK unable to catch missing dependencies as they will
+automatically be assumed to be shipped with a runtime.
+4. `@` prefix intentionally replicates harmony's form:
 ```js
 module stdlib at '@std'; // => var stdlib = require('@std')
 ```
 
-### Local modules
+### Local
     
 Addons code may be authored in multiple modules located near each other.
 This type of modules, or more explicitly, modules that can be referenced
@@ -76,14 +93,14 @@ require('./toolbar/view')
 require('../../outside/of/addon')
 ```
 
-### External dependencies
+### External
 
 Modules are all about sharing reusable pieces of code. Most of the
 reusable code does not needs to be in core for add-on's to use it.
-Dependencies on such third party developed modules / libraries are
-considered as remote (as it's not part of add-on code). These
-modules are also visually distinct as they don't start with `@` or
-`.` characters:
+Dependency on such third party developed modules / libraries are
+considered as external (as it's not part of system or add-on code).
+These modules are also visually distinct from other forms as they
+don't start with `@` or `.` characters:
 
 ```js
 require('fs')
@@ -133,20 +150,21 @@ When XPI is build all `.js` files in `${pwd}` and it's nested directories
 in exact same layout as presented on filesystem. In addition `${pwd}/data/`
 `${pwd}/icon.png` and `${pwd}/index.html` will be included
 
-### Standard library
+### System modules
     
-Standard library modules in a future will be shipped with a firefox and will
-directly map to an associated resource URIs:
+System modules in a future will be shipped with a firefox and will
+directly map to an associated resource URIs *(this URI mapping is
+hypothetical and may end up slightly different in practice)*:
 
 ```            
-@${name}/${path/to}[;${version}] => resource://modules/${name}[;${version}]/${path/to}.js
+@${name}/${path/to}[;${version}] => resource:///commonjs/${name}[;${version}]/${path/to}.js
 ```
     
 ```js
-require('@tabs')                 // require('resource://modules/sdk/tabs.js')
-require('@sdk/window/events')    // require('resource://modules/sdk/window/events.js')
-require('@devtools/scratchpad')  // require('resource://modules/devtools/scratchpad.js')
-require('@panel;1.5')            // require('resource://modules/sdk;1.5/panel.js')
+require('@tabs')                 // require('resource:///commonjs/sdk/tabs.js')
+require('@sdk/window/events')    // require('resource:///commonjs/sdk/window/events.js')
+require('@devtools/scratchpad')  // require('resource:///commonjs/devtools/scratchpad.js')
+require('@panel;1.5')            // require('resource:///commonjs/sdk;1.5/panel.js')
 ```
 
 Until then standard library modules will be included into XPI and will be
@@ -157,9 +175,9 @@ require('@tabs')                 // require('resource://jid/@modules/@sdk/tabs.j
 require('@sdk/window/events')    // require('resource://jid/@modules/@sdk/window/events.js')
 ```
 
-Note: STD modules are copied to a special `@modules` folder along with other
-dependencies. Also, they won't conflict with other dependencies since they
-have `@` prefix.
+Note: System modules are copied to a special `@modules` folder along with
+other dependencies. Also, they won't conflict with other dependencies since
+they have distinct `@` prefix.
 
 ### Local modules
 
