@@ -206,7 +206,7 @@ Assuming that user meant local module (located relative to a
 requirer) we fork-join sub-graph to refine nodes that can be
 found under the node `path` resolved to it's `requirer`:
 
-   {
+    {
       requirement: 'foo/bar',
       requirer: './main.js',
       root: './addon',
