@@ -4,7 +4,7 @@ to no advantage to the users. Some of this stuff has being replaced with a
 better alternatives and some is not really compliant with our long term
 goals. Here is a list of things that fall into that group:
 
-### 1. exports.main
+## 1. exports.main
 
 This feature is currently documented under
 [Listening for Load and Unload](https://addons.mozilla.org/en-US/developers/docs/sdk/latest/dev-guide/tutorials/load-and-unload.html)
@@ -46,3 +46,18 @@ Removing this arguably useful features would allow us to start add-ons faster,
 as we'll have to do load less code. That way only add-on's that depend on this
 functionality will have to pay tax and load bit's of useful functionality
 manually.
+
+## 2. data & self
+
+At the moment `self` module behavior in relation to `data` folder
+is somewhat magical. What I means is that if you happen to have
+another `foo` package in your packages folder that your add-on `bar`
+depends upon. modules form from `bar` will get different result
+when calling `require('self')` from modules of `foo`. Not only module
+will be different but also a `data` folder it is associates with.
+In a near future we plan to build a good system for
+[module sharing](https://github.com/mozilla/addon-sdk/wiki/JEP-packageless)
+module sharing without any need of packages. There for this feature
+will be deprecated. Also in a future we will deprecate self module used
+mainly for `require('self').data.url('./index.html')` in favor of just
+`'./data/index.html'`.
