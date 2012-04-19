@@ -61,3 +61,19 @@ module sharing without any need of packages. There for this feature
 will be deprecated. Also in a future we will deprecate self module used
 mainly for `require('self').data.url('./index.html')` in favor of just
 `'./data/index.html'`.
+
+## 3. traits, cortex
+
+[Traits][traits] and [lighter][light traits] were providing an API for building
+class like constructs in sdk, and [cortexs][cortex] were used to secure them,
+so that they can be shared with untrasted code. Firs one will be replaced with
+a newer simpler API for doing that will be used internally to implement APIs
+and by users so they could subclass Panel, Widget, etc.. Also cortexs become
+redurant since [namespaces][] allow string private data without risks of
+exposure.
+
+[cortex]:https://addons.mozilla.org/en-US/developers/docs/sdk/latest/packages/api-utils/cortex.html
+[traits]:https://addons.mozilla.org/en-US/developers/docs/sdk/latest/packages/api-utils/traits.html
+[light traits]:https://addons.mozilla.org/en-US/developers/docs/sdk/latest/packages/api-utils/light-traits.html
+[heritage]:https://github.com/mozilla/addon-sdk/pull/403
+[namespaces]:https://addons.mozilla.org/en-US/developers/docs/sdk/latest/packages/api-utils/namespace.html
