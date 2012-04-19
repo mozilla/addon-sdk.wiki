@@ -77,3 +77,14 @@ exposure.
 [light traits]:https://addons.mozilla.org/en-US/developers/docs/sdk/latest/packages/api-utils/light-traits.html
 [heritage]:https://github.com/mozilla/addon-sdk/pull/403
 [namespaces]:https://addons.mozilla.org/en-US/developers/docs/sdk/latest/packages/api-utils/namespace.html
+
+## 4. Unified APIs
+
+Some older low level APIs were written a long before we have being written
+some of high level APIs that share same unified API for event dispatching etc..
+APIs like [observer-service][] will be deprecated at some point in favor of
+better alternatives implementing same event emitting APIs as rest of the code.
+Also we will make sure to keep both APIs at least for one cycle so you have a
+time to migrate.
+
+[observer-service]: https://addons.mozilla.org/en-US/developers/docs/sdk/latest/packages/api-utils/observer-service.html
