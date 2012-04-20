@@ -152,8 +152,8 @@ External dependencies are located under under the node `path` relative
 to `@modules` directory in an add-on `root`. Nodes are expanded with an
 information of file existence:
 
-   <stream
-   {
+    <stream
+    {
       requirement: 'fs',
       requirer: './main.js',
       root: './addon',
