@@ -241,3 +241,47 @@ done traversing a tree we flatten in down.
 In this iteration we normalize manifest to standard compilation ready
 form **MOST LIKELY TO A CURRENT MANIFEST FORM, BUT NEED TO STUDY IT
 FIRST** 
+
+
+```js
+{
+  "./main": {
+    "type": "local",
+    "requirements": {
+      "./utils/model": "./utils/model"
+    }
+  },
+  "./utils/model": {
+    "type": "local",
+    "requirements": {
+      "@panel": "@sdk/panel",
+      "api-utils/functional": "api-utils/functional",
+      "@devtools/scratchpad": "@devtools/scratchpad",
+      "./controller": "./utils/controller",
+      "backbone/events": "backbone/events"
+    }
+  },
+  "./utils/controller": {
+    "type": "local"
+    "requirements": {
+      // ...
+    }
+  },
+  "api-utils/functional": {
+    "type": "deprecated",
+    "correction": "@sdk/functional"
+  },
+  "@sdk/functional": {
+    "type": "std"
+  },
+  "@panel": {
+    "type": "std"
+  },
+  "@devtools/scratchpad": {
+    "type": "system"
+  },
+  "backbone/events": {
+    "type": "external"
+  }
+}
+```
