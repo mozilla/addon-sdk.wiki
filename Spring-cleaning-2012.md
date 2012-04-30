@@ -4,7 +4,40 @@ to no advantage to the users. Some of this stuff has being replaced with a
 better alternatives and some is not really compliant with our long term
 goals. Here is a list of things that fall into that group:
 
-## 1. exports.main
+## 1. demystify require
+
+At the moment `require('foo')` may mean too many things, that's because sdk
+performs [module search](https://addons.mozilla.org/en-US/developers/docs/sdk/latest/dev-guide/guides/module-search.html)
+in various places in the filesystem and results may vary. In practice that
+adds a lot of complexity mixed with confusion for very small occasional
+benefit of saving few keystrokes. There for we will deprecate module search
+logic in favor if few simple rules:
+
+1. Relative path for in-package dependencies:
+
+```js
+require('./utils/something')
+require('../foo/bar')
+```
+2. Single term for high level SDK dependencies:
+
+```js
+require('panel')
+require('tabs')
+```
+
+3. Complete require form for external package dependencies:
+
+```js
+require('api-utils/functional')
+require('io/fs')
+require('package-name/module/path')
+```
+We would encourage you to use only these forms that work
+today and are compatible with our future plans and other
+projects like nodejs.
+ 
+## 2. exports.main
 
 This feature is currently documented under
 [Listening for Load and Unload](https://addons.mozilla.org/en-US/developers/docs/sdk/latest/dev-guide/tutorials/load-and-unload.html)
@@ -29,40 +62,38 @@ that can be used to do different things:
 
 Now most of this can be replaced with already provided functionality:
 
-- `options.loadReason`:`require('@packaging').loadReason` ??
-  **need something better**
+- `options.loadReason`: `require('self').loadReason`.
 - `options.staticArgs`: This is no way an API for add-on's as users are not
   going to run `cfx run`, on the other hand it adds complexity for no benefit.
   In addition this can be accessed via `require('api-utils/system').staticArgs`.
   Most likely we'll deprecate that some time in a future as well.
-- `callbacks.print`: This is redurant function as you already have `console.log`
+- `callbacks.print`: This is redundant function as you already have `console.log`
 - `callbacks.quit`: This is again not really useful for add-ons, specially in
   this form. Also, there is more preferable alternative
   `require('api-utils/system').exit()`.
 - `exports.onUnload`: There is `require('api-utils/unload').when(f)` for that,
   which is more preferable.
 
-Removing this arguably useful features would allow us to start add-ons faster,
-as we'll have to do load less code. That way only add-ons that depend on this
-functionality will have to pay tax and load bit's of useful functionality
-manually.
+Removing this rarely useful features would allow us to start add-ons faster,
+and include only bit's it needs. That way only add-ons that depend on such
+features will have to pay price associated with it.
 
-## 2. data & self
+## 3. data & self
 
 At the moment `self` module behavior in relation to `data` folder
-is somewhat magical. What I means is that if you happen to have
+is somewhat magical. What this means is that if you happen to have
 another `foo` package in your packages folder that your add-on `bar`
-depends upon. modules form from `bar` will get different result
-when calling `require('self')` from modules of `foo`. Not only module
+depended upon, modules form `bar` will get different result when
+calling `require('self')` from modules of `foo`. Not only module
 will be different but also a `data` folder it is associated with.
-In a near future we plan to build a good system for
+In a near future we plan to build a much better system for
 [module sharing](https://github.com/mozilla/addon-sdk/wiki/JEP-packageless)
-module sharing without any need of packages. There for this feature
-will be deprecated. Also in a future we will deprecate self module used
-mainly for `require('self').data.url('./index.html')` in favor of just
-`'./data/index.html'`.
+that won't require any packages. There for this feature will be
+redundant. Also in a future we plan to provide better alternative
+to verbose `require('self').data.url('./index.html')` in favor of
+simple `'./data/index.html'`.
 
-## 3. traits, cortex
+## 4. traits, cortex
 
 [Traits][traits] and [lighter][light traits] were providing an API for building
 class like constructs in sdk, and [cortexs][cortex] were used to secure them,
@@ -78,7 +109,7 @@ exposure.
 [heritage]:https://github.com/mozilla/addon-sdk/pull/403
 [namespaces]:https://addons.mozilla.org/en-US/developers/docs/sdk/latest/packages/api-utils/namespace.html
 
-## 4. Unified APIs
+## 5. Unified APIs
 
 Some older low level APIs were written a long before we have being written
 some of high level APIs that share same unified API for event dispatching etc..
