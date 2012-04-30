@@ -45,20 +45,21 @@ tutorial of the SDK. This feature allows authors to write an entry point
 **main** function that is called on add-on startup, with several arguments
 that can be used to do different things:
 
-    #!/bin/javascript
-    // called at startup
-    exports.main = function (options, callbacks) {
-      options.loadReason // describing the reason your add-on was loaded
-      options.staticArgs // data passed as `cfx --static-args` 
-      
-      callbacks.print 	// prints to output
-      callbacks.quit	// quits application
-    };
-    
-    // called at shutdown
-    exports.onUnload(reason) {
-      reason 			// describing the reason your add-on was unloaded
-    };
+```js
+// called at startup
+exports.main = function (options, callbacks) {
+  options.loadReason  // describing the reason your add-on was loaded
+  options.staticArgs  // data passed as `cfx --static-args`
+
+  callbacks.print     // prints to output
+  callbacks.quit      // quits application
+};
+
+// called at shutdown
+exports.onUnload(reason) {
+  reason              // describing the reason your add-on was unloaded
+};
+```
 
 Now most of this can be replaced with already provided functionality:
 
