@@ -89,10 +89,13 @@ calling `require('self')` from modules of `foo`. Not only module
 will be different but also a `data` folder it is associated with.
 In a near future we plan to build a much better system for
 [module sharing](https://github.com/mozilla/addon-sdk/wiki/JEP-packageless)
-that won't require any packages. There for this feature will be
-redundant. Also in a future we plan to provide better alternative
-to verbose `require('self').data.url('./index.html')` in favor of
-simple `'./data/index.html'`.
+that won't require any packages making this feature obsolete. 
+At the moment there is **0** from
+[41 libraries on add-on bulider](https://builder.addons.mozilla.org/search/?page=1&sort=used&type=l&xhr=1)
+that has dependency on self, indicating that breaking change won't
+affect existing add-ons. Also in a future we plan to provide better
+alternative to verbose `require('self').data.url('./index.html')`
+in favor of simple `'./data/index.html'`.
 
 ## 4. traits, cortex
 
