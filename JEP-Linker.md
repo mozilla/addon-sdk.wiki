@@ -1,13 +1,15 @@
-This page describes linker process that will be used by cfx-js to build an
-add-on manifest. Linker will perform multiple iterations of graph
-refinements before reaching a final manifest format. Following sections
+This page describes linker process that will be used by
+cfx-js to build an add-on manifest. Linker will perform
+multiple iterations of graph refinements before reaching
+a final manifest format. Following sections
 describe iterations and expected results:
 
 ## 1. Extraction of requirements
 
-Linker takes add-on's `root` path and `entry` point module path (relative
-to the add-on `root`) as an arguments and starts building a graph for the
-given module. Linker reads module source, and extracts requirements to
+Linker takes add-on's `root` path and `entry` point module
+path (relative path to an add-on `root`) as an arguments
+and starts building a dependency graph for the given module. 
+Linker reads module source, and extracts requirements to
 spit out stream of requirement nodes:
 
     link('./main.js', './addon/')
@@ -19,12 +21,12 @@ spit out stream of requirement nodes:
       root: './addon/'
     }
     {
-      requirement: '@panel',
+      requirement: 'panel',
       requirer: './main.js',
       root: './addon/'
     }
     {
-      requirement: '@devtools/scratchpad',
+      requirement: 'devtools/scratchpad',
       requirer: './main.js',
       root: './addon/'
     }
@@ -47,9 +49,9 @@ spit out stream of requirement nodes:
 
 ## 2. Requirement type detection
 
-In this iteration node of the generate graph are expanded to include
-information about requirement type ('local', 'system', 'remote') and
-expected paths:
+In this iteration node of the generate graph are expanded to
+include information about requirement type ('local', 
+'system', 'external') and expected paths:
 
     <stream
     {
@@ -60,14 +62,14 @@ expected paths:
       path: './utils.js'
     }
     {
-      requirement: '@panel',
+      requirement: 'panel',
       requirer: './main.js',
       root: './addon/'
       type: 'system',
       path: './std/panel.js'
     }
     {
-      requirement: '@devtools/scratchpad',
+      requirement: 'devtools/scratchpad',
       requirer: './main.js',
       root: './addon/,
       type: 'system',
@@ -84,7 +86,7 @@ expected paths:
       requirement: 'tabs',
       requirer: './main.js',
       root: './addon',
-      type: 'external',
+      type: 'system',
       path: './tabs.js'
     }
     {
@@ -96,19 +98,22 @@ expected paths:
     }
     />
 
-*Note: `path` on 'local' and 'external' nodes are relative to add-on
-`root`. For 'system' nodes it is relative to an add-on SDK `lib`.*
+*Note: `path` on 'local' and 'external' nodes are relative
+to add-on `root`. For 'system' nodes it is relative to a
+loader `baseURI` (In case of SDK add-on's it's
+`resource:///modules/`).
  
 ## 3. Locating requirements
 
-In this iteration linker locates module requirements from graph in the
-filesystem. This process is type specific, so requirements grpah is
-fork-joined by a node types.
+In this iteration linker locates module requirements from
+graph in the filesystem. This process is type specific, so
+requirements grpah is fork-joined by a node types.
 
 ### local
 
-Local requirements are located under the node `path` relative to the
-add-on root. Nodes are expanded with an information of file existence:
+Local requirements are located under the node `path`
+relative to the add-on root. Nodes are expanded with an
+information of file existence:
 
     <stream
     {
@@ -123,9 +128,9 @@ add-on root. Nodes are expanded with an information of file existence:
       
 ### system
 
-System requirements are located under the node `path` relative to the
-add-on SDK `lib`. Nodes are expanded with an information of file
-existence:
+System requirements are located under the node `path`
+relative to the add-on SDK `lib`. Nodes are expanded
+with an information of file existence:
 
     <stream
     {
@@ -148,9 +153,9 @@ existence:
     
 ### external
 
-External dependencies are located under under the node `path` relative
-to `@modules` directory in an add-on `root`. Nodes are expanded with an
-information of file existence:
+External dependencies are located under under the node
+`path` relative to `@modules` directory in an add-on `root`.
+Nodes are expanded with an information of file existence:
 
     <stream
     {
@@ -181,14 +186,15 @@ information of file existence:
 
 ## 4. Backwards compatibility
 
-In this iteration graph is fork-joined for `external` type nodes
-that were not located (node `located` is `false`). We do this
-several times, once per fallback algorithm:
+In this iteration graph is fork-joined for `external` type
+nodes that were not located (node `located` is `false`). We
+do this several times, once per fallback algorithm:
 
 ### system ?
 
-Assuming that user meant system module we fork-join sub-graph to
-refine nodes that can be discovered in add-on SDK `lib`:
+Assuming that user meant system module we fork-join
+sub-graph to refine nodes that can be discovered in
+add-on SDK `lib`:
 
     {
       requirement: 'tabs',
@@ -211,37 +217,41 @@ found under the node `path` resolved to it's `requirer`:
       requirer: './main.js',
       root: './addon',
       type: 'deprecated',
-      correction: { type: 'local', requirement: './foo/bar' },
+      correction: {
+        type: 'local',
+        requirement: './foo/bar'
+      },
       path: './foo/bar.js',
       located: true
     }
 
 ### test magic ?
 
-If we run linker in test mode we fork-join sub-graph to refine
-nodes that could have being discovered if we were running `cfx test`
-in older versions of cfx. If node `path` relative to add-on `root`
-exists we enhance node accordingly.
+If we run linker in test mode we fork-join sub-graph to
+refine nodes that could have being discovered if we were
+running `cfx test` in older versions of cfx. If node `path`
+relative to add-on `root` exists we enhance node
+accordingly.
 
 ## 5. Graph analyzes
 
-In this iteration we filter graph by nodes of `deprecated` type and
-log deprecation warnings with instructions of correct requirement
-forms. Then we filter graph by all non-system type nodes that could
-not be located report errors and quit.
+In this iteration we filter graph by nodes of `deprecated`
+type and log deprecation warnings with instructions of
+correct requirement forms. Then we filter graph by all
+non-system type nodes that could not be located report
+errors and quit.
 
 ## 6. Traverse tree
 
-In this iteration we traverse nested requirements by processing each
-node through linker process described by this document. Once we're
-done traversing a tree we flatten in down.
+In this iteration we traverse nested requirements by
+processing each node through linker process described by
+this document. Once we're done traversing a tree we flatten
+in down.
 
 ## 7. Normalization
 
-In this iteration we normalize manifest to standard compilation ready
-form **MOST LIKELY TO A CURRENT MANIFEST FORM, BUT NEED TO STUDY IT
-FIRST** 
-
+In this iteration we normalize manifest to standard
+compilation ready form:
 
 ```js
 {
@@ -254,9 +264,9 @@ FIRST**
   "./utils/model": {
     "type": "local",
     "requirements": {
-      "@panel": "@sdk/panel",
+      "panel": "sdk/panel",
       "api-utils/functional": "api-utils/functional",
-      "@devtools/scratchpad": "@devtools/scratchpad",
+      "devtools/scratchpad": "devtools/scratchpad",
       "./controller": "./utils/controller",
       "backbone/events": "backbone/events"
     }
@@ -269,15 +279,15 @@ FIRST**
   },
   "api-utils/functional": {
     "type": "deprecated",
-    "correction": "@sdk/functional"
+    "correction": "sdk/functional"
   },
-  "@sdk/functional": {
+  "sdk/functional": {
     "type": "std"
   },
-  "@panel": {
+  "panel": {
     "type": "std"
   },
-  "@devtools/scratchpad": {
+  "devtools/scratchpad": {
     "type": "system"
   },
   "backbone/events": {
