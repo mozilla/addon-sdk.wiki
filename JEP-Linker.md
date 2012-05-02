@@ -272,7 +272,7 @@ compilation ready form:
     }
   },
   "./utils/controller": {
-    "type": "local"
+    "type": "local",
     "requirements": {
       // ...
     }
