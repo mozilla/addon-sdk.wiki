@@ -297,4 +297,4 @@ compilation ready form:
 ```
 
 This manifest format can be later visualized using a tool to help reviewers.
-Example of how this might look like http://gistview.github.com/#4808c8a89595b1939b8d 
+Example of how this might look like http://bl.ocks.org/2582184
