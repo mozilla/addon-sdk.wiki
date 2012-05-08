@@ -37,12 +37,32 @@ require('tabs')     // => resource:///modules/sdk/tabs.js
 
 Every commit in SDK's repository will invoke a hook, that will pull changes
 from SDK's repository to an associated directory
-[mozilla-central/browser/modules/sdk](https://github.com/Gozala/mozilla-central/tree/master/browser/modules/sdk).
+[mozilla-central/browser/modules/sdk](https://github.com/Gozala/mozilla-central/tree/master/browser/modules/sdk/)
 Each SDK branch will synchronization with an associated repository:
  
-[master](https://github.com/mozilla/addon-sdk/tree/master/) =>
-[Nightly](https://hg.mozilla.org/mozilla-central/)
-[stabilization](https://github.com/mozilla/addon-sdk/tree/stabilization) =>
-[Aurora](https://hg.mozilla.org/releases/mozilla-aurora/)
-[release](https://github.com/mozilla/addon-sdk/tree/release) =>
-[Beta](https://hg.mozilla.org/releases/mozilla-beta/)
+[addon-sdk/master](https://github.com/mozilla/addon-sdk/tree/master/) =>
+[Firefox Nightly](https://hg.mozilla.org/mozilla-central/)  
+[addon-sdk/stabilization](https://github.com/mozilla/addon-sdk/tree/stabilization) =>
+[Firefox Aurora](https://hg.mozilla.org/releases/mozilla-aurora/)  
+[addon-sdk/release](https://github.com/mozilla/addon-sdk/tree/release) =>
+[Firefox Beta](https://hg.mozilla.org/releases/mozilla-beta/)  
+
+## Toolkit modules
+
+Some modules in SDK and possibly in other projects may be generic
+enough to be more appropriate under Mozilla toolkit. Such SDK modules
+will be placed under distinct `SDK/lib/toolkit/`. These modules will
+be moved from `/browser/modules/sdk/toolkit/` to `/browser/modules/toolkit/`
+at firefox build-time and will be treated by loader as yet another
+project directory under `baseURI`. Also, other projects may have distinct
+directories for toolkit modules that can be merged to `/browser/modules/toolkit/`
+at build time.
+
+## Platform specific modules
+
+SDK may contain platform specific modules which in a future will contain
+compatibility metadata as described in
+[Bug 725409](https://bugzilla.mozilla.org/show_bug.cgi?id=725409). At application
+build time modules incompatible with it will be removed. Other projects
+providing such modules will be able to use same metadata format and tooling
+to archive same result.
