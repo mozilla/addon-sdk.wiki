@@ -1,68 +1,105 @@
-This document describes proposal of where SDK modules should appear in
-Firefox and how should it be placed there. 
+This document describes proposal how and where add-on SDK module
+should synchronize with mozilla-central and where should they
+appear at runtime.
 
-## Rationale
 
-Landing SDK into Firefox means exposing core library modules under some
-URIs such that each add-on's loader will remain capable of loading them
-as necessary. Landing to Firefox should not require changes to a
-development process of Add-on SDK, which means that core SDK modules
-will have to be pulled from SDK repo at build time or synced with Mozilla
-central on push in SDK repo.
+Landing to Firefox should not require changes in a development process of
+Add-on SDK. This means that core SDK modules will continue to be developed
+on SDK's github repository and changes landed there will be synchronized
+with specific locations in mozilla-central.
+  
 
-## Exposing modules
+All CommonJS style modules at runtime will be exposed under **base**
+resource URI `resource:///modules/` and will have `.js` file extension
+(which should help to differentiate them from existing `.jsm` style
+modules). Although some modules like module loader itself, maybe
+explicitly made to be also loadable as `.jsm` thorough `Cu.import`.
 
-All CommonJS type modules will be exposed under some base resource URI
-like `resource:///modules/` and will have `.js` file extension. Core
-SDK modules will be exposed under `{{baseURI}}/sdk/`. Different projects
-will be able to expose their CommonJS type modules in similar way by
-maintaining their own `{{baseURI}}/project-name/` directory. SDK's
-CommonJS module loader will resolves non-relative module requirements
-relative to loader's `{{baseURI}}`:
+
+Core SDK modules will be exposed under `resource:///modules/sdk/`
+URL. Other projects should use same pattern and expose their
+CommonJS type modules in similar locations like
+`resource:///modules/{{project}}/`. Separate directories per
+project will avoid naming conflicts between projects. CommonJS
+module loader will resolves all non-relative module requirements
+relative to loader's `baseURI` by default `resource:///modules/sdk/`: 
 
 ```js
 require('devtools/scratchpad')    // => resource:///modules/devtools/scratchpad.js
-require('sdk/functional')         // => resource:///modules/sdk/functional.js
+require('sdk/environment')        // => resource:///modules/sdk/environment.js
 ```
 
-In order to keep backwards compatibility SDK will treat single term
-require specially and will resolve it relative to SDK's own directory:
+Although different projects will have an option to choose a different
+resolution logic. SDK based add-on's will take advantage of this in
+order to keep backwards compatibility with previous versions of SDK
+and will normalize single term require statements to resolve them
+relative to SDK's sub URL `resource:///modules/sdk/`:
 
 ```js
 require('panel')    // => resource:///modules/sdk/panel.js
 require('tabs')     // => resource:///modules/sdk/tabs.js
 ```
 
+SDK's library consists of different types of modules:
+
+- Application specific ones (Firefox, Fennec, ...)
+- Shared between applications (Firefox & Fennec, Thunderbird & Firefox)
+- Generic modules that belong into mozilla toolkit.
+
+Loader will treat `toolkit` as a distinct project, making
+such modules available under `toolkit` namespace:
+
+```js
+require('toolkit/promise')
+require('toolkit/functional')
+```
+
+Since on some platforms toolkit code is exposed under
+different `resource://gre/` URI from rest of the
+application code under `resource:///` loader will have
+additional `toolkitURI` option with a default value
+`resource://gre/modules/` and all `toolkit/*` modules
+will be resolved to it instead:
+
+```js
+require('toolkit/promise')         // => resource:///modules/gre/toolkit/promise.js
+require('toolkit/functional')      // => resource:///modules/gre/toolkit/functional.js
+```
+
 ## Synchronization 
 
-Every commit in SDK's repository will invoke a hook, that will pull changes
-from SDK's repository to an associated directory
-[mozilla-central/browser/modules/sdk](https://github.com/Gozala/mozilla-central/tree/master/browser/modules/sdk/)
-Each SDK branch will synchronization with an associated repository:
- 
-[addon-sdk/master](https://github.com/mozilla/addon-sdk/tree/master/) =>
-[Firefox Nightly](https://hg.mozilla.org/mozilla-central/)  
-[addon-sdk/stabilization](https://github.com/mozilla/addon-sdk/tree/stabilization) =>
-[Firefox Aurora](https://hg.mozilla.org/releases/mozilla-aurora/)  
-[addon-sdk/release](https://github.com/mozilla/addon-sdk/tree/release) =>
-[Firefox Beta](https://hg.mozilla.org/releases/mozilla-beta/)  
+Every commit in [SDK code repository][] triggers a hook that
+pulls down changes int [Mozilla HG mirror][]. This should
+trigger another hook (or maybe it should be invoked manually
+as a part of release) synchronizing modules with a target
+applications directories.
 
-## Toolkit modules
+SDK modules will have a [metadata][bug metadata] indicating
+target application(s). This metadata will be used to synchronize
+module with a directory associated with a target location. For
+example:
 
-Some modules in SDK and possibly in other projects may be generic
-enough to be more appropriate under Mozilla toolkit. Such SDK modules
-will be placed under distinct `SDK/lib/toolkit/`. These modules will
-be moved from `/browser/modules/sdk/toolkit/` to `/browser/modules/toolkit/`
-at firefox build-time and will be treated by loader as yet another
-project directory under `baseURI`. Also, other projects may have distinct
-directories for toolkit modules that can be merged to `/browser/modules/toolkit/`
-at build time.
+- `loader.js`       target mozilla-toolkit
+  Will be synced with `mozilla-central/toolkit/addon-sdk/loader.js`
+- `chrome-mod.js`   targets firefox, fennec
+  Will be synced with `mozilla-central/browser/addon-sdk/chrome-mod.js` and
+  `mozilla-central/mobile/android/addon-sdk/chrome-mod.js`
+- `panel.js`        targets firefox
+  Will be synced `mozilla-central/browser/addon-sdk/chrome-mod.js`
 
-## Platform specific modules
+Other projects / features may employ SDK's metadata format synchronization
+scheme / tool in order to be able to develop their projects in their own
+repositories.
 
-SDK may contain platform specific modules which in a future will contain
-compatibility metadata as described in
-[Bug 725409](https://bugzilla.mozilla.org/show_bug.cgi?id=725409). At application
-build time modules incompatible with it will be removed. Other projects
-providing such modules will be able to use same metadata format and tooling
-to archive same result.
+## Builds
+
+Appropriate make files will be developed to make app specific module files
+from `mozilla-central/browser/addon-sdk/` and such available under
+`resource:///modules/sdk/` and toolkit modules from
+`mozilla-central/toolkit/addon-sdk/` available under
+`resource://gre/modules/toolkit/`. Other projects may develop similar make
+files to achieve similar results.
+
+[bug metadata]:https://bugzilla.mozilla.org/show_bug.cgi?id=725409
+[SDK code repository]:https://github.com/mozilla/addon-sdk
+[Mozilla HG mirror]:https://hg.mozilla.org/projects/addon-sdk/
