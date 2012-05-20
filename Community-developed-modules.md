@@ -90,6 +90,7 @@ Exports `promptFileOpenPicker` function for a file picker prompt
 - [Alien FX LED lights manipulation](https://github.com/ochameau/jetalienfx) by [@ochameau]
   Alien FX library for LED lights manipulation on Alienware laptops.
 - [OrderedMap](http://fidesfit-client.git.sourceforge.net/git/gitweb.cgi?p=fidesfit-client/orseis-common;a=blob_plain;f=ordered_map.js;hb=HEAD) by [@madarche], a structure to hold ordered key/value mappings (like Python dict, Ruby Hash or Java HashMap) with a "max_items" option to delete oldest key/value mappings when maximum count is reached.
+- [Zip Utils](https://github.com/voldsoftware/ziputils-jplib) by [@erikvold], a collection of zip file utility functions.
 
 ## Wanted ##
 
