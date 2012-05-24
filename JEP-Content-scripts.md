@@ -95,5 +95,5 @@ https://etherpad.mozilla.org/jetpack-content-scripts
 [content scripts]:https://addons.mozilla.org/en-US/developers/docs/sdk/latest/dev-guide/guides/two-types-of-scripts.html
 [ActorJS]:https://github.com/Gozala/actor
 [TaskJS]:http://taskjs.org/
-[Scala actors](http://www.scala-lang.org/node/242)
-[Dart isolates](http://api.dartlang.org/dart_isolate/Isolate.html)
+[Scala actors]:http://www.scala-lang.org/node/242
+[Dart isolates]:http://api.dartlang.org/dart_isolate/Isolate.html
