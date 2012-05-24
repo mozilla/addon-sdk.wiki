@@ -18,3 +18,5 @@ To champion a JEP, assign it the next available integer and create a wiki page f
 - [Linker](JEP-Linker)
 - [SDK in Firefox](JEP SDK in Firefox)
 - [Metadata](JEP-Metadata)
+- [Collections](JEP-Collections)
+- [Content scripts](JEP-Content-scripts)
