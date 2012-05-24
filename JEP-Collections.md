@@ -68,6 +68,9 @@ similar to generalize it further. Also we could use
 `Array.prototype` methods on arrays to guard against tempered
 ones.
 
+# Discussion
+https://etherpad.mozilla.org/jetpack-collections
+
 # More read
 
 - [Clojure reducers](http://clojure.com/blog/2012/05/08/reducers-a-library-and-model-for-collection-processing.html)
