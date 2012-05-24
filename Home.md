@@ -4,3 +4,4 @@ Welcome to the Jetpack Project! Jetpack's mission is to make it easy to create a
 
 - [Community developed modules](wiki/Community-developed-modules)
 - [Jetpack Enhancement Proposal](wiki/JEP)
+- [Code Styleguide](wiki/Code-Styleguide)
