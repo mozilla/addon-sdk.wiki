@@ -40,5 +40,8 @@ https://etherpad.mozilla.org/jetpack-disposable
 
 # Prior art
 
-- [.Net IDisposable]:http://msdn.microsoft.com/en-us/library/system.idisposable.aspx#Y967
-- [Java Disposable]:http://docs.oracle.com/html/E15725_01/com/tangosol/util/Disposable.html
+- [.Net IDisposable][]
+- [Java Disposable][]
+
+[.Net IDisposable]:http://msdn.microsoft.com/en-us/library/system.idisposable.aspx#Y967
+[Java Disposable]:http://docs.oracle.com/html/E15725_01/com/tangosol/util/Disposable.html
