@@ -1,0 +1,44 @@
+One of the big advantages that SDK APIs provide is an automatic
+cleanup on unload. Unfortunately only consumers of high level APIs
+take advantage of this. API implementations still register unload
+hooks at instantiation and then clean up after them-self on unolad
+or unregister listeners. This is not ideal, requires boiler plate
+code and is prone to error.
+
+## Solution
+
+SDK could implement base class to take care of the main boilerplate.
+All the rest APIs will just have to subclass and implement `dispose`
+method to release resources associated with an instance, which can
+happen either at destruction or on unload:
+
+
+```js
+var Foo = Class({
+  extends: Disposable,
+  // Disposable class implements `initialize` that registers
+  // unload listener then delegates to `this.setup`. Unless
+  // You need to do something earlier it's best to use `setup`
+  // for initialization.
+  setup: function setup(options) {
+    // setup your instance
+  },
+
+  /* .... */
+  
+  // Disposable class implements `destroy` method that unregisters
+  // unload listener and then delegates to `this.dispose`. If unload
+  // happens before `destroy` listener registered by `initialize`
+  // will delegate to `dispose` to let it cleanup after itself. 
+  dispose: function dispose() {
+  }
+});
+```
+# Discussion
+
+https://etherpad.mozilla.org/jetpack-disposable
+
+# Prior art
+
+- [.Net IDisposable]:http://msdn.microsoft.com/en-us/library/system.idisposable.aspx#Y967
+- [Java Disposable]:http://docs.oracle.com/html/E15725_01/com/tangosol/util/Disposable.html
