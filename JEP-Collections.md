@@ -7,7 +7,7 @@ employed to use consistent API across other types we deal with.
 
 - Many XPCOM APIs return instances of [nsISimpleEnumerator][]
 - Some code uses Mozilla specific, non standard [iterators & generators][moz iterators & generators]
-- JS [Array]'s
+- JS `Array`'s
 - JS objects used as hash maps.
 - Some APIs represent collections of items as objects that can be
   iterated via `for` but `object[key]` is not a `value` mapped to a `key`.
