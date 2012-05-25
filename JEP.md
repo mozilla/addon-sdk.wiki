@@ -20,3 +20,4 @@ To champion a JEP, assign it the next available integer and create a wiki page f
 - [Metadata](JEP-Metadata)
 - [Collections](JEP-Collections)
 - [Content scripts](JEP-Content-scripts)
+- [Disposable](JEP-Disposable)
