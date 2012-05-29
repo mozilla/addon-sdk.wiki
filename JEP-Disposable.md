@@ -1,7 +1,7 @@
 One of the big advantages that SDK APIs provide is an automatic
 cleanup on unload. Unfortunately only consumers of high level APIs
 take advantage of this. API implementations still register unload
-hooks at instantiation and then clean up after them-self on unolad
+hooks at instantiation and then clean up after them-self on unload
 or unregister listeners. This is not ideal, requires boiler plate
 code and is prone to error.
 
