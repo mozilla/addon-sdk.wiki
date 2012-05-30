@@ -5,6 +5,16 @@ In some cases it also maybe neat to have an ability to share content
 script instance in different APIs contexts like `PageMod` and
 `ContextMenu` for example.
 
+# Relevant bugs
+
+- [Bug 755963](https://bugzilla.mozilla.org/show_bug.cgi?id=755963)
+- [Bug 753696](https://bugzilla.mozilla.org/show_bug.cgi?id=753696)
+
+# Goals
+
+- Allow reuse of content scripts
+- Allow sharing of content-scripts for different APIs (PageMod, ContextMenu)
+
 # Alternative
 
 Instead of making each API take content script related options we
