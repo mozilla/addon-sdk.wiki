@@ -5,6 +5,15 @@ hooks at instantiation and then clean up after them-self on unload
 or unregister listeners. This is not ideal, requires boiler plate
 code and is prone to error.
 
+## Goals
+
+- Reduce boilerplate required for doing handling unloads
+- Provide clean alternative to `unload.ensure` that would not require mutations
+  and will work for frozen objects.
+- Bake-in unload handling into core such that each module will no
+  longer have to require `unload`.
+  
+
 ## Solution
 
 SDK could implement base class to take care of the main boilerplate.
