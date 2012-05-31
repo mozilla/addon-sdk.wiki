@@ -18,6 +18,9 @@ var Bar = Class({
     bars.push(this);
     // ...
   },
+
+  /* .... */
+
   destroy: function() {
     // ...
     bars.splice(bars.indexOf(this), 1);
