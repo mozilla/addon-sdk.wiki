@@ -13,15 +13,15 @@ require('unload').when(function() {
 
 var bars = [];
 var Bar = Class({
-    initialize: funciton(options) {
-        // ....
-        bars.push(this);
-        // ...
-    },
-    destroy: function() {
-        // ...
-        bars.splice(bars.indexOf(this), 1);
-    }
+  initialize: funciton(options) {
+    // ....
+    bars.push(this);
+    // ...
+  },
+  destroy: function() {
+    // ...
+    bars.splice(bars.indexOf(this), 1);
+  }
 });
 ```
 
