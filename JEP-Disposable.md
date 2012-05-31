@@ -3,7 +3,27 @@ cleanup on unload. Unfortunately only consumers of high level APIs
 take advantage of this. API implementations still register unload
 hooks at instantiation and then clean up after them-self on unload
 or unregister listeners. This is not ideal, requires boiler plate
-code and is prone to error.
+code and is prone to error. All of the APIs today do something along
+these lines
+
+```js
+require('unload').when(function() {
+   while (bars.length) bars.shift().destroy()
+});
+
+var bars = [];
+var Bar = Class({
+    initialize: funciton(options) {
+        // ....
+        bars.push(this);
+        // ...
+    },
+    destroy: function() {
+        // ...
+        bars.splice(bars.indexOf(this), 1);
+    }
+});
+```
 
 ## Goals
 
