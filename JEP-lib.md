@@ -12,7 +12,7 @@ have to move into `lib/` folder instead.
 - Must be easy to map layout to mozilla-central
   (see [SDK in Firefox](./JEP-SDK-in-Firefox) for more details)
 
-## Proposal
+# Proposal
 
 All modules targeting **toolkit** will be located into `lib/toolkit` to
 feel natural when requiring `require('toolkit/promise')`. Only high level
@@ -164,5 +164,16 @@ lib
 27 directories, 108 files
 ```
 
+# Issues
+
+- Low level modules will still have to be required as
+  `require('sdk/core/heritage')` instead of
+  `require('core/heritage')` since all SDK modules will
+  be located in a single place in a tree. This makes
+  layout little awkward.
+
+# Discussion
+
+https://etherpad.mozilla.org/JEP-lib
 [pull request]:https://github.com/mozilla/addon-sdk/pull/455
 [packageless]:https://github.com/mozilla/addon-sdk/wiki/JEP-packageless
