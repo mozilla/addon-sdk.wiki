@@ -1,6 +1,30 @@
-This document describes how files may be arranged in packagless SDK.
+Once SDK will go [packageless][] it's tree will need to be restructured
+appropriately. Since SDK will no longer have  **packages** directory
+with that name will have to go away and all the modules under it will
+have to move into `lib/` folder instead. 
+
+# Goals
+
+- Tree must reflect difference between:
+  - High level API modules
+  - Internal modules
+  - Toolkit modules
+- Must be easy to map layout to mozilla-central
+  (see [SDK in Firefox](./JEP-SDK-in-Firefox) for more details)
+
+## Proposal
+
+All modules targeting **toolkit** will be located into `lib/toolkit` to
+feel natural when requiring `require('toolkit/promise')`. Only high level
+API modules can live under `lib/` folder so that they are more accessible
+by a consumers. All low level APIs will have to move under some directory
+in the `lib/` so that they won't work when with single term require call
+`require('foo')` stressing the fact that they are internal modules.
+
+After [described changes][pull request] tree will end up as follows:
 
 ```sh
+lib
 ├── addon
 │   ├── installer.js
 │   ├── loader.js
@@ -23,6 +47,7 @@ This document describes how files may be arranged in packagless SDK.
 │   ├── heritage.js
 │   ├── object.js
 │   ├── timers.js
+│   ├── type.js
 │   └── uuid.js
 ├── deprecated
 │   ├── api-utils.js
@@ -134,5 +159,10 @@ This document describes how files may be arranged in packagless SDK.
 │   └── utils.js
 ├── windows.js
 └── xpcom
-    └── core.js          
+    └── core.js
+
+27 directories, 108 files
 ```
+
+[pull request]:https://github.com/mozilla/addon-sdk/pull/455
+[packageless]:https://github.com/mozilla/addon-sdk/wiki/JEP-packageless
