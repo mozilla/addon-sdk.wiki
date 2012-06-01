@@ -1,6 +1,6 @@
 This document describes how files may be arranged in packagless SDK.
 
-```
+```sh
 ├── addon
 │   ├── installer.js
 │   ├── loader.js
