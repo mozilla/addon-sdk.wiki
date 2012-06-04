@@ -381,9 +381,47 @@ function bar() {
 }
 ```
 
+## Use only critical subset of Mozilla JS extensions
+
+Projects target audience consists of JS developers. Commonly JS developers
+outside of Mozilla are not familiar with Mozilla specific language extensions
+([JS 1.7][], [JS 1.8][], [E4X][]). Use of them would limit target audience or require
+higher learning curve which does not pays off with a gained benefit. There for
+we limit used extensions to a critical subset:
+
+- [Destructuring assignment][]
+```js
+var { foo, bar } = require('foo/bar');
+```
+- [let statement][] (Just use instead of `var`, avoid fancy blocks)
+```js
+// Good
+if (x > y) {
+  let gamma = 12.7 + y;  
+  // ...
+}
+
+// Bad
+if (x > y) {
+  var gamma = 12.7 + y;  
+  // ...
+}
+
+// Bad
+let (x = 10, y = 12) {  
+  console.log(x+y);
+}  
+```
+- `const` statement 
+
 ## Further Reading
 
 * [Mozilla coding style guidelines][]
 
 [JSDoc]:http://code.google.com/p/jsdoc-toolkit/wiki/TagReference
 [Mozilla coding style guidelines]:https://developer.mozilla.org/En/Developer_Guide/Coding_Style
+[JS 1.7]:https://developer.mozilla.org/en/New_in_JavaScript_1.7
+[JS 1.8]:https://developer.mozilla.org/en/New_in_JavaScript_1.8
+[E4X]:http://developer.mozilla.org/en/docs/E4X
+[Destructuring assignment]:https://developer.mozilla.org/en/New_in_JavaScript_1.7#Destructuring_assignment_%28Merge_into_own_page.2Fsection%29
+[let statement]:https://developer.mozilla.org/en/New_in_JavaScript_1.7#let_statement
