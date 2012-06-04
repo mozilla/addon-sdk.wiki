@@ -307,6 +307,80 @@ function readURI(uri) {
 }
 ```
 
+## Module Exports
+
+Exported functions should be named and defined at the top
+level module scope. Assignment to `exports` should follow
+a definition as separate statement:
+
+
+```js
+// Good
+function doSomething() {
+  // ....
+}
+exports.doSomething = doSomething;
+
+// Bad
+exports.doSomething = function() {
+  // ...
+}
+
+// Bad
+var doSomething = exports.doSomething = function doSomething() {
+  // ...
+}
+```
+
+Exported functions should be referenced via local name and not as
+an exported property. This is both faster and future proof, since
+in upcoming standard JS modules `export` will be a statement and
+exports will have to be referenced via local name:
+
+```
+// Good 
+function doThis() {
+  // ...
+  runExportedF()
+  // ...
+}
+
+// Bad
+function doThis() {
+  // ...
+  exports.runExportedF()
+  // ...
+}
+```
+
+Same rules apply to non function exports as well:
+
+
+```
+// Good
+var foo = {
+  // ...
+};
+exports.foo = foo;
+
+function bar() {
+  // ...
+  doSomething(foo);
+  // ...
+}
+
+// Bad
+
+exports.foo = {
+  // ...
+};
+function bar() {
+  // ...
+  doSomething(exports.foo);
+  // ...
+}
+```
+
 ## Further Reading
 
 * [Mozilla coding style guidelines][]
