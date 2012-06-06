@@ -100,6 +100,16 @@ from `mozilla-central/browser/addon-sdk/` and such available under
 `resource://gre/modules/toolkit/`. Other projects may develop similar make
 files to achieve similar results.
 
+## Feature page
+
+https://wiki.mozilla.org/Add-on_SDK_in_Firefox
+
+## Discussions
+
+- https://etherpad.mozilla.org/jetpack-in-firefox
+- https://etherpad.mozilla.org/jetpack-in-firefox-estimate
+
+
 [bug metadata]:https://bugzilla.mozilla.org/show_bug.cgi?id=725409
 [SDK code repository]:https://github.com/mozilla/addon-sdk
 [Mozilla HG mirror]:https://hg.mozilla.org/projects/addon-sdk/
