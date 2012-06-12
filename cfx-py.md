@@ -1,5 +1,4 @@
-
-# "cfx" internals
+# Internals
 
 > Brian Warner, warner -at- mozilla.com
 > 03-Apr-2012
