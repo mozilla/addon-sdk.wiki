@@ -1,6 +1,4 @@
-# Internals
-
-> Brian Warner, warner -at- mozilla.com
+> Brian Warner, [@warner](https://github.com/warner)
 > 03-Apr-2012
 
 (note: this describes the state of Jetpack as of early April 2012, release
