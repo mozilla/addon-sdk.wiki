@@ -2,9 +2,10 @@
 > 03-Apr-2012
 
 (note: this describes the state of Jetpack as of early April 2012, release
-1.6 or 1.7, git revision c37bf47de25551832b96a53d9cd15efe8bfa7c11. Things
-change fast in the SDK, and this document will probably be obsolete within a
-few months).
+1.6 or 1.7, git revision [c37bf47de25551832b96a53d9cd15efe8bfa7c11]
+(https://github.com/mozilla/addon-sdk/tree/c37bf47de25551832b96a53d9cd15efe8bfa7c11).
+Things change fast in the SDK, and this document will probably be obsolete
+within a few months).
 
 The Jetpack Addon-SDK contains a library of CommonJS modules (most of which
 provide access to specific browser APIs), and a "linker" which combines a
