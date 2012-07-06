@@ -62,8 +62,8 @@ additional `toolkitURI` option with a default value
 will be resolved to it instead:
 
 ```js
-require('toolkit/promise')         // => resource:///modules/gre/toolkit/promise.js
-require('toolkit/functional')      // => resource:///modules/gre/toolkit/functional.js
+require('toolkit/promise')         // => resource://gre/modules/toolkit/promise.js
+require('toolkit/functional')      // => resource://gre/modules/toolkit/functional.js
 ```
 
 ## Synchronization 
