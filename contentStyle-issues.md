@@ -44,7 +44,7 @@ In addition, in order to applying the document filtering, we have to dynamically
 add the [-moz-document] rule to any `contentStyle` and `contentStyleFile`, and
 because the [Stylesheet service][] requires a URL, we have to convert in a 
 data: URL. This is not only a bit hacky, but more important it 
-[breaks relative paths][bug 799190].
+[breaks relative paths][bug 759190].
 
 # What the Add-on developers expects?
 
