@@ -78,9 +78,8 @@ For accomplish that, [Stylesheet service][] should provides a method to register
 a stylesheet passing a second parameter that is the `-moz-document` filtering rule;
 or provides a method to [register a stylesheet to a given document][bug 737003].
 
-The [bug 737003][] basically was opened for this very reason. And it's a good
-approach if we are sure that we don't have problem with memory/performance, and
-if there is no timing issue: because we need a `document` instance, the idea is
+It's a good approach if we are sure that we don't have problem with memory/performance, 
+and if there is no timing issue: because we need a `document` instance, the idea is
 registering the stylesheet at run time for every document as soon as we receive 
 the `document-element-inserted` notification. However, similar operation on JS
 side gives to us the "flickering" effect mentioned before.
