@@ -21,3 +21,4 @@ To champion a JEP, assign it the next available integer and create a wiki page f
 - [Collections](JEP-Collections)
 - [Content scripts](JEP-Content-scripts)
 - [Disposable](JEP-Disposable)
+- [Library structure](JEP-lib)
