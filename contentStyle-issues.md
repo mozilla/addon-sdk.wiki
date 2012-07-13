@@ -67,9 +67,7 @@ Add-on.
 # How to achieve that?
 
 We should continue to use the [Stylesheet service][], in order to cover the point
-3. In that case, we probably need a new type of stylesheet ("Add-on Stylesheet" ?)
-with more "weight" than  author page; basically that behaves like an User 
-stylesheet with the "weight" of each css rule set to `!important`.
+3. If [AUTHOR_SHEET][bug 676054] type will be supported by [Stylesheet service][] we could have the exact behavior of the Style Editor without the problem of introspection.
 
 To avoid to break the paths in `contentStyleFile`, we should be able to pass
 the original URI to the [Stylesheet service][] instead convert it in data: URL.
