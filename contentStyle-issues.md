@@ -107,5 +107,5 @@ both `contentStyle*` and `contentScript*`.
 [bug 759190]: https://bugzilla.mozilla.org/show_bug.cgi?id=759190
 [bug 755606]: https://bugzilla.mozilla.org/show_bug.cgi?id=755606
 [bug 737003]: https://bugzilla.mozilla.org/show_bug.cgi?id=737003
-[bug 773602]: https://bugzilla.mozilla.org/show_bug.cgi?id=773602
+[bug 676054]: https://bugzilla.mozilla.org/show_bug.cgi?id=676054
 [Stylesheet Service]: https://developer.mozilla.org/en/Using_the_Stylesheet_Service
