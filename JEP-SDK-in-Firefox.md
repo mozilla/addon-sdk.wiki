@@ -69,7 +69,7 @@ require('toolkit/functional')      // => resource://gre/modules/toolkit/function
 ## Synchronization 
 
 Every commit in [SDK code repository][] triggers a hook that
-pulls down changes int [Mozilla HG mirror][]. This should
+pulls down changes in to the [Mozilla HG mirror][]. This should
 trigger another hook (or maybe it should be invoked manually
 as a part of release) synchronizing modules with a target
 applications directories.
