@@ -48,7 +48,7 @@ data: URL. This is not only a bit hacky, but more important it
 
 # What the Add-on developers expects?
 
-1. The `contentStyle` and `contentStyleFile` rules should overrides **by default**
+1. The `contentStyle` and `contentStyleFile` rules should [overrides by default][bug 773602]
 the rules for the same element contained in the document stylesheets and the
 stylesheet inline.
 
@@ -96,6 +96,7 @@ both `contentStyle*` and `contentScript*`.
 - [Offer a way to apply user agent stylesheet on a given document][bug 737003]
 - [css rules tested in style editor don't apply the same way via page-mod][bug 755606]
 - [contentStyleFile breaks relative paths in stylesheets][bug 759190]
+- [Add a new type of Stylesheet to use with nsIStyleSheetService that always overrides the Author Stylesheet by default][bug 773602]
 
 ## Discussion
 
@@ -106,4 +107,5 @@ both `contentStyle*` and `contentScript*`.
 [bug 759190]: https://bugzilla.mozilla.org/show_bug.cgi?id=759190
 [bug 755606]: https://bugzilla.mozilla.org/show_bug.cgi?id=755606
 [bug 737003]: https://bugzilla.mozilla.org/show_bug.cgi?id=737003
+[bug 773602]: https://bugzilla.mozilla.org/show_bug.cgi?id=773602
 [Stylesheet Service]: https://developer.mozilla.org/en/Using_the_Stylesheet_Service
