@@ -31,7 +31,7 @@ All changes must be reviewed by someone on the Jetpack review crew:
 - [@autonome][] a.k.a. **dietrich** on IRC & Bugzilla
 - [@0c0w3][]
 - [@gozala][]
-- [@mhammond)[]
+- [@mhammond][]
 - [@mykmelez][]
 - [@wbamberg][]
 - [@toolness][]
