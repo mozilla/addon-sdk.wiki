@@ -57,7 +57,7 @@ For API and developer ergonomics review, ask [@gozala].
 [@autonome]:https://github.com/autonome/
 [@0c0w3]:https://github.com/0c0w3/
 [@gozala]:https://github.com/Gozala/
-[@mhammond):https://github.com/mhammond/
+[@mhammond]:https://github.com/mhammond/
 [@mykmelez]:https://github.com/mykmelez/
 [@wbamberg]:https://github.com/wbamberg/
 [@toolness]:https://github.com/toolness/
