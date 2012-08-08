@@ -98,6 +98,8 @@ Exports `promptFileOpenPicker` function for a file picker prompt
   Polls a directory, notifies listeners of events like file added, deleted, changed, etc.
 - **IndexDB interface**
   Provides a discrete module for storing and accessing data in IndexDB, with tests!  
+- **Cookie Manager**
+  Provides access to nsICookieManager and nsICookieManager2
 
 [@Mcepl]:https://gitorious.org/~mcepl "Matěj Cepl"
 [@autonome]:https://github.com/autonome/ "Dietrich Ayala"
