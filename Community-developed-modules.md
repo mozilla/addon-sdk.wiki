@@ -65,7 +65,7 @@ Exports `promptFileOpenPicker` function for a file picker prompt
 
 ## Storage/persistence ##
 
-- [sqlite-jetpack](https://bitbucket.org/julianceballos/sqlite-jetpack/) by [@julianceballos]
+- [sqlite-jetpack](https://github.com/julianceballos/sqlite-jetpack) by [@julianceballos]
 
 ## Dev tools ##
 
