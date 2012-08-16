@@ -12,7 +12,7 @@ Exports `promptFileOpenPicker` function for a file picker prompt
 - [awesomebar](https://github.com/voldsoftware/awesomebar-jplib) by [@erikvold]
 - [Toolbar Buttons](https://github.com/voldsoftware/toolbarbutton-jplib) by [@erikvold].
   Adds buttons (ie: `toolbarbutton`) to toolbars, instead of widgets.
-- [BarButton](https://github.com/AbdullahDiaa/BarButton) by [@AbdullahDiaa].
+- [BarButton](https://github.com/AbdullahDiaa/BarButton) by [[@AbdullahDiaa](https://github.com/AbdullahDiaa)].
   Adds Images to Address bar with panels.
 - [Menuitems](https://github.com/voldsoftware/menuitems-jplib) by [@erikvold].
   Adds menu items to the main menus like 'File', 'Edit', 'Tools', etc.. 
