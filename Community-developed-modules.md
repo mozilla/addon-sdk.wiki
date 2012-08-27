@@ -14,6 +14,8 @@ Exports `promptFileOpenPicker` function for a file picker prompt
   Adds buttons (ie: `toolbarbutton`) to toolbars, instead of widgets.
 - [BarButton](https://github.com/AbdullahDiaa/BarButton) by [@AbdullahDiaa](https://github.com/AbdullahDiaa).
   Adds Images to Address bar with panels.
+- [UrlbarButton](https://github.com/voxpelli/moz-urlbarbutton) by [@VoxPelli](https://github.com/VoxPelli).
+  Adds images to address bar.
 - [Menuitems](https://github.com/voldsoftware/menuitems-jplib) by [@erikvold].
   Adds menu items to the main menus like 'File', 'Edit', 'Tools', etc.. 
 - [XUL Hotkeys](https://github.com/voldsoftware/xulkeys-jplib) by [@erikvold].
@@ -56,6 +58,8 @@ Exports `promptFileOpenPicker` function for a file picker prompt
   Collection of low level APIs mimicking Node.js APIs.
 - [resource](https://gist.github.com/3488498) by [@gozala]
   SDK API for registering new resource URIs
+- [ShowForPage](https://github.com/voxpelli/moz-showforpage) by [@VoxPelli](https://github.com/VoxPelli).
+  API for acting on page load related events.
 
 ## Async JavaScript APIs ##
 
