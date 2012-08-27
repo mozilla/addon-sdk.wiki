@@ -58,8 +58,11 @@ Exports `promptFileOpenPicker` function for a file picker prompt
   Collection of low level APIs mimicking Node.js APIs.
 - [resource](https://gist.github.com/3488498) by [@gozala]
   SDK API for registering new resource URIs
+- [chrome](https://gist.github.com/3493210) by [@gozala]
+  API for chrome URI registration
 - [ShowForPage](https://github.com/voxpelli/moz-showforpage) by [@VoxPelli](https://github.com/VoxPelli).
   API for acting on page load related events.
+
 
 ## Async JavaScript APIs ##
 
