@@ -54,6 +54,8 @@ Exports `promptFileOpenPicker` function for a file picker prompt
   API to spawn and kill child processes and manipulate their stdin/out.
 - [moz-js](https://github.com/ochameau/moz-js) by [@ochameau]
   Collection of low level APIs mimicking Node.js APIs.
+- [resource](https://gist.github.com/3488498) by [@gozala]
+  SDK API for registering new resource URIs
 
 ## Async JavaScript APIs ##
 
