@@ -22,6 +22,8 @@ Exports `promptFileOpenPicker` function for a file picker prompt
   Creates XUL `<key>` elements.
 - [User Scripts](https://github.com/scriptish/userscripts-jetpack-package) by [@erikvold].
   Runs user scripts (used by Scriptish and Greasemonkey).
+- [UserStyles](https://github.com/voldsoftware/userstyles-jplib) by [@erikvold]
+  Add CSS to any page, including chrome URIs with user styles
 - [Sys tray](https://github.com/ochameau/jetintray) by [@ochameau]
   Jetpack library to create system tray.
 - [Chrome-mod](https://github.com/ochameau/tree-tabs/blob/master/lib/chrome-mod.js) by [@ochameau].
@@ -47,8 +49,6 @@ Exports `promptFileOpenPicker` function for a file picker prompt
   Supports async protocol handlers.
 - [Sync for Panorama](https://github.com/ttaubert/sync-for-panorama) by [@ttaubert]
   show synchronized devices as dedicated groups in Panorama
-- [UserStyles](https://github.com/voldsoftware/userstyles-jplib) by [@erikvold]
-  Add CSS to any page, including chrome URIs with user styles
   (used by [Stylish](https://addons.mozilla.org/en-US/firefox/addon/stylish/)). 
 - [IO](https://github.com/Gozala/jetpack-io) by [@gozala]
   NodeJS style IO for jetpack.
