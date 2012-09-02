@@ -113,15 +113,13 @@ Exports `promptFileOpenPicker` function for a file picker prompt
 - **Cookie Manager**
   Provides access to nsICookieManager and nsICookieManager2
 - **Notifications**
-  Provides the ability to make notifications:
-  * [see here](https://developer.mozilla.org/en-US/docs/DOM/Displaying_notifications)
-  * [and here for more information](https://developer.mozilla.org/en-US/docs/XPCOM_Interface_Reference/nsIAlertsService).
+  Provides the ability to make notifications, [see here](https://developer.mozilla.org/en-US/docs/DOM/Displaying_notifications), [and here for more information](https://developer.mozilla.org/en-US/docs/XPCOM_Interface_Reference/nsIAlertsService).
 - **Doorhangers**
-  https://developer.mozilla.org/en-US/docs/Using_popup_notifications
+  [Doorhangers docs](https://developer.mozilla.org/en-US/docs/Using_popup_notifications)
 - **Notification box**
-  https://developer.mozilla.org/en-US/docs/XUL/notificationbox
-_ **Menu**
-  https://developer.mozilla.org/en-US/docs/HTML/Element/menu
+  [notificationbox docs](https://developer.mozilla.org/en-US/docs/XUL/notificationbox)
+- **Menu**
+  [menu docs](https://developer.mozilla.org/en-US/docs/HTML/Element/menu)
   
 
 [@Mcepl]:https://gitorious.org/~mcepl "Matěj Cepl"
