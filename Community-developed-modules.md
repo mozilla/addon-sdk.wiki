@@ -30,7 +30,7 @@ Exports `promptFileOpenPicker` function for a file picker prompt
   Like page-mod, but for chrome documents. Allows modifying browser UI with a chrome script.
 - [Addon Provider](https://github.com/erikvold/addonprovider-jplib) by [@erikvold].
   Extends the Extension Manager with a new addon type.
-- [Addon Warning](https://github.com/erikvold/addon-warning-jplib)
+- [Addon Warning](https://github.com/erikvold/addon-warning-jplib) by [@erikvold].
   Adds a warning tab that can be used to ask for a confirmation.
 
 ## Web APIs ##
