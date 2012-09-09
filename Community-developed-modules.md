@@ -105,6 +105,7 @@ Exports `promptFileOpenPicker` function for a file picker prompt
 - [OrderedMap](http://fidesfit-client.git.sourceforge.net/git/gitweb.cgi?p=fidesfit-client/orseis-common;a=blob_plain;f=ordered_map.js;hb=HEAD) by [@madarche], a structure to hold ordered key/value mappings (like Python dict, Ruby Hash or Java HashMap) with a "max_items" option to delete oldest key/value mappings when maximum count is reached.
 - [Zip Utils](https://github.com/voldsoftware/ziputils-jplib) by [@erikvold], a collection of zip file utility functions.
 - [Panic!](https://github.com/erikvold/panic-jplib) by [@erikvold], a module that can cause a panic!
+- [Fennec Utils](https://github.com/erikvold/fennec-utils-jplib), quickly hacked together modules for Fennec, like context menu items.
 
 ## Wanted ##
 
