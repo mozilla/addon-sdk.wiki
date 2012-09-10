@@ -64,6 +64,7 @@ Exports `promptFileOpenPicker` function for a file picker prompt
   API for chrome URI registration
 - [ShowForPage](https://github.com/voxpelli/moz-showforpage) by [@VoxPelli](https://github.com/VoxPelli).
   API for acting on page load related events.
+- [Geolocation](https://github.com/ZER0/geolocation)
 
 
 ## Async JavaScript APIs ##
