@@ -69,16 +69,7 @@ Stability ratings: 0-5
 
 These ratings are taken from: https://gist.github.com/1776425
 
-We can keep the same number values to be "compatible", or use directly the
-string version to be more explicit, so instead of:
-
-```js
-module.metadata = {
-  "only-supports": ["Firefox"],
-  "stability": 1
-}
-```
-Having:
+We decided to be more explicit and use the text values instead of the number values:
 
 ```js
 module.metadata = {
@@ -89,6 +80,8 @@ module.metadata = {
 
 The `cfx` should warn the developer in case is using a `deprecated`,
 `experimental` or `Unstable` module.
+
+**Note**: it's probably better if we reduce the warning only to `deprecated` modules, because the number of `experimental` and `unstable` in the Add-on SDK core add-on kit and api-utils are a lot. Maybe we could add a flag to cfx, similar to "use strict", that produce warning in everything is less than `"Stable"`.
 
 ## Applications support
 
