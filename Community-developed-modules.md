@@ -32,6 +32,8 @@ Exports `promptFileOpenPicker` function for a file picker prompt
   Extends the Extension Manager with a new addon type.
 - [Addon Warning](https://github.com/erikvold/addon-warning-jplib) by [@erikvold].
   Adds a warning tab that can be used to ask for a confirmation.
+- [Find Bar](https://github.com/erikvold/findbar-jplib) by [@erikvold].
+  Allows one to add find bar suggestions.
 
 ## Web APIs ##
 
