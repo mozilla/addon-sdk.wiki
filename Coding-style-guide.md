@@ -70,6 +70,17 @@ const Foo = Math.random();
 var FOO = Math.random();
 let FOO = Math.random();
 ```
+A notable exception is when you're requiring objects from modules. It is considered a good practice use `const`. In this case the convention above is not applied:
+
+```js
+// Good
+const widget = require("widget");
+const { foo, bar } = require('foo/bar');
+
+// Bad
+const WIDGET = require("widget");
+```
+
 ## Functions
 
 Do not declare function within blocks.
