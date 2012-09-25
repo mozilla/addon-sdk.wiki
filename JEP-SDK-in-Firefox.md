@@ -1,115 +1,81 @@
-This document describes proposal how and where add-on SDK module
-should synchronize with mozilla-central and where should they
-appear at runtime.
+# Integrating Addon-sdk with Firefox
+
+This document outlines process of landing core parts of Add-on SDK to the mozilla-central to be shipped with a rest of the Firefox.
+
+See: [Bug 731779]
+
+## Development process
+
+One of the core goals is to preserve current development ergonomics and maybe share those with other teams. This means following:
+
+	- Canonical repository remains on github.
+	- Code can be contributed via pull requests or patches in bugzilla.
+	- Changes to SDK modules should not require Firefox builds.  
+### Sync addon-sdk code with mozilla central
+
+Jetpack project will have it's own clone of mozilla-central with a **addon-sdk** top level directory containing git clone of [Addon-sdk repo]. `.hgignore` file will make sure that git history will be ignored. Changes from [addon-sdk repo]'s special **integration** branch will be pulled down once a week by a Jetpack team's release engineer, committed to SDK's mozilla-central clone and then merged with official mozilla-central. Changes to **integration** branch will be merged once a week from **master** using --no-ff flag to create own a merge commit.
+See: [Bug 793916]
+
+Appropriate make files will incorporate SDK modules from mozilla-central's **addon-sdk** folder into a firefox builds.
+See: [Bug 793928]
 
 
-Landing to Firefox should not require changes in a development process of
-Add-on SDK. This means that core SDK modules will continue to be developed
-on SDK's github repository and changes landed there will be synchronized
-with specific locations in mozilla-central.
-  
+### Reverts from mozilla central
 
-All CommonJS style modules at runtime will be exposed under **base**
-resource URI `resource:///modules/` and will have `.js` file extension
-(which should help to differentiate them from existing `.jsm` style
-modules). Although some modules like module loader itself, maybe
-explicitly made to be also loadable as `.jsm` thorough `Cu.import`.
+Any change reverted from mozilla-central will also be reverted
+on SDK clone of mozilla-central. In addition associated merge commit in git will be reverted on SDK **integration** branch and merged back to **master**. This way revert will propagate back to the **master** branch. Any fixes will have to create new commits and go through the above described process to end up in the mozilla-central.
 
+### Reverts in sdk master
 
-Core SDK modules will be exposed under `resource:///modules/sdk/`
-URL. Other projects should use same pattern and expose their
-CommonJS type modules in similar locations like
-`resource:///modules/{{project}}/`. Separate directories per
-project will avoid naming conflicts between projects. CommonJS
-module loader will resolves all non-relative module requirements
-relative to loader's `baseURI` by default `resource:///modules/sdk/`: 
+Changes that causing tree colour changes from green will be reverted to make sure that **integration** branch is always green.
 
-```js
-require('devtools/scratchpad')    // => resource:///modules/devtools/scratchpad.js
-require('sdk/environment')        // => resource:///modules/sdk/environment.js
-```
+### File layout changes
 
-Although different projects will have an option to choose a different
-resolution logic. SDK based add-on's will take advantage of this in
-order to keep backwards compatibility with previous versions of SDK
-and will normalize single term require statements to resolve them
-relative to SDK's sub URL `resource:///modules/sdk/`:
+SDK modules layout and packaging will be changed to reflect one used in firefox. More details on this subject has being described under [JEP lib](https://github.com/mozilla/addon-sdk/wiki/JEP-lib)
+See: [Bug 787346]
 
-```js
-require('panel')    // => resource:///modules/sdk/panel.js
-require('tabs')     // => resource:///modules/sdk/tabs.js
-```
+### CFX changes
 
-SDK's library consists of different types of modules:
+CFX tool needs to be updated to add compatibility with a new module layout described above.
+See: [Bug 793924]
 
-- Application specific ones (Firefox, Fennec, ...)
-- Shared between applications (Firefox & Fennec, Thunderbird & Firefox)
-- Generic modules that belong into mozilla toolkit.
+CFX also will have to recognize modules shipped with a firefox and create appropriate entries in generated manifest file.
+See: [Bug 793925]
 
-Loader will treat `toolkit` as a distinct project, making
-such modules available under `toolkit` namespace:
+### Document generation
 
-```js
-require('toolkit/promise')
-require('toolkit/functional')
-```
+Documentation generator will need to recognize new file layout and how these files map to the modules in the firefox.
+See: [Bug 793926]
 
-Since on some platforms toolkit code is exposed under
-different `resource://gre/` URI from rest of the
-application code under `resource:///` loader will have
-additional `toolkitURI` option with a default value
-`resource://gre/modules/` and all `toolkit/*` modules
-will be resolved to it instead:
+## Contributions
 
-```js
-require('toolkit/promise')         // => resource://gre/modules/toolkit/promise.js
-require('toolkit/functional')      // => resource://gre/modules/toolkit/functional.js
-```
+Any changes to the SDK codebase will go through standard review process. Contributor will have an option either submitting a
+pull request against [addon-sdk repo] or submitting a patch
+against addon-sdk or mozilla-central repos in bugzilla. Since mozilla-central will contain complete addon-sdk repo patches will remain compatible.
 
-## Synchronization 
+## Testing
 
-Every commit in [SDK code repository][] triggers a hook that
-pulls down changes in to the [Mozilla HG mirror][]. This should
-trigger another hook (or maybe it should be invoked manually
-as a part of release) synchronizing modules with a target
-applications directories.
+Add-on SDK test runner suite will have to be integrated into
+mozilla test suite and be enabled to run on each commit.
+Since changes from master will end up into mozilla-central once a week we'll have to keep either current tinderbox infrastructure or integrate try-server with github via hooks, similar to B2G team.
+See: [Bug 793921]
 
-SDK modules will have a [metadata][bug metadata] indicating
-target application(s). This metadata will be used to synchronize
-module with a directory associated with a target location. For
-example:
+## Development
 
-- `loader.js`       target mozilla-toolkit
-  Will be synced with `mozilla-central/toolkit/addon-sdk/loader.js`
-- `chrome-mod.js`   targets firefox, fennec
-  Will be synced with `mozilla-central/browser/addon-sdk/chrome-mod.js` and
-  `mozilla-central/mobile/android/addon-sdk/chrome-mod.js`
-- `panel.js`        targets firefox
-  Will be synced `mozilla-central/browser/addon-sdk/chrome-mod.js`
+Loader will have to recognise special `sdk.local.path` preference. If such preference is set, loader will use specified location for leading modules instead of `resource:///modules/commonjs/`.
 
-Other projects / features may employ SDK's metadata format synchronization
-scheme / tool in order to be able to develop their projects in their own
-repositories.
+This will enable faster iterations over SDK codebase once loader will sdk is integrated into Firefox.
+See: [Bug 793912]
 
-## Builds
+ 
 
-Appropriate make files will be developed to make app specific module files
-from `mozilla-central/browser/addon-sdk/` and such available under
-`resource:///modules/sdk/` and toolkit modules from
-`mozilla-central/toolkit/addon-sdk/` available under
-`resource://gre/modules/toolkit/`. Other projects may develop similar make
-files to achieve similar results.
-
-## Feature page
-
-https://wiki.mozilla.org/Add-on_SDK_in_Firefox
-
-## Discussions
-
-- https://etherpad.mozilla.org/jetpack-in-firefox
-- https://etherpad.mozilla.org/jetpack-in-firefox-estimate
-
-
-[bug metadata]:https://bugzilla.mozilla.org/show_bug.cgi?id=725409
-[SDK code repository]:https://github.com/mozilla/addon-sdk
-[Mozilla HG mirror]:https://hg.mozilla.org/projects/addon-sdk/
+[addon-sdk repo]:https://github.com/mozilla/addon-sdk
+[Bug 793912]:https://bugzilla.mozilla.org/show_bug.cgi?id=793912
+[Bug 731779]:https://bugzilla.mozilla.org/show_bug.cgi?id=731779
+[Bug 793916]:https://bugzilla.mozilla.org/show_bug.cgi?id=793916
+[Bug 793921]:https://bugzilla.mozilla.org/show_bug.cgi?id=793921
+[Bug 787346]:https://bugzilla.mozilla.org/show_bug.cgi?id=787346
+[Bug 793924]:https://bugzilla.mozilla.org/show_bug.cgi?id=793924
+[Bug 793925]:https://bugzilla.mozilla.org/show_bug.cgi?id=793925
+[Bug 793926]:https://bugzilla.mozilla.org/show_bug.cgi?id=793926
+[Bug 793928]:https://bugzilla.mozilla.org/show_bug.cgi?id=793928
