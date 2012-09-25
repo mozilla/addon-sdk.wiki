@@ -48,6 +48,18 @@ CFX also will have to recognize modules shipped with a firefox and create approp
 
 See: [Bug 793925]
 
+### Add-on builder changes
+
+
+
+Backwards incompatible changes will be made to CFX to support SDK integration with firefox. Add-on builder will need to incorporate those CFX changes to remain compatible with new versions of SDK.
+
+See: [Bug 793932]
+
+Build UI and parts of the backend will need have to change to reflect the fact that modules are shipped with firefox.
+
+See: [Bug 793934]
+
 ### Document generation
 
 Documentation generator will need to recognize new file layout and how these files map to the modules in the firefox.
@@ -88,3 +100,5 @@ See: [Bug 793912]
 [Bug 793925]:https://bugzilla.mozilla.org/show_bug.cgi?id=793925
 [Bug 793926]:https://bugzilla.mozilla.org/show_bug.cgi?id=793926
 [Bug 793928]:https://bugzilla.mozilla.org/show_bug.cgi?id=793928
+[Bug 793932]:https://bugzilla.mozilla.org/show_bug.cgi?id=793932
+[Bug 793934]:https://bugzilla.mozilla.org/show_bug.cgi?id=793934
