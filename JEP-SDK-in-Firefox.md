@@ -30,17 +30,17 @@ on SDK clone of mozilla-central. In addition associated merge commit in git will
 
 ### Reverts in sdk master
 
-Changes that causing tree colour changes from green will be reverted to make sure that **integration** branch is always green.
+Changes that cause cause test failures ( anything but green ) will be reverted to make sure that the **integration** branch is always green.
 
 ### File layout changes
 
-SDK modules layout and packaging will be changed to reflect one used in firefox. More details on this subject has being described under [JEP lib](https://github.com/mozilla/addon-sdk/wiki/JEP-lib)
+SDK module layout and packaging will be changed to reflect the one used in Firefox. More details on this subject are described under [JEP lib](https://github.com/mozilla/addon-sdk/wiki/JEP-lib)
 
 See: [Bug 787346]
 
 ### CFX changes
 
-CFX tool needs to be updated to add compatibility with a new module layout described above.
+The CFX tool needs to be updated to add compatibility with a new module layout described above.
 
 See: [Bug 793924]
 
@@ -50,9 +50,7 @@ See: [Bug 793925]
 
 ### Add-on builder changes
 
-
-
-Backwards incompatible changes will be made to CFX to support SDK integration with firefox. Add-on builder will need to incorporate those CFX changes to remain compatible with new versions of SDK.
+Incompatible changes will be made to CFX to support SDK integration with firefox. Add-on builder will need to incorporate those CFX changes to remain compatible with new versions of SDK.
 
 See: [Bug 793932]
 
@@ -84,7 +82,7 @@ See: [Bug 793921]
 
 Loader will have to recognise special `sdk.local.path` preference. If such preference is set, loader will use specified location for leading modules instead of `resource:///modules/commonjs/`.
 
-This will enable faster iterations over SDK codebase once loader will sdk is integrated into Firefox.
+This will enable faster iterations over the SDK codebase once the loader and the sdk are integrated into Firefox.
 
 See: [Bug 793912]
 
