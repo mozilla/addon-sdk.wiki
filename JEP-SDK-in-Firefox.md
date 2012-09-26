@@ -14,7 +14,7 @@ One of the core goals is to preserve current development ergonomics and maybe sh
 
 ### Sync addon-sdk code with mozilla central
 
-Jetpack project will have it's own clone of mozilla-central with a **addon-sdk** top level directory containing git clone of [Addon-sdk repo]. `.hgignore` file will make sure that git history will be ignored. Changes from [addon-sdk repo]'s special **integration** branch will be pulled down once a week by a Jetpack team's release engineer, committed to SDK's mozilla-central clone and then merged with official mozilla-central. Changes to **integration** branch will be merged once a week from **master** using --no-ff flag to create own a merge commit.
+Jetpack project will have it's own clone of mozilla-central with a **addon-sdk** top level directory containing git clone of [Addon-sdk repo]. `.hgignore` file will make sure that git history will be ignored. Changes from [addon-sdk repo]'s special **integration** branch will be pulled down once a week by the Jetpack team's release engineer, committed to the SDK's mozilla-central clone and then merged with official mozilla-central. Changes to **integration** branch will be merged once a week from **master** using --no-ff flag to create own a merge commit.
 
 See: [Bug 793916]
 
