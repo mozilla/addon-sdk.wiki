@@ -101,8 +101,6 @@ Exports `promptFileOpenPicker` function for a file picker prompt
   implements nodejs's [Socket API](http://nodejs.org/docs/v0.4.0/api/net.html#net.Socket)
 - [Smarter console](https://gist.github.com/1002838) by [@ongaeshi]
   `console.log` that pretty-prints objects (for details see [blog post](http://d.hatena.ne.jp/tuto0621/20110606/1307372130))
-- [Localization (l10n)](https://github.com/voldsoftware/l10n-jplib) by [@erikvold]
-  Simple localization for add-ons, until a better method is introduced. 
 - [Alien FX LED lights manipulation](https://github.com/ochameau/jetalienfx) by [@ochameau]
   Alien FX library for LED lights manipulation on Alienware laptops.
 - [OrderedMap](http://fidesfit-client.git.sourceforge.net/git/gitweb.cgi?p=fidesfit-client/orseis-common;a=blob_plain;f=ordered_map.js;hb=HEAD) by [@madarche], a structure to hold ordered key/value mappings (like Python dict, Ruby Hash or Java HashMap) with a "max_items" option to delete oldest key/value mappings when maximum count is reached.
