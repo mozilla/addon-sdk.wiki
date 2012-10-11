@@ -1,6 +1,6 @@
 # Integrating Addon-sdk with Firefox
 
-This document outlines process of landing core parts of Add-on SDK to the mozilla-central to be shipped with a rest of the Firefox.
+This document outlines process of landing core parts of Add-on SDK to mozilla-central to be shipped with the rest of the Firefox.
 
 See: [Bug 731779]
 
@@ -10,27 +10,31 @@ One of the core goals is to preserve current development ergonomics and maybe sh
 
 - Canonical repository remains on github.
 - Code can be contributed via pull requests or patches in bugzilla.
-- Changes to SDK modules should not require Firefox builds.  
+- Changes to SDK modules should not require building Firefox to test.  
 
 ### Sync addon-sdk code with mozilla central
 
-Jetpack project will have it's own clone of mozilla-central with a **addon-sdk** top level directory containing git clone of [Addon-sdk repo]. `.hgignore` file will make sure that git history will be ignored. Changes from [addon-sdk repo]'s special **integration** branch will be pulled down once a week by the Jetpack team's release engineer, committed to the SDK's mozilla-central clone and then merged with official mozilla-central. Changes to **integration** branch will be merged once a week from **master** using --no-ff flag to create own a merge commit.
+Once a week the code in the [addon-sdk git repository's] master branch will be merged to a special **integration** branch using the --no-ff flag to ensure that a merge commit is created. After that the branch will be pulled into the **toolkit/addon-sdk** directory of a clone of mozilla-central and committed. This can then be pushed to mozilla-central for tests to run on tinderbox.
 
 See: [Bug 793916]
 
-Appropriate make files will incorporate SDK modules from mozilla-central's **addon-sdk** folder into a firefox builds.
+Appropriate make files will incorporate SDK modules from mozilla-central's **toolkit/addon-sdk** folder into Firefox builds.
 
 See: [Bug 793928]
 
+Once the code is in mozilla-central it will ride the trains until release.
 
-### Reverts from mozilla central
+### Backouts from mozilla-central
 
-Any change reverted from mozilla-central will also be reverted
-on SDK clone of mozilla-central. In addition associated merge commit in git will be reverted on SDK **integration** branch and merged back to **master**. This way revert will propagate back to the **master** branch. Any fixes will have to create new commits and go through the above described process to end up in the mozilla-central.
+If the uplift to mozilla-central has to be backed out then this change will be pulled to the clone, committed to the **integration** branch and then merged to the **master** branch and pushed back to the [addon-sdk git repository]. This keeps the two trees in sync and means changes must be re-landed on the **master** branch after being fixed to get back to mozilla-central during the next uplift.
 
-### Reverts in sdk master
+### Reverts in addon-sdk master branch
 
 Changes that cause cause test failures ( anything but green ) will be reverted to make sure that the **integration** branch is always green.
+
+### Breaking issues discovered on mozilla-aurora or mozilla-beta
+
+In the event that a breaking issue is discovered that must be fixed on aurora, beta or esr branches the Jetpack team will be responsible for creating a patch that applies there and requesting approval to land it in mercurial.
 
 ### File layout changes
 
@@ -66,17 +70,17 @@ See: [Bug 793926]
 
 ## Contributions
 
-Any changes to the SDK codebase will go through standard review process. Contributor will have an option either submitting a
-pull request against [addon-sdk repo] or submitting a patch
-against addon-sdk or mozilla-central repos in bugzilla. Since mozilla-central will contain complete addon-sdk repo patches will remain compatible.
+Any changes to the SDK codebase will go through standard review process. Contributor will have an option either submitting a pull request against [addon-sdk repo] or submitting a patch against addon-sdk or mozilla-central repos in bugzilla. Since mozilla-central will contain complete addon-sdk repo patches will remain compatible.
 
 ## Testing
 
-Add-on SDK test runner suite will have to be integrated into
-mozilla test suite and be enabled to run on each commit.
-Since changes from master will end up into mozilla-central once a week we'll have to keep either current tinderbox infrastructure or integrate try-server with github via hooks, similar to B2G team.
+The Add-on SDK test harness will be included in the uplift to mozilla-central so it will be necessary to make sure that tinderbox can run it.
 
 See: [Bug 793921]
+
+In order to keep mozilla-central as green as possible we may push to try before pushing and then may use mozilla-inbound as the main repository instead of mozilla-central.
+
+We already have a system in place for running Add-on SDK tests against Firefox for every checkin to the [addon-sdk repository], this should remain active so we know whether the current code can be uplifted.
 
 ## Development
 
