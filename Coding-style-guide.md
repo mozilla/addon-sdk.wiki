@@ -47,7 +47,7 @@ let browsers = Cc['@mozilla.org/appshell/window-mediator;1']
 ## Variables
 
 Forget about `var` and use `let` instead. It ok to use `var`
-if code is going to be used on other run times.
+if code is going to be used on other runtimes.
 
 ```js
 // Good
@@ -424,6 +424,17 @@ let (x = 10, y = 12) {
 }  
 ```
 - `const` statement 
+
+
+### Specifically Avoid
+
+- List Comprehensions.  `map` is preferred where possible.
+``` js
+
+let result = [fn() for (x in someArray)]; // bad
+
+let result = someArray.map(fn);  // better
+```
 
 ## Further Reading
 
