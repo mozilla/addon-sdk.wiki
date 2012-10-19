@@ -34,6 +34,8 @@ Exports `promptFileOpenPicker` function for a file picker prompt
   Adds a warning tab that can be used to ask for a confirmation.
 - [Find Bar](https://github.com/erikvold/findbar-jplib) by [@erikvold].
   Allows one to add find bar suggestions.
+- [GCLI Commands](https://github.com/erikvold/gcli-jplib) by [@erikvold]
+  Makes it easy to add new gcli commands.
 
 ## Web APIs ##
 
