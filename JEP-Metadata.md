@@ -1,3 +1,6 @@
+_This proposal is end now at **Applications version support** section, included._
+_To be explicit, it's just about annotate the module with the proper information. There is no `cfx` changes considered in the first step, so from the section **Traverse the modules to collect metadata supports information** it's just for the record and future use._
+
 This document describes proposal how a module can define its own metadata,
 without needs to be part of a package (see also [packageless][]).
 The proposal is focusing on applications supports, so only two main properties
@@ -10,7 +13,7 @@ property:
 ```js
 module.metadata = {
   "only-supports": ["Firefox"],
-  "stability": 1
+  "stability": "experimental"
 }
 ```
 
@@ -22,7 +25,7 @@ following scenarios:
 // BAD
 let metadata = {
   "only-supports": ["Firefox"],
-  "stability": 1
+  "stability": "experimental"
 }
 
 module.metadata = metadata;
@@ -32,20 +35,20 @@ let key = "metadata";
 
 module[key] = {
   "only-supports": ["Firefox"],
-  "stability": 1
+  "stability": "experimental"
 };
 
 // BAD
 if (isSunday) {
   module.metadata = {
     "only-supports": ["Firefox"],
-   "stability": 1
+    "stability": "experimental"
   }
 }
 else {
   module.metadata = {
     "only-supports": ["Firefox", "Fennec"],
-    "stability": 1
+    "stability": "experimental"
   }
 }
 ```
@@ -69,19 +72,7 @@ Stability ratings: 0-5
 
 These ratings are taken from: https://gist.github.com/1776425
 
-We decided to be more explicit and use the text values instead of the number values:
-
-```js
-module.metadata = {
-  "only-supports": ["Firefox"],
-  "stability": "experimental"
-}
-```
-
-The `cfx` should warn the developer in case is using a `deprecated`,
-`experimental` or `Unstable` module.
-
-**Note**: it's probably better if we reduce the warning only to `deprecated` modules, because the number of `experimental` and `unstable` in the Add-on SDK core add-on kit and api-utils are a lot. Maybe we could add a flag to cfx, similar to "use strict", that produce warning in everything is less than `"Stable"`.
+We decided to be more explicit and use the text values instead of the number values.
 
 ## Applications support
 
@@ -112,45 +103,46 @@ module.metadata = {
 
 Following this [version range approach](https://gist.github.com/4e802fecc7342d191972).
 
-## Alternative syntax
+### Alternative syntax
 
-The syntax just described for `module.metadata` is trying to don't have
-nested object, and keep it as simple as possible, with just a pair of
-key / values.
-
-An alternative syntax, if we don't take that as a constraint, could be:
+In order to mimic what nodejs does, we could use `engines` instead of `only-supports`. Also, use an object instead of an array:
 
 ```js
 module.metadata = {
-  "only-supports": {
-    "Firefox": {
-      "stability": 3
-    },
-    "Fennec": {
-      "version": ">13.0.2 <=15.3.4",
-      "stability": 1
-    }
+  "stability": "experimental",
+
+  "engines": {
+    "Firefox": ">=10 < 16",
+    "Fennec": "13.0.0 - 15.0.0"
   }
 }
 ```
 
-**Pros**
+That it will be a bit more verbose, but more clear when we have to specify the version range. Without version range, it will be:
 
-1. we can define "stability" for each application, so for
-instance "notification" module could be "Stable" on Firefox, but "experimental"
-on Fennec. That's information could be important when we generate the
-documentation automatically.
+```js
+module.metadata = {
+  "stability": "experimental",
 
-2. The application id is more readable because not mixed with version.
+  "engines": {
+    "Firefox": "*",
+    "Fennec": "*"
+  }
+}
+```
 
-**Cons**
+That is less compact than:
 
-1. It's more verbose, so it's harder to parse (but with cfx-js, that's should be
-probably a smaller issue than with the current python cfx).
+```js
+module.metadata = {
+  "stability": "experimental",
+  "engines": ["Firefox", "Fennec"]
+}
+```
 
-2. It's more verbose, developers needs to type more and the beginning of each
-module could be really long, especially if we thinking about having other
-properties as metadata.
+The term `engines` could be also misleading if you're not a nodejs developer, compare to `only-supports` that is self-explained, or `platforms`.
+
+Vote on [etherpad](https://jetpack.etherpad.mozilla.org/metadata-proposal) the syntax you like most.
 
 ## Traverse the modules to collect metadata supports information
 
@@ -161,6 +153,11 @@ there are some inconsistency, at packaging time.
 For example, if module `A` claims to support both `Firefox` and `Fennec`,
 and it depends by a module `B` that support only `Firefox`, the `cfx` should
 raise a warning. The same is applied for the versions.
+
+The `cfx` should also warn the developer in case is using a `deprecated`,
+`experimental` or `Unstable` module.
+
+**Note**: it's probably better if we reduce the warning only to `deprecated` modules, because the number of `experimental` and `unstable` in the Add-on SDK core add-on kit and api-utils are a lot. Maybe we could add a flag to cfx, similar to "use strict", that produce warning in everything is less than `"Stable"`.
 
 ## Building XPI for a specific application
 
@@ -188,9 +185,9 @@ module.metadata = {
   "only-supports" : ["Firefox", "Fennec"]
 }
 
-const { is } = require("api-utils/xul-app");
+const app = require("api-utils/xul-app");
 
-if (is("Fennec")) {
+if (app.is("Fennec")) {
   module.exports = require("./fennec/tabs");
 }
 else {
@@ -215,9 +212,9 @@ module.metadata = {
   "only-supports" : ["Firefox", "Fennec"]
 }
 
-const { is } = require("api-utils/xul-app");
+const app = require("api-utils/xul-app");
 
-if (is("Fennec")) {
+if (app.is("Fennec")) {
   module.exports = require("./fennec/tabs"); // META:need=["Fennec"]
 }
 else {
@@ -237,9 +234,9 @@ module.metadata = {
   "ignore-dependencies" : true
 }
 
-const { is } = require("api-utils/xul-app");
+const app = require("api-utils/xul-app");
 
-if (is("Fennec")) {
+if (app.is("Fennec")) {
   module.exports = require("./fennec/tabs");
 }
 else {
@@ -273,10 +270,10 @@ module.metadata = {
   "ignore-dependencies" : true
 }
 
-const { is } = require("api-utils/xul-app");
+const app = require("api-utils/xul-app");
 const base64 = require("api-utils/base64");
 
-if (is("Fennec")) {
+if (app.is("Fennec")) {
   module.exports = require("./fennec/tabs");
 }
 else {
