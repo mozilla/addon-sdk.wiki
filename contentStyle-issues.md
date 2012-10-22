@@ -94,7 +94,7 @@ both `contentStyle*` and `contentScript*`.
 - [~~Offer a way to apply user agent stylesheet on a given document~~][bug 737003]
 - [css rules tested in style editor don't apply the same way via page-mod][bug 755606]
 - [contentStyleFile breaks relative paths in stylesheets][bug 759190]
-- [Provide AUTHOR_SHEET type for registering with nsIStyleSheetService][bug 676054]
+- [~~Provide AUTHOR_SHEET type for registering with nsIStyleSheetService~~][bug 676054]
 
 ## Discussion
 
