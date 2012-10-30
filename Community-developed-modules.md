@@ -124,6 +124,8 @@ Exports `promptFileOpenPicker` function for a file picker prompt
   [notificationbox docs](https://developer.mozilla.org/en-US/docs/XUL/notificationbox)
 - **Menu**
   [menu docs](https://developer.mozilla.org/en-US/docs/HTML/Element/menu)
+- **Dominant Color**
+  Given an image URI, find the most representative color for that image based on the frequency of each color, [see here](https://developer.mozilla.org/en-US/docs/XPCOM_Interface_Reference/mozIColorAnalyzer)
   
 
 [@Mcepl]:https://gitorious.org/~mcepl "Matěj Cepl"
