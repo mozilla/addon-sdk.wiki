@@ -1,6 +1,6 @@
 # Overview
 
-<img src="https://dl.dropbox.com/u/1212936/3rklh1.jpg">
+<img height="500" src="https://dl.dropbox.com/u/1212936/3rklh1.jpg">
 
 [Status: DRAFT]
 
