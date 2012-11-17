@@ -36,6 +36,7 @@ Exports `promptFileOpenPicker` function for a file picker prompt
   Allows one to add find bar suggestions.
 - [GCLI Commands](https://github.com/erikvold/gcli-jplib) by [@erikvold]
   Makes it easy to add new gcli commands.
+- [NativeWindow](https://gist.github.com/4093972) by [@canuckistani] a small modue that allows you to add Menus, etc on Firefox for Android via the [NativeWindow](https://developer.mozilla.org/en-US/docs/DOM/window.NativeWindow) api.
 
 ## Web APIs ##
 
@@ -142,3 +143,4 @@ Exports `promptFileOpenPicker` function for a file picker prompt
 [@julianceballos]:https://bitbucket.org/julianceballos "Julián Ceballos"
 [@ochameau]:https://github.com/ochameau "Alexandre Poirot"
 [@madarche]:https://developer.mozilla.org/User:madarche "Marc-Aurèle Darche"
+[@canuckistani]:https://github.com/canuckistani "Jeff Griffiths"
