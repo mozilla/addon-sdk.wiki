@@ -95,6 +95,7 @@ both `contentStyle*` and `contentScript*`.
 - [css rules tested in style editor don't apply the same way via page-mod][bug 755606]
 - [contentStyleFile breaks relative paths in stylesheets][bug 759190]
 - [~~Provide AUTHOR_SHEET type for registering with nsIStyleSheetService~~][bug 676054]
+- [~~Offer a way to apply author stylesheet on a given document~~][bug 804120]
 
 ## Discussion
 
@@ -106,4 +107,5 @@ both `contentStyle*` and `contentScript*`.
 [bug 755606]: https://bugzilla.mozilla.org/show_bug.cgi?id=755606
 [bug 737003]: https://bugzilla.mozilla.org/show_bug.cgi?id=737003
 [bug 676054]: https://bugzilla.mozilla.org/show_bug.cgi?id=676054
+[bug 804120]: https://bugzilla.mozilla.org/show_bug.cgi?id=804120
 [Stylesheet Service]: https://developer.mozilla.org/en/Using_the_Stylesheet_Service
