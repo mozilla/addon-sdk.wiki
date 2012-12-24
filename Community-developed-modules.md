@@ -1,7 +1,7 @@
 This page lists some community-developed libraries / modules not included in the SDK. Feel free to link yours to share with the community!
 
 ## Browser UI ##
--[Notification Box](https://github.com/lduros/notificationbox) by [@lduros]
+- [Notification Box](https://github.com/lduros/notificationbox) by [@lduros]
 - [Prompts](http://gitorious.org/addon-sdk/bugzilla-triage-scripts/blobs/master/lib/prompts.js) by [@Mcepl].
 Exports `promptFileOpenPicker` function for a file picker prompt
 - [set new-tab page content](https://github.com/autonome/Jetpack-Modules/blob/master/newtab.js) by [@autonome]
