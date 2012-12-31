@@ -1,9 +1,9 @@
 This page lists some community-developed libraries / modules not included in the SDK. Feel free to link yours to share with the community!
 
 ## Browser UI ##
-- [Notification Box](https://github.com/lduros/notificationbox) by [@lduros]
+- [Notification Box](https://github.com/lduros/notificationbox) by @lduros
 Add notification warnings to the browser.
-- [Addon Tab](https://github.com/lduros/addon-tab) by [@lduros]
+- [Addon Tab](https://github.com/lduros/addon-tab) by @lduros
 Open a tab with any local page, hide the navigation bar and style the tab itself (color, font, ...)
 - [Prompts](http://gitorious.org/addon-sdk/bugzilla-triage-scripts/blobs/master/lib/prompts.js) by [@Mcepl].
 Exports `promptFileOpenPicker` function for a file picker prompt
