@@ -26,4 +26,4 @@ so it's better to revisit design earlier than later.
 
 - New API is not supposed to address every use case, same as SDK.
 
-[!WORK IN PROGRESS](http://www.justpeter.com/underconstruction.jpg)
+![WORK IN PROGRESS](http://www.justpeter.com/underconstruction.jpg)
