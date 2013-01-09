@@ -5,8 +5,6 @@ This page lists some community-developed libraries / modules not included in the
 Add notification warnings to the browser.
 - [Addon Tab](https://github.com/lduros/addon-tab) by @lduros
 Open a tab with any local page, hide the navigation bar and style the tab itself (color, font, ...)
-- [Prompts](http://gitorious.org/addon-sdk/bugzilla-triage-scripts/blobs/master/lib/prompts.js) by [@Mcepl].
-Exports `promptFileOpenPicker` function for a file picker prompt
 - [set new-tab page content](https://github.com/autonome/Jetpack-Modules/blob/master/newtab.js) by [@autonome]
 - [module for interacting with Panorama](https://bugzilla.mozilla.org/show_bug.cgi?id=615590) by [@Mitcho]
   _work in progress_
