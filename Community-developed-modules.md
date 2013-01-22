@@ -3,6 +3,10 @@ This page lists some community-developed libraries / modules not included in the
 ## Browser UI ##
 - [Notification Box](https://github.com/lduros/notificationbox) by @lduros
 Add notification warnings to the browser.
+![Notification box screenshot](images/modules/notification-box.png)
+- [Popup Notification](https://github.com/ZER0/doorhanger) by @ZER0
+Add notification popup to the browser.
+![Popup notification screenshot](images/modules/popup-notifications.png)
 - [Addon Tab](https://github.com/lduros/addon-tab) by @lduros
 Open a tab with any local page, hide the navigation bar and style the tab itself (color, font, ...)
 - [set new-tab page content](https://github.com/autonome/Jetpack-Modules/blob/master/newtab.js) by [@autonome]
@@ -91,8 +95,6 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
 
 - [repl](https://github.com/Gozala/jep4repl) by [@gozala] 
   Telnet based [REPL](http://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop) for jetpack
-- [Jetpack runner](https://github.com/ochameau/jetpack-runner) by [@ochameau]
-  Jetpack application/extension runner, JS based alternative to `cfx`.
 - [graphquire](https://github.com/Gozala/graphquire) by [@gozala]
   Dependency management (node.js based) tool for installing third party dependencies.
 
@@ -120,10 +122,6 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
   Provides access to nsICookieManager and nsICookieManager2
 - **Notifications**
   Provides the ability to make notifications, [see here](https://developer.mozilla.org/en-US/docs/DOM/Displaying_notifications), [and here for more information](https://developer.mozilla.org/en-US/docs/XPCOM_Interface_Reference/nsIAlertsService).
-- **Doorhangers**
-  [Doorhangers docs](https://developer.mozilla.org/en-US/docs/Using_popup_notifications)
-- **Notification box**
-  [notificationbox docs](https://developer.mozilla.org/en-US/docs/XUL/notificationbox)
 - **Menu**
   [menu docs](https://developer.mozilla.org/en-US/docs/HTML/Element/menu)
 - **Dominant Color**
