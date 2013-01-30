@@ -1,3 +1,5 @@
+> _This JEP was implemented in [Bug 724632](https://bugzilla.mozilla.org/show_bug.cgi?id=724632), [Pull #617](https://github.com/mozilla/addon-sdk/pull/671)_
+
 One of the big advantages that SDK APIs provide is an automatic
 cleanup on unload. Unfortunately only consumers of high level APIs
 take advantage of this. API implementations still register unload
