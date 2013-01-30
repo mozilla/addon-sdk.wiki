@@ -1,3 +1,5 @@
+> _This JEP was implemented in [Bug 787072](https://bugzilla.mozilla.org/show_bug.cgi?id=787072) and [Bug 725409](https://bugzilla.mozilla.org/show_bug.cgi?id=725409)_
+
 _This proposal is end now at **Applications version support** section, included._
 _To be explicit, it's just about annotate the module with the proper information. There is no `cfx` changes considered in the first step, so from the section **Traverse the modules to collect metadata supports information** it's just for the record and future use._
 
@@ -12,8 +14,10 @@ property:
 
 ```js
 module.metadata = {
-  "only-supports": ["Firefox"],
-  "stability": "experimental"
+  "stability": "experimental",
+  "engines": {
+    "Firefox": "*"
+  }
 }
 ```
 
@@ -24,8 +28,10 @@ following scenarios:
 ```js
 // BAD
 let metadata = {
-  "only-supports": ["Firefox"],
-  "stability": "experimental"
+  "stability": "experimental",
+  "engines": {
+    "Firefox": "*"
+  }
 }
 
 module.metadata = metadata;
@@ -34,21 +40,28 @@ module.metadata = metadata;
 let key = "metadata";
 
 module[key] = {
-  "only-supports": ["Firefox"],
-  "stability": "experimental"
+  "stability": "experimental",
+  "engines": {
+    "Firefox": "*"
+  }
 };
 
 // BAD
 if (isSunday) {
   module.metadata = {
-    "only-supports": ["Firefox"],
-    "stability": "experimental"
+    "stability": "experimental",
+    "engines": {
+      "Firefox": "*"
+    }
   }
 }
 else {
   module.metadata = {
-    "only-supports": ["Firefox", "Fennec"],
-    "stability": "experimental"
+    "stability": "experimental",
+    "engines": {
+      "Firefox": "*",
+      "Fennec": "*"
+    }
   }
 }
 ```
@@ -76,16 +89,18 @@ We decided to be more explicit and use the text values instead of the number val
 
 ## Applications support
 
-The `only-supports` property defines an array with the application id that the
-module supports:
+The `engines` property defines an object with the application id and application version(s) that the
+module supports. The name and syntax is familiar to node.js and npm users:
 
 ```js
 module.metadata = {
-  "only-supports": ["Firefox", "Fennec"]
+  "engines": {
+    "Firefox": "*"
+  }
 }
 ```
 
-If the `module.metadata` is not present in a module, or the `only-supports`
+If the `module.metadata` is not present in a module, or the `engines`
 property is missing, we'll assume the module has no specific platform issue,
 therefore can be used in all platforms.
 
@@ -97,52 +112,14 @@ after the application id:
 
 ```js
 module.metadata = {
-  "only-supports" : ["Fennec@13.0.0 - 15.0.0"]
-}
-```
-
-Following this [version range approach](https://gist.github.com/4e802fecc7342d191972).
-
-### Alternative syntax
-
-In order to mimic what nodejs does, we could use `engines` instead of `only-supports`. Also, use an object instead of an array:
-
-```js
-module.metadata = {
-  "stability": "experimental",
-
   "engines": {
     "Firefox": ">=10 < 16",
     "Fennec": "13.0.0 - 15.0.0"
-  }
+   }
 }
 ```
 
-That it will be a bit more verbose, but more clear when we have to specify the version range. Without version range, it will be:
-
-```js
-module.metadata = {
-  "stability": "experimental",
-
-  "engines": {
-    "Firefox": "*",
-    "Fennec": "*"
-  }
-}
-```
-
-That is less compact than:
-
-```js
-module.metadata = {
-  "stability": "experimental",
-  "engines": ["Firefox", "Fennec"]
-}
-```
-
-The term `engines` could be also misleading if you're not a nodejs developer, compare to `only-supports` that is self-explained, or `platforms`.
-
-Vote on [etherpad](https://jetpack.etherpad.mozilla.org/metadata-proposal) the syntax you like most.
+Following a subset of the semantic version, where is compatible with Mozilla's application's version. Examples are [here](https://gist.github.com/4e802fecc7342d191972) (we do not support _Tilde Version Ranges_ and _URLs as Dependecies_).
 
 ## Traverse the modules to collect metadata supports information
 
@@ -182,10 +159,13 @@ that exposes different implementation based on a specific platform:
 // tabs module
 
 module.metadata = {
-  "only-supports" : ["Firefox", "Fennec"]
+  "engines": {
+    "Firefox": "*",
+    "Fennec": "*"
+   }
 }
 
-const app = require("api-utils/xul-app");
+const app = require("sdk/system/xul-app");
 
 if (app.is("Fennec")) {
   module.exports = require("./fennec/tabs");
@@ -209,10 +189,13 @@ Brian Warner suggest to mark the `require` line with a comment like that:
 // tabs module
 
 module.metadata = {
-  "only-supports" : ["Firefox", "Fennec"]
+  "engines": {
+    "Firefox": "*",
+    "Fennec": "*"
+   }
 }
 
-const app = require("api-utils/xul-app");
+const app = require("sdk/system/xul-app");
 
 if (app.is("Fennec")) {
   module.exports = require("./fennec/tabs"); // META:need=["Fennec"]
@@ -230,11 +213,14 @@ module" the compatibility check should be ignored for the direct children:
 // "ignore-dependencies" is really a temporary name
 
 module.metadata = {
-  "only-supports" : ["Firefox", "Fennec"],
-  "ignore-dependencies" : true
+  "engines": {
+    "Firefox": "*",
+    "Fennec": "*"
+  },
+  "ignore-dependencies": true
 }
 
-const app = require("api-utils/xul-app");
+const app = require("sdk/system/xul-app");
 
 if (app.is("Fennec")) {
   module.exports = require("./fennec/tabs");
@@ -266,12 +252,15 @@ module:
 // tabs module
 
 module.metadata = {
-  "only-supports" : ["Firefox", "Fennec"],
-  "ignore-dependencies" : true
+  "engines": {
+    "Firefox": "*",
+    "Fennec": "*"
+   },
+  "ignore-dependencies": true
 }
 
-const app = require("api-utils/xul-app");
-const base64 = require("api-utils/base64");
+const app = require("sdk/system/xul-app");
+const base64 = require("sdk/base64");
 
 if (app.is("Fennec")) {
   module.exports = require("./fennec/tabs");
