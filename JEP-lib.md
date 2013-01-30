@@ -1,3 +1,5 @@
+> _This JEP was implemented in [Bug 787346](https://bugzilla.mozilla.org/show_bug.cgi?id=787346)_
+
 Once SDK will go [packageless][] it's tree will need to be restructured
 appropriately. Since SDK will no longer have  **packages** directory
 with that name will have to go away and all the modules under it will
