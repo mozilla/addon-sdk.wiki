@@ -98,7 +98,7 @@ let panel = require("panel").Panel({
 // show the panel to the top right corner:
 panel.show({align: "top right"});
 
-// show the panel to the default position (x: 100, x: 200)
+// show the panel to the default position (x: 100, y: 200)
 panel.show();
 ```
 
