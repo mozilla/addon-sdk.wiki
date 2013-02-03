@@ -8,42 +8,33 @@ Currently there are no options to set the position of the panel within the brows
 
 ## Proposed API
 
-Adding five more properties to Panel's options should help us to achieve the goals above.
+Adding four more properties to Panel's options should help us to achieve the goals above.
 
 ### Positioning and alignment
 
-The first four properties, `top`, `left`, `bottom` and `right`, are used to set the position of the panel: 
+The first two properties, `x`, `y`, are used to set the position of the panel: 
 
 ```js
 // Show the panel to 200px top and 400px left of the content area
 require("panel").Panel({
   width: 300,
   height: 200,
-  top: 200,
-  left: 400
+  x: 200,
+  y: 400
 }).show();
+```
 
+The third position, is used to align the panel:
+
+```js
 // Show the panel to the bottom right corner of the content area 
 require("panel").Panel({
   width: 300,
   height: 200,
-  bottom: 0,
-  right: 0
+  align: "bottom right"
 }).show();
 ```
-In order to be able to align the panel, those new properties should be accept value in percent as well:
-
-```js
-// Align the panel to the right, and center it vertically
-require("panel").Panel({
-  width: 300,
-  height: 200,
-  top: "50%",
-  right: 0
-}).show();
-```
-
-They are also easy to understand, because they resemble the syntax of CSS positioning.
+`align` can takes values as `top`, `left`, `bottom`, `right` and `center`.
 
 *Note that all the values are related to the browser's content area.*
 
@@ -55,11 +46,13 @@ The last new property, `arrow`, is used to indicate where a panel is an arrowed/
 require("panel").Panel({
   width: 300,
   height: 200,
-  top: 100,
-  left: 200,
+  x: 100,
+  y: 200,
   arrow: true
 }).show();
 ```
+
+Notice that when `arrow` property is present, and therefore we have an arrowed panel, the `x` and `y` are referring to the arrow's point; and not the top left corner of the panel.
 
 Due the UX guidelines, the position of the arrow related to the panel, follows specific rules, so it will be handled automatically (the panel should always to "tend" to the center of the content area).
 
@@ -71,8 +64,8 @@ Using a boolean value, the panel will always display an arrow on the top edge or
 require("panel").Panel({
   width: 300,
   height: 200,
-  top: 100,
-  left: 200,
+  x: 100,
+  y: 200,
   arrow: "vertical"
 }).show();
 
@@ -81,8 +74,8 @@ require("panel").Panel({
 require("panel").Panel({
   width: 300,
   height: 200,
-  top: 100,
-  left: 200,
+  x: 100,
+  y: 200,
   arrow: "horizontal"
 }).show();
 ```
@@ -98,14 +91,14 @@ These new properties could be passed to the `show` method in order to display th
 let panel = require("panel").Panel({
   width: 300,
   height: 200,
-  top: 100,
-  left: 200
+  x: 100,
+  y: 200
 });
 
 // show the panel to the top right corner:
-panel.show({top: 0, right: 0});
+panel.show({align: "top right"});
 
-// show the panel to the default position (top: 100, left: 200)
+// show the panel to the default position (x: 100, x: 200)
 panel.show();
 ```
 
