@@ -25,18 +25,23 @@ If you have code that you'd like to contribute the Jetpack project, follow these
 
 All changes must be reviewed by someone on the Jetpack review crew:
 
+### Current Reviewers
+
 - [@ochameau][]
-- [@warner][]
 - [@mossop][]
-- [@autonome][] a.k.a. **dietrich** on IRC & Bugzilla
-- [@0c0w3][]
 - [@gozala][]
-- [@mhammond][]
-- [@mykmelez][]
 - [@wbamberg][]
-- [@toolness][]
 - [@ZER0][]
 - [@erikvold][]
+
+### Reviewer Emeritus
+
+- [@warner][]
+- [@autonome][] a.k.a. **dietrich** on IRC & Bugzilla
+- [@0c0w3][]
+- [@mhammond][]
+- [@mykmelez][]
+- [@toolness][]
 
 For review of Mozilla platform usage and best practices, ask [@autonome][],
 [@0c0w3][], or [@mossop][] to find the domain expert.
