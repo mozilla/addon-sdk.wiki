@@ -25,8 +25,6 @@ If you have code that you'd like to contribute the Jetpack project, follow these
 
 All changes must be reviewed by someone on the Jetpack review crew:
 
-### Current Reviewers
-
 - [@ochameau][]
 - [@mossop][]
 - [@gozala][]
