@@ -75,7 +75,8 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
 - [ShowForPage](https://github.com/voxpelli/moz-showforpage) by [@VoxPelli](https://github.com/VoxPelli).
   API for acting on page load related events.
 - [Geolocation](https://github.com/ZER0/geolocation)
-
+- [Content Policy](https://github.com/erikvold/content-policy-jplib): by [@erikvold](https://github.com/erikvold)
+  Allows one to reject network requests.
 
 ## Async JavaScript APIs ##
 
