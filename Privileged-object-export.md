@@ -19,17 +19,18 @@ Before I define the API I try to explain the concept in a nutshell. The API crea
 The API could use some name changes...
 
 Cu.defineClientAPI(options);
+
 Options object:
-  (required) clientGlobal:
-  hostConstructor: constructor code for host-side objects
-  clientConstructor: toSourced()/eval-ed constructor code for client-side objects
-  clientConstructorName: optional name. If given, client-side constructor will be defined on client global.
-  hostPrototype: prototype for host-side objects
-  clientPrototype: structured cloned into content, used as prototype for client-side objects
-  clientAPI: {prop: { getter: foo, setter: bar}, prop: {value: func; }}
-    * Privileged functions that get defined on client-side prototype.
-    * When invoked, run in host, with host-side object as |this|
-    * These functions in their client-side form require a bonafide client object to operate.
+*   (required) clientGlobal:
+*   hostConstructor: constructor code for host-side objects
+*   clientConstructor: toSourced()/eval-ed constructor code for client-side objects
+*   clientConstructorName: optional name. If given, client-side constructor will be defined on client global.
+*   hostPrototype: prototype for host-side objects
+*   clientPrototype: structured cloned into content, used as prototype for client-side objects
+*   clientAPI: {prop: { getter: foo, setter: bar}, prop: {value: func; }}
+    - Privileged functions that get defined on client-side prototype.
+    - When invoked, run in host, with host-side object as |this|
+    - These functions in their client-side form require a bonafide client object to operate.
 
 Finally there is a simplified version for cloning object into the other compartment: Cu.cloneInto(global, object);
 This version only does a structured cloning into the other compartment, without any privileged methods, or tricks. It's almost like passing by JSON. Personally I don't find this one very interesting.
