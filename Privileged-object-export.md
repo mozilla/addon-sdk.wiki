@@ -21,7 +21,7 @@ The API could use some name changes...
 Cu.defineClientAPI(options);
 
 Options object:
-*   (required) clientGlobal:
+*   (required) clientGlobal: the global object of the target compartment (content window usually)
 *   hostConstructor: constructor code for host-side objects
 *   clientConstructor: toSourced()/eval-ed constructor code for client-side objects
 *   clientConstructorName: optional name. If given, client-side constructor will be defined on client global.
