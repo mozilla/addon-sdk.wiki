@@ -22,7 +22,7 @@ Cu.defineClientAPI(options);
 ```
 
 The `options` object:
-*   `clientGlobal`: the global object of the target compartment (content window usually)
+*   `clientGlobal`: the global object of the target compartment (content window usually) **required**
 *   `hostConstructor`: constructor code for host-side objects
 *   `clientConstructor`: toSourced()/eval-ed constructor code for client-side objects
 *   `clientConstructorName`: optional name. If given, client-side constructor will be defined on client global.
