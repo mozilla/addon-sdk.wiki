@@ -36,6 +36,47 @@ The `options` object:
 Finally there is a simplified version for cloning object into the other compartment: `Cu.cloneInto(global, object);`
 This version only does a structured cloning into the other compartment, without any privileged methods, or tricks. It's almost like passing by JSON. Personally I don't find this one very interesting.
 
+# Examples
+
+## Example 1 - simple use case
+
+### privileged scope:
+
+```js
+var Cu = ...
+
+var exportedObjectCtor = Cu.defineClientAPI({
+  clientGlobal: contentWindow,
+  clientConstructorName: PrivObject,
+  clientAPI: {privMethod: {value: function(){
+                                    Cu.somePrivilegedFunction();
+                                    if (this.contentProp)
+                                      throw "this should not be defined on the chrome view of the object";
+                                  }
+                           }
+              }
+});
+
+var exportedObject = new exportedObjectCtor();
+exportedObject.notExportedProp = 5;
+
+contentWindow.someContentFunction(exportedObject);
+```
+### content scope:
+
+```js
+function someContentFunction(privObject) {
+  privObject.privMethod();
+  if (privObject.notExportedProp)
+    throw "this should not be defined on the content view of the exported object"
+}
+
+var privObject = new PrivObject();
+privObject.contentProp = 42;
+privObject.privMethod();
+```
+
+
 # Do ask questions and tell me about your ideas!
 https://etherpad.mozilla.org/cvbBmdFNXX
 
