@@ -14,7 +14,7 @@ This API is going to be needed for:
 
 # The new and shiny API
 
-Before I define the API I try to explain the concept in a nutshell. The API creates two constructor. One is accessible from privileged code, and one optional that is accessible from content side. Calling each will execute both, and will create two objects that are linked under the hood. One on privileged side and one on content side. I will call these objects privileged view and content view for now. By linked I mean if we access it from privileged scope we will get the privileged view of the object if we access it from content scope we will get the content view. There will be an array of privileged methods which will be installed on the content view, but will be executed in privileged scope (which means the this object will be the privileged view).
+Before I define the API I try to explain the concept in a nutshell. The API creates two constructor. One is accessible from privileged code (host), and one optional that is accessible from content side (client). Calling each will execute both, and will create two objects that are linked together under the hood. One on host side and one on client side. I will call these objects host view and client view for now. By linked I mean if we access it from the host scope we will get the host view of the object if we access it from client scope we will get the client view. There will be an array of privileged methods which will be installed on the client view, but will be executed in host scope (which means the |this| object will be the host view).
 
 The API could use some name changes...
 ```js
