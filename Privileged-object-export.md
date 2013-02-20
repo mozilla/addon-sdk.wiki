@@ -6,6 +6,26 @@ And the [createObjectIn][] / [makeObjectPropsNormal][] function pair. This later
 
 COWs turned out to have a lot of problems, the old version with security the newer one with the prototype chain trick fixed that issue but had some other problems with the js engine in some edge cases. So it will be deprecated. The other API is quite difficult to use really, and has it's own issues. Since for jetpack a well designed API that is reliable is needed we came up with a 3rd version that is somewhat closer to the `createObjectIn` / `makeObjectPropsNormal` version.
 
+# Ongoing issues with COW
+
+COW for jetpack are currently unsafe as we had to keep their safe default behavior where any priviledge object property will be accessible to content if we forget to define `__exposedProps__`.
+
+Otherwise everywhere in Firefox codebase: JSM, XPCOM, chrome documents, the default behavior is to reject any chrome object property access if `__exposedProps__` isn't explicitely defined... except in sandboxes. That's just to avoid breaking old addons. (See bug 553102)
+
+Having said that, we are close to make them safe as these old addons start to have been repacked or with very few users.
+
+# nsExpandedPrincipals
+
+nsEP isn't directly related to this, but that's another move we are most likely going to execute around content scripts. nsEP is the main feature to allow cross domain content scripts.
+Currently it is not landed yet and in the current SDK patch, we only use nsEP wrappers when we start using the cross domain feature.
+But, we may end up always using it, even for single domain content scripts.
+
+While the content script running in nsEP mode can still access any xraywrapper object for a domain in the white list, it can also access raw webpage javascript values throught unsafeWindow.
+But if we happen to leak any object to the webpage, by setting an attribute on unsafeWindow, or calling any javascript function defined by the webpage, the leaked object access will be denied.
+So that we immediatly get the safe COW behavior. But I have some presumption that we (can) get more than that?
+
+For example, nsEP COW currently don't support the `__exposedProps__` attribute. And if we want to suggest this new API, it would be better to end up with only one method for exposing objects to content.
+
 # Where do we need this?
 
 This API is going to be needed for:
@@ -76,6 +96,44 @@ privObject.contentProp = 42;
 privObject.privMethod();
 ```
 
+# Eventual content script API
+
+Just shooting draft examples, voluntary abstracted from the current platform proposal in order to adapt the api to concrete usecases.
+
+## Webapi on navigator that returns a promise-like object
+
+```js
+// The advantage of this function is that we pass `navigator`. It allows to know for which domain
+// this content object should be created (in case of multiple domain)
+// (And this pattern is almost the same than nsIDOMGlobalPropertyInitializer)
+self.expose(navigator, "myapi", {
+  doSomething: function () {
+    let resolved;
+    let _onsuccess;
+    ...
+    setTimeout(function () {
+      // Just allow exposing simple JS object but that can also contain xrays.
+      // They should be pass along without any issue/more work
+      resolved = self.expose2({
+        value: "ok",
+        target: domNode
+      });
+      if (_onsuccess)
+        _onsuccess(resolved);
+    }, 1000);
+    ...
+    // This one could gain from the constructor idiom
+    return self.createContentObject({
+      get onsuccess(v) {return _onsuccess;}
+      set onsuccess(v) {
+        _onsuccess=v;
+        if (resolved)
+          v(resolved);
+      }
+    });
+  }
+});
+```
 
 # Do ask questions and tell me about your ideas!
 https://etherpad.mozilla.org/cvbBmdFNXX
