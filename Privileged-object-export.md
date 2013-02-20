@@ -133,6 +133,11 @@ self.expose(navigator, "myapi", {
     });
   }
 });
+/// --- usage in web page
+let request = navigator.myapi.doSomething();
+request.onsuccess = function (result) {
+  node.textContent = result.value + "/" + result.target.dataset["attr"];
+}
 ```
 
 # Do ask questions and tell me about your ideas!
