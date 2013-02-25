@@ -8,7 +8,7 @@ COWs turned out to have a lot of problems, the old version with security the new
 
 # Ongoing issues with COW
 
-COW for jetpack are currently unsafe as we had to keep their safe default behavior where any priviledge object property will be accessible to content if we forget to define `__exposedProps__`.
+COW for jetpack are currently unsafe. Exposed object without `__exposedProps__` set are fully exposed.
 
 Otherwise everywhere in Firefox codebase: JSM, XPCOM, chrome documents, the default behavior is to reject any chrome object property access if `__exposedProps__` isn't explicitely defined... except in sandboxes. That's just to avoid breaking old addons. (See bug 553102)
 
@@ -16,15 +16,7 @@ Having said that, we are close to make them safe as these old addons start to ha
 
 # nsExpandedPrincipals
 
-nsEP isn't directly related to this, but that's another move we are most likely going to execute around content scripts. nsEP is the main feature to allow cross domain content scripts.
-Currently it is not landed yet and in the current SDK patch, we only use nsEP wrappers when we start using the cross domain feature.
-But, we may end up always using it, even for single domain content scripts.
-
-While the content script running in nsEP mode can still access any xraywrapper object for a domain in the white list, it can also access raw webpage javascript values throught unsafeWindow.
-But if we happen to leak any object to the webpage, by setting an attribute on unsafeWindow, or calling any javascript function defined by the webpage, the leaked object access will be denied.
-So that we immediatly get the safe COW behavior. But I have some presumption that we (can) get more than that?
-
-For example, nsEP COW currently don't support the `__exposedProps__` attribute. And if we want to suggest this new API, it would be better to end up with only one method for exposing objects to content.
+nsEp is an array of principals. It gives access to all those origins, in this way it has more privileges than a regular principal. Because of that it will result an async security relationship between content and content-script. Content-script will have full access to content but not the other way around. So in case we want to expose an object from content-script to content we will have to use a similar API as for the system-content case. As it turns out this security restriction can help us avoid some security leaks, so we might want to use nsEp always. In the regular case that would be an array with a single element, the content principal. That nsEp would not have access to any other domain, but would preserve this async security relationship between content-script and content.
 
 # Where do we need this?
 
