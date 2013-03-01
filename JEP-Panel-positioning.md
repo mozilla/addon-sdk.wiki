@@ -3,7 +3,6 @@ Currently there are no options to set the position of the panel within the brows
 ## Goals
 - Show a panel specifying the coordinates in pixel
 - Show a panel specifying the alignment (e.g. the top right corner of the content area)
-- Show an anchored panel specifying the coordinates of the arrow's point
 - Be consistent with the current UI behavior in Firefox (= don't break the UX guidelines)
 
 ## Proposed API
@@ -12,97 +11,91 @@ Adding four more properties to Panel's options should help us to achieve the goa
 
 ### Positioning and alignment
 
-The first two properties, `x`, `y`, are used to set the position of the panel: 
+The new properties are `top`, `right`, `bottom` and `left`. They're familiar to web developers and web designers; with `width` and `height` they resemble the CSS syntax:
 
 ```js
 // Show the panel to 200px top and 400px left of the content area
 require("panel").Panel({
-  width: 300,
+  width: 320,
   height: 200,
-  x: 200,
-  y: 400
+  top: 200,
+  left: 400
 }).show();
 ```
-
-The third position, is used to align the panel:
 
 ```js
 // Show the panel to the bottom right corner of the content area 
 require("panel").Panel({
-  width: 300,
+  width: 320,
   height: 200,
-  align: "bottom right"
+  bottom: 0,
+  right: 0
 }).show();
 ```
-`align` can takes values as `top`, `left`, `bottom`, `right` and `center`.
 
-*Note that all the values are related to the browser's content area.*
-
-### Arrowed Panel
-The last new property, `arrow`, is used to indicate where a panel is an arrowed/anchored panel:
+The default's behavior won't change, therefore:
 
 ```js
-// Show an arrowed/anchored Panel
-require("panel").Panel({
-  width: 300,
-  height: 200,
-  x: 100,
-  y: 200,
-  arrow: true
-}).show();
+require("panel").Panel().show();
 ```
 
-Notice that when `arrow` property is present, and therefore we have an arrowed panel, the `x` and `y` are referring to the arrow's point; and not the top left corner of the panel.
+Shows a centered `320x240` panel.
 
-Due the UX guidelines, the position of the arrow related to the panel, follows specific rules, so it will be handled automatically (the panel should always to "tend" to the center of the content area).
-
-Using a boolean value, the panel will always display an arrow on the top edge or bottom edge, and that position will be calculated internally. However, we could provide the capability to display the arrow on the left/right edge too. Therefore the API could looks like:
+Because the default alignment is centered, to leave one axis centered, the relative option has just to be omitted:
 
 ```js
-// Show an arrowed/anchored Panel, with the arrow displayed vertically:
-// top or bottom edge, depends by the space available
+// Show the panel to the centered horizontally and aligned to the bottom of the content area 
 require("panel").Panel({
-  width: 300,
-  height: 200,
-  x: 100,
-  y: 200,
-  arrow: "vertical"
+  bottom: 0
 }).show();
 
-// Show an arrowed/anchored Panel, with the arrow displayed horizontally:
-// left or right edge, depends by the space available
+// Show the panel to the centered vertically and aligned to the left of the content area 
 require("panel").Panel({
-  width: 300,
-  height: 200,
-  x: 100,
-  y: 200,
-  arrow: "horizontal"
+  left: 0
 }).show();
 ```
 
-However that could be harder to understand, and having just the boolean value could be enough.
+In the same way of their CSS counterpart, set both `top` and `bottom`, or `left` and `right`, will results in determined the `height` and `width`:
+
+```js
+// Show the panel to the centered horizontally, that is distant 40px from the top and 100px from the bottom
+require("panel").Panel({
+  top: 40,
+  bottom: 100
+}).show();
+```
+
+Of course, implicitly set `height` will override that behavior, leaving set only `top`:
+
+```js
+// Show the panel to the centered horizontally, that is distant 40px from the top with height 400px
+// bottom is ignored
+require("panel").Panel({
+  top: 40,
+  bottom: 100,
+  height: 400
+}).show();
+```
+
+The same for `left` and `right`, where `right` will be ignored if `width` is set.
 
 ### Temporary position
 
-These new properties could be passed to the `show` method in order to display the panel in a different position than the ones specified in the Panel's options:
+These new properties, plus `width` and `height` can be passed to the `show` method in order to display temporary the panel in a different position than the ones specified in the Panel's options:
 
 ```js
-// Show an arrowed/anchored Panel
 let panel = require("panel").Panel({
-  width: 300,
-  height: 200,
-  x: 100,
-  y: 200
+  top: 100,
+  left: 200
 });
 
-// show the panel to the top right corner:
-panel.show({align: "top right"});
+// show the panel to 100px from the bottom, with width 100px and centered horizontally
+panel.show({bottom: 100, width: 100});
 
-// show the panel to the default position (x: 100, y: 200)
+// show the panel to the default position (top: 100, left 200)
 panel.show();
 ```
-
-We could include `width` and `height` too, so that the panel could adjust their size depends by certain condition; instead of modifying the default value (`panel.width` and `panel.height`).
+As the example shows, the options given to the `show` method are replacing all the position's value: otherwise setting just `bottom` will be results in having `top: 100`, `left: 200` and `bottom: 100`.
 
 # Relevant bugs
 - [Bug 732294 - Panel constructor lacks a way to set position of panel other than "centered"](https://bugzilla.mozilla.org/show_bug.cgi?id=732294)
