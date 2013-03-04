@@ -95,7 +95,7 @@ panel.show({bottom: 100, width: 100});
 // show the panel to the default position (top: 100, left 200)
 panel.show();
 ```
-As the example shows, the options given to the `show` method are replacing all the position's value: otherwise setting just `bottom` will be results in having `top: 100`, `left: 200` and `bottom: 100`.
+As the example shows, the **options given to the `show` method are replacing all the position's value**: otherwise setting just `bottom` will be results in having `top: 100`, `left: 200` and `bottom: 100`.
 
 # Relevant bugs
 - [Bug 732294 - Panel constructor lacks a way to set position of panel other than "centered"](https://bugzilla.mozilla.org/show_bug.cgi?id=732294)
