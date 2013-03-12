@@ -132,6 +132,24 @@ request.onsuccess = function (result) {
 }
 ```
 
+## Hook website existing function
+That example is the most typical usage of unsafeWindow in jetpack.
+It is done to either modify the behavior of an existing website method,
+or be able to know when a particular event happens.
+```
+let original = window.songProgress;
+self.overload(window, "songProgress", function (p) {
+  self.emit("song-progress", p);
+  original(p);
+});
+```
+Webpage code:
+```
+function songProgress(percent) {
+  ctx.drawRect(0, 0, percent*canvas.width, canvas.height);
+}
+```
+
 # Do ask questions and tell me about your ideas!
 https://etherpad.mozilla.org/cvbBmdFNXX
 
