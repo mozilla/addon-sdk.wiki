@@ -7,19 +7,21 @@ Currently there are no options to set the position of the panel within the brows
 
 ## Proposed API
 
-Adding four more properties to Panel's options should help us to achieve the goals above.
+Adding one property called `position` to the Panel's options, that will contains an object with `top`, `right`, `bottom` and `left` should help us to achieve the goals above.
 
 ### Positioning and alignment
 
-The new properties are `top`, `right`, `bottom` and `left`. They're familiar to web developers and web designers; with `width` and `height` they resemble the CSS syntax:
+The new `top`, `right`, `bottom` and `left` properties are familiar to web developers and web designers:
 
 ```js
 // Show the panel to 200px top and 400px left of the content area
 require("panel").Panel({
   width: 320,
   height: 200,
-  top: 200,
-  left: 400
+  position: {
+    top: 200,
+    left: 400
+  }
 }).show();
 ```
 
@@ -28,8 +30,10 @@ require("panel").Panel({
 require("panel").Panel({
   width: 320,
   height: 200,
-  bottom: 0,
-  right: 0
+  position: {
+    bottom: 0,
+    right: 0
+  }
 }).show();
 ```
 
@@ -46,12 +50,16 @@ Because the default alignment is centered, to leave one axis centered, the relat
 ```js
 // Show the panel to the centered horizontally and aligned to the bottom of the content area 
 require("panel").Panel({
-  bottom: 0
+  position: {
+   bottom: 0
+  }
 }).show();
 
 // Show the panel to the centered vertically and aligned to the left of the content area 
 require("panel").Panel({
-  left: 0
+  position: {
+    left: 0
+  }
 }).show();
 ```
 
@@ -65,86 +73,68 @@ require("panel").Panel({
 }).show();
 ```
 
-Of course, implicitly set `height` will override that behavior, leaving set only `top`:
+Set implicitly `height` in that case, will throw an exception, to be less error prone. The height can be set only once: or via `top` and `bottom`, or with `height`.
 
 ```js
-// Show the panel to the centered horizontally, that is distant 40px from the top with height 400px
-// bottom is ignored
+// Will throw an exception
 require("panel").Panel({
   top: 40,
   bottom: 100,
   height: 400
 }).show();
 ```
-
-The same for `left` and `right`, where `right` will be ignored if `width` is set.
+For the width is the same: set `left`, `right` and `width` at the same time will throw an exception. As for height, the width can be set only once: or via `left` and `right`, or with `width`. 
 
 ### Temporary position
 
-These new properties, plus `width` and `height` can be passed to the `show` method in order to display temporary the panel in a different position than the ones specified in the Panel's options:
+It's possible specify a temporary position for the panel, passing the panel's options in the `show` method. Notice that only `position`, `width` and `height` options will be parsed. Any other property will be ignored.
 
 ```js
 let panel = require("panel").Panel({
-  top: 100,
-  left: 200
+  position: {
+    top: 100,
+    left: 200
+  },
+  width: 200,
+  height: 400
 });
 
-// show the panel to 100px from the bottom, with width 100px and centered horizontally
-panel.show({bottom: 100, width: 100});
+// show the a 100x400 panel, to 100px from the bottom and centered horizontally
+panel.show({
+  position: {
+    bottom: 100
+  }, 
+  width: 100
+});
 
-// show the panel to the default position (top: 100, left 200)
+// show a 200x400 panel to the default position (top: 100, left 200)
 panel.show();
 ```
-As the example shows, the **options given to the `show` method are replacing all the position's value**: otherwise setting just `bottom` will be results in having `top: 100`, `left: 200` and `bottom: 100`.
 
-## Alternative API
+As the example shows, the **options given to the `show` method overrides the default values**. So, `position` property will override the default `position` property, in the same way of `width` and `height`.
 
-A possible alternative API could be have a nested object, like `position`, that keeps the `top`, `right`, `bottom` and `left` new properties, as follow:
+### Anchoring
 
-```js
-require("panel").Panel({
-  width: 320,
-  height: 200,
-  position: {  
-     top: 200,
-     left: 400
-  }
-}).show();
-```
-
-This could help in case, in the future, we'll decided to add a new set of property to position a panel, that is not a box – for example, to see an anchored panel, an API that is not scope of this JEP:
+With the introduction of `position` property, it would be possible pass other objects too. That could be handy to show panel anchored to some elements, like a `Widget`. For example:
 
 ```js
-require("panel").Panel({
-  width: 320,
-  height: 200,
-  position: {/* something different here */}
-}).show();
-```
-So we could have different _position object_ depends by the case.
+let panel = require("panel").Panel();
 
-For the temporary position, we could keep the same way as the precedent API:
-
-```js
-panel.show({bottom: 100});
+panel.show({ position: widget });
 ```
 
-Where in that case we pass directly the position object. However, in this way we won't be able to override the `width` and `height` like before, because not part of the `position` object.
-
-Of course, we could pass the whole `options` object:
-
-```js
-panel.show({position: { bottom: 100 }, width: 100});
-```
-
-That it seems a bit verbose, but it will do the job, and cover both cases. I think that set temporary the size of the panel, and not only the position, could be useful in some cases (e.g. the panel is displayed in a position where it's better have it in a "landscape" mode rather than in a "portrait" one, and viceversa). 
+That would helps to fix [Bug 638142][638142] too.
 
 # Relevant bugs
-- [Bug 732294 - Panel constructor lacks a way to set position of panel other than "centered"](https://bugzilla.mozilla.org/show_bug.cgi?id=732294)
-- [Bug 669523 - Allow panels to explicitly specify their position](https://bugzilla.mozilla.org/show_bug.cgi?id=669523)
+- [Bug 732294 - Panel constructor lacks a way to set position of panel other than "centered"][732294]
+- [Bug 638142 - Add ability to anchor a panel to a widget][638142]
+- [Bug 669523 - Allow panels to explicitly specify their position][669523]
 
 # Discussions
 
 - https://groups.google.com/d/topic/mozilla-labs-jetpack/hXy_9fjKmdU/discussion
 - https://etherpad.mozilla.org/panel-positioning
 
+[732294]: https://bugzilla.mozilla.org/show_bug.cgi?id=732294
+[638142]: https://bugzilla.mozilla.org/show_bug.cgi?id=638142
+[669523]: https://bugzilla.mozilla.org/show_bug.cgi?id=669523
