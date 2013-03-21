@@ -148,7 +148,6 @@ panel.show({
     bottom: 10
   }
 });
-```
 
 // Here `height` is explicitly set to `null`, so the constructor's `height`
 // will be ignored
