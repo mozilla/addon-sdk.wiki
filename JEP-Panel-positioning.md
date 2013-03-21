@@ -66,24 +66,38 @@ require("panel").Panel({
 In the same way of their CSS counterpart, set both `top` and `bottom`, or `left` and `right`, will results in determined the `height` and `width`:
 
 ```js
-// Show the panel to the centered horizontally, that is distant 40px from the top and 100px from the bottom
+// Show the panel centered horizontally, that is distant 40px from the top and 100px from the bottom
 require("panel").Panel({
-  top: 40,
-  bottom: 100
+  position: {
+    top: 40,
+    bottom: 100
+  }
 }).show();
 ```
 
-Set implicitly `height` in that case, will throw an exception, to be less error prone. The height can be set only once: or via `top` and `bottom`, or with `height`.
+Set implicitly `height` will makes the panel ignore the `bottom` property, as the CSS homonym properties does:
 
 ```js
-// Will throw an exception
+// Show the panel centered horizontally, that is distant 40px from the top and has 400px as height
 require("panel").Panel({
-  top: 40,
-  bottom: 100,
+  position: {
+    top: 40,
+    bottom: 100,
+  },
   height: 400
 }).show();
+
+// This is equivalent to:
+
+require("panel").Panel({
+  position {
+    top: 40
+  },
+  height: 400
+}).show();
+
 ```
-For the width is the same: set `left`, `right` and `width` at the same time will throw an exception. As for height, the width can be set only once: or via `left` and `right`, or with `width`. 
+For the width is the same as height: set `left`, `right` and `width` at the same time makes `right` ignored. 
 
 ### Temporary position
 
@@ -111,7 +125,30 @@ panel.show({
 panel.show();
 ```
 
-As the example shows, the **options given to the `show` method overrides the default values**. So, `position` property will override the default `position` property, in the same way of `width` and `height`.
+As the example shows, the **options given to the `show` method overrides the default values**. So, `position` property will override the default `position` property, in the same way of `width` and `height` if given.
+
+Notice that `options` passed directly to the `show` methods, take the precedence. It means, in this case:
+
+```js
+let panel = require("panel").Panel({
+  position: {
+    top: 100,
+    bottom: 100,
+  },
+  height: 400
+});
+
+// bottom will be ignored
+panel.show();
+
+// here, the height specified in the Panel's constructor options will be ignored, because the `position` object passed directly to `show` method have an higher precedence. 
+panel.show({
+  position: {
+    top: 10,
+    bottom: 10
+  }
+});
+```
 
 ### Anchoring
 
