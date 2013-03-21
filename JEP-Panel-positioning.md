@@ -125,9 +125,7 @@ panel.show({
 panel.show();
 ```
 
-As the example shows, the **options given to the `show` method overrides the default values**. So, `position` property will override the default `position` property, in the same way of `width` and `height` if given.
-
-Notice that `options` passed directly to the `show` methods, take the precedence. It means, in this case:
+As the example shows, the **options given to the `show` method overrides the namesake default values**. So, `position` property will override the default `position` property, in the same way of `width` and `height` if given.
 
 ```js
 let panel = require("panel").Panel({
@@ -141,14 +139,25 @@ let panel = require("panel").Panel({
 // bottom will be ignored
 panel.show();
 
-// here, the height specified in the Panel's constructor options will be ignored,
-// because the `position` object passed directly to `show` method have an higher
-// precedence. 
+// Here the `bottom` will be ignored too, because the default
+// `position` is overridden, but the `height` is inherited from 
+// constructor's option
 panel.show({
   position: {
     top: 10,
     bottom: 10
   }
+});
+```
+
+// Here `height` is explicitly set to `null`, so the constructor's `height`
+// will be ignored
+panel.show({
+  position: {
+    top: 10,
+    bottom: 10
+  },
+  height: null
 });
 ```
 
