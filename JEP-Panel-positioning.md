@@ -141,7 +141,9 @@ let panel = require("panel").Panel({
 // bottom will be ignored
 panel.show();
 
-// here, the height specified in the Panel's constructor options will be ignored, because the `position` object passed directly to `show` method have an higher precedence. 
+// here, the height specified in the Panel's constructor options will be ignored,
+// because the `position` object passed directly to `show` method have an higher
+// precedence. 
 panel.show({
   position: {
     top: 10,
