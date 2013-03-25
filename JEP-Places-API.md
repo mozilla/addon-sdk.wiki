@@ -10,7 +10,7 @@ An API for Firefox [Places](https://developer.mozilla.org/en-US/docs/Places) (Hi
 
 * Provide easy to use API for CRUD, querying, and tagging behaviour for bookmarks
 * Provide easy to use API for CRUD, querying History *pages*
-* Integration with awesomebar??? (**out of scope for this, for Q3-Q4?**)
+* ~~Integration with awesomebar??? (**out of scope for this, for Q3-Q4?**)~~
 
 ## Questions/Concerns
 
