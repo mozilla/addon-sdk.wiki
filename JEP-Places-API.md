@@ -8,18 +8,78 @@ An API for Firefox [Places](https://developer.mozilla.org/en-US/docs/Places) (Hi
 
 ## Goals
 
-* Provide easy to use API for CRUD, querying, and tagging behaviour for bookmarks
-* Provide easy to use API for CRUD, querying History *pages*
-* ~~Integration with awesomebar??? (**out of scope for this, for Q3-Q4?**)~~
+* **Phase 1**
+	* Provide easy to use API for CRUD, querying, and tagging behaviour for bookmarks, folders, separaters (must have)
+	* Hook Bookmark instances to platform observers ([nsINavBookmarkObserver](https://developer.mozilla.org/en-US/docs/XPCOM_Interface_Reference/nsINavBookmarkObserver))
+* **Phase 2**
+	* Provide easy to use API for CRUD, querying History and Bookmarks (nice to have)
+* ~~Integration with awesomebar? ~~
 
 ## Questions/Concerns
 
-* Goals?
 * [How are keywords used?](https://developer.mozilla.org/en-US/docs/XPCOM_Interface_Reference/nsINavBookmarksService#getKeywordForURI%28%29)
-* Think about how events will hook into Folder/Bookmark via UI, and also from addon [nsINavBookmarkObserver](https://developer.mozilla.org/en-US/docs/XPCOM_Interface_Reference/nsINavBookmarkObserver)
-* Separater support?
 * Should Folder/Bookmark constructor also take just an ID instead of options so we can retrieve **ID**s from queries and create new Bookmark/Folder objects to return? May be too heavy.
 * Should Backup/Restore be implemented? [backup/restore](https://developer.mozilla.org/en-US/docs/Places_Developer_Guide#Backup.2FRestore)
+
+## Potential APIs for Properties
+
+Potential routes of API we can use for property modification. Things to keep in mind: async, declaring properties in constructor, current platform API for these are all sync, and how to/how much the jetpack instance is synced with the platform's bookmark item.
+
+Methods like removing, moving, querying bookmarks will be async methods, regardless of the platform's methods, which is fine for these methods (as it's expected), rather than complexity in property setting. (*expecting callbacks/promises in a move/remove/query method is much more common than needing to use methods to edit properties*)
+
+### Getter/Setters (sync)
+
+One way to expose the API is using custom getter/setters on the Folder/Bookmark instances' properties. This abstracts away the implementation and allows the user to edit the Bookmark instance in add-on code, updating the back-end fluidly. Downside of this is **synchronous**. 
+
+Could also support the same interface, but make the service requests asynchronously, not alerting the user of success/errors, as that's not currently implemented on the platform, but may in the future (will find more information on platform's plans).
+
+```
+  get name() { return bmsrv.getItemTitle(this.id); },
+  set name(name) {
+    bmsrv.setItemTitle(this.id, name);
+    return name;
+  },
+  get lastModified() {
+    return bmsrv.getItemLastModified(this.id);
+  },
+  get dateAdded() {
+    return bmsrv.getItemDateModified(this.id);
+  },
+```
+
+### Getter/Setters with .save()
+
+Similar to the above, but modifying the properties on the Bookmark instance just modifies the local instance -- it does not make requests to the bookmark service. To propogate changes to the user's actual bookmarks, an explicit call to save would be necessary, [Backbone](http://backbonejs.org/#Model-save) style.
+
+```
+var bookmark = Bookmark();
+bookmark.name = 'Mozilla';
+bookmark.url = 'http://mozilla.org';
+// Bookmark does not yet exist on the platform
+// Calling save() makes the request to the service,
+// supporting both node-style callbacks and returning
+// a promise.
+bookmark.save(function (err) {
+  if (!err) console.log('saved!');
+});
+```
+
+To handle initialization properties on the constructor, we could implement a `save: true` option with `onSuccess` and `onError` callbacks, but this seems a little ugly to me.
+
+Backbone does have a lot of popularity with front-end developers so implementing a similar interface for instances that live in two environments (client/server, or in our case, jetpack/platform) may be beneficial if that's a large target.
+
+### Get/Set Methods
+
+Heavy use of promises and supporting node-style callbacks, getter/setter methods. Robust for asynchronous support if/when platform goes entirely async, but seems heavy-handed for property editing.
+
+```
+let bookmark = Bookmark();
+bookmark.set('name', 'mozilla')
+  .then(bookmark.set('url', 'http://mozilla.org'))
+  .then(bookmark.get('url'))
+  .then(console.log); // 'http://mozilla.org'
+```
+
 
 ## Proposed API
 
