@@ -13,7 +13,7 @@ An API for Firefox [Places](https://developer.mozilla.org/en-US/docs/Places) (Hi
 	* Hook Bookmark instances to platform observers
 * **Phase 2**
 	* Provide easy to use API for CRUD, querying History and Bookmarks (nice to have)
-* ~~Integration with awesomebar? ~~
+* ~~Integration with awesomebar?~~
 
 ## Questions/Concerns
 
