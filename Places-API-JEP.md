@@ -8,9 +8,12 @@ An API for Firefox [Places](https://developer.mozilla.org/en-US/docs/Places) (Hi
 
 ## Goals
 
-* Provide easy to use API for CRUD, querying, and tagging behaviour for bookmarks
-* Provide easy to use API for CRUD, querying History *pages*
-* Integration with awesomebar??? (**out of scope for this, for Q3-Q4?**)
+* **Phase 1**
+	* Provide easy to use API for CRUD, querying, and tagging behaviour for bookmarks (must have)
+	* Hook Bookmark instances to platform observers
+* **Phase 2**
+	* Provide easy to use API for CRUD, querying History and Bookmarks (nice to have)
+* ~~Integration with awesomebar? ~~
 
 ## Questions/Concerns
 
@@ -19,6 +22,7 @@ An API for Firefox [Places](https://developer.mozilla.org/en-US/docs/Places) (Hi
 * Think about how events will hook into Folder/Bookmark via UI, and also from addon [nsINavBookmarkObserver](https://developer.mozilla.org/en-US/docs/XPCOM_Interface_Reference/nsINavBookmarkObserver)
 * Separater support?
 * Should Folder/Bookmark constructor also take just an ID instead of options so we can retrieve **ID**s from queries and create new Bookmark/Folder objects to return? May be too heavy.
+* Should Backup/Restore be implemented? [backup/restore](https://developer.mozilla.org/en-US/docs/Places_Developer_Guide#Backup.2FRestore)
 
 ## Proposed API
 
@@ -49,6 +53,7 @@ Instantiates a new Bookmark. `options` can take the following arguments:
 
 ##### Properties
 
+* `id`
 * `dateAdded`
 * `name` (get/setable)
 * `isReadOnly` (get/setable)
@@ -132,6 +137,8 @@ Tags.getTagsFromURL(url); // ['mozilla', 'jetpacks']
 ### History
 
 ## Resources
+
+* [Places Developer Guide](https://developer.mozilla.org/en-US/docs/Places_Developer_Guide)
 * Bookmarks
 	* [nsINavBookmarksService [docs]](https://developer.mozilla.org/en-US/docs/XPCOM_Interface_Reference/nsINavBookmarksService)
 	* [Manipulating Bookmarks Using Places](https://developer.mozilla.org/en-US/docs/Manipulating_bookmarks_using_Places)
