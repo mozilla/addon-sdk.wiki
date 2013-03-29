@@ -1,3 +1,5 @@
+Here's a proposal for how we manage version numbers now that we've landed and are shipping in Firefox.
+
 # At the start of the six-week Firefox release cycle
 * Tag master branch with "firefox-[NEWGECKOVERSION]-dev" (eg, "firefox-23-dev").
 * (See open questions 1 and 2 for whether we need to do a merge every six weeks to track the code in Aurora/Beta.)
