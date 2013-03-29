@@ -6,7 +6,7 @@ Here's a proposal for how we manage version numbers now that we've landed and ar
 
 # For each weekly uplift
 * Merge a green master branch cset to integration branch.
-* Tag integration branch with "firefox-[CURRENTGECKOVERSION]-b[X]", where [X] starts at one and increments each week (eg, "firefox-23-b2").
+* Tag integration branch with "firefox-[CURRENTGECKOVERSION]b[X]", where [X] starts at one and increments each week (eg, "firefox-23b2").
 
 # Open Questions
 1. Do we still merge master down to stabilization every six weeks for managing the code that has been uplifted and merged into Aurora? 
