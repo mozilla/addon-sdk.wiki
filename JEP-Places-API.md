@@ -13,7 +13,7 @@ An API for Firefox [Places](https://developer.mozilla.org/en-US/docs/Places) (Hi
 	* Hook Bookmark instances to platform observers ([nsINavBookmarkObserver](https://developer.mozilla.org/en-US/docs/XPCOM_Interface_Reference/nsINavBookmarkObserver))
 * **Phase 2**
 	* Provide easy to use API for CRUD, querying History and Bookmarks (nice to have)
-* ~~Integration with awesomebar? ~~
+* ~~Integration with awesomebar?~~
 
 ## Questions/Concerns
 
@@ -21,147 +21,140 @@ An API for Firefox [Places](https://developer.mozilla.org/en-US/docs/Places) (Hi
 * Should Folder/Bookmark constructor also take just an ID instead of options so we can retrieve **ID**s from queries and create new Bookmark/Folder objects to return? May be too heavy.
 * Should Backup/Restore be implemented? [backup/restore](https://developer.mozilla.org/en-US/docs/Places_Developer_Guide#Backup.2FRestore)
 
-## Potential APIs for Properties
-
-Potential routes of API we can use for property modification. Things to keep in mind: async, declaring properties in constructor, current platform API for these are all sync, and how to/how much the jetpack instance is synced with the platform's bookmark item.
-
-Methods like removing, moving, querying bookmarks will be async methods, regardless of the platform's methods, which is fine for these methods (as it's expected), rather than complexity in property setting. (*expecting callbacks/promises in a move/remove/query method is much more common than needing to use methods to edit properties*)
-
-### Getter/Setters (sync)
-
-One way to expose the API is using custom getter/setters on the Folder/Bookmark instances' properties. This abstracts away the implementation and allows the user to edit the Bookmark instance in add-on code, updating the back-end fluidly. Downside of this is **synchronous**. 
-
-Could also support the same interface, but make the service requests asynchronously, not alerting the user of success/errors, as that's not currently implemented on the platform, but may in the future (will find more information on platform's plans).
-
-```
-  get name() { return bmsrv.getItemTitle(this.id); },
-  set name(name) {
-    bmsrv.setItemTitle(this.id, name);
-    return name;
-  },
-  get lastModified() {
-    return bmsrv.getItemLastModified(this.id);
-  },
-  get dateAdded() {
-    return bmsrv.getItemDateModified(this.id);
-  },
-```
-
-### Getter/Setters with .save()
-
-Similar to the above, but modifying the properties on the Bookmark instance just modifies the local instance -- it does not make requests to the bookmark service. To propogate changes to the user's actual bookmarks, an explicit call to save would be necessary, [Backbone](http://backbonejs.org/#Model-save) style.
-
-```
-var bookmark = Bookmark();
-bookmark.name = 'Mozilla';
-bookmark.url = 'http://mozilla.org';
-// Bookmark does not yet exist on the platform
-// Calling save() makes the request to the service,
-// supporting both node-style callbacks and returning
-// a promise.
-bookmark.save(function (err) {
-  if (!err) console.log('saved!');
-});
-```
-
-To handle initialization properties on the constructor, we could implement a `save: true` option with `onSuccess` and `onError` callbacks, but this seems a little ugly to me.
-
-Backbone does have a lot of popularity with front-end developers so implementing a similar interface for instances that live in two environments (client/server, or in our case, jetpack/platform) may be beneficial if that's a large target.
-
-### Get/Set Methods
-
-Heavy use of promises and supporting node-style callbacks, getter/setter methods. Robust for asynchronous support if/when platform goes entirely async, but seems heavy-handed for property editing.
-
-```
-let bookmark = Bookmark();
-bookmark.set('name', 'mozilla')
-  .then(bookmark.set('url', 'http://mozilla.org'))
-  .then(bookmark.get('url'))
-  .then(console.log); // 'http://mozilla.org'
-```
-
-
 ## Proposed API
 
 
-### Bookmarks
+### Bookmark
 
-**Bookmarks** contains classes for `Bookmark` and `Folder`.
-
-#### Class
-
-##### Constructor
-
-###### `constructor Bookmark(Object options)`
-
-Instantiates a new Bookmark. `options` can take the following arguments:
-
-* `name`: *required* The name of the bookmark
-* `url`: *required* the url (either as a `String` or `URL` instance)
-* `parent`: The parent folder where the bookmark should live. Takes either a `Folder` instance, or a constant of the `Folder` object.
-* `index`: The position of the Folder within its parent. Defaults to `-1`, the last position. *(Default: -1)*
-
-##### Methods
-
-* `remove()` [docs](https://developer.mozilla.org/en-US/docs/XPCOM_Interface_Reference/nsINavBookmarksService#removeItem%28%29)
-* `move(index, [parent])` Can just change index, or index and parent [docs](https://developer.mozilla.org/en-US/docs/XPCOM_Interface_Reference/nsINavBookmarksService#moveItem)
-* `addTag(String|Array tag)` Adds tag/s to bookmark (adds tags to all bookmarks that share this URI)
-* `removeTag(String|Array tag)` Removes tag/s from bookmark (removes tags from all bookmarks that share this URI)
-
-##### Properties
-
-* `id`
-* `dateAdded`
-* `name` (get/setable)
-* `isReadOnly` (get/setable)
-* `index` (get/setable)
+**Bookmark** contains static methods to create, update and manipulate `BookmarkNode` objects.
 
 #### Functions
 
-* `Bookmark.getBookmarksByURL(String|URL url)`
-* `Bookmark.isBookmarked(String|URL url)`
+##### BookmarkNode Bookmark.create(Object properties)
 
-### Folders
+Takes an object of properties, or an array of objects and returns a `BookmarkNode` object. This object is not yet synced with the user's bookmarks.
 
-**Bookmarks** contains classes for `Bookmark` and `Folder` -- separate here for documentation purposes.
+**While I like accepting both a folder ID and BookmarkNode object as a parent, if the parent is not yet created, we wouldn't be able to store the ID immediately. This has a side effect of the property being stored differently for different instances, rather than converting on construction.**
 
-#### Class
+* `String name`: *required* The name of the bookmark
+* `String|URL url`: *required* the url (either as a `String` or `URL` instance)
+* `BookmarkNode|Number parent`: The ID of the parent folder where the bookmark should live. *(Default: ID of the menu folder)*
+* `Number index`: The position of the Folder within its parent. Defaults to the last position. *(Default: -1)*
+* `String type`: The type of bookmark item. Can be `folder`, `bookmark`, or `separator`. *(Default: 'bookmark')*
 
-##### Constructor
-###### `constructor Folder(Object options)`
+```
+let { create } = require('bookmark');
 
-Instantiates a new Folder. `options` can take the following arguments:
-	
-* `name`: *required* The name of the folder
-* `parent`: The parent folder where the parent lives. Takes either another `Folder` instance, or a default folder constant on `Folder`. *(Default: Menu Folder)*)
-* `index`: The position of the Folder within its parent. Defaults to `-1`, the last position. *(Default: -1)*
+var properties = {
+	title: 'Mozilla',
+	url: 'http://www.mozilla.org'
+};
 
-##### Methods
+var bookmark = create(properties)
+```
 
-* `remove()` [docs](https://developer.mozilla.org/en-US/docs/XPCOM_Interface_Reference/nsINavBookmarksService#removeItem%28%29)
-* `move(parent, index)` [docs](https://developer.mozilla.org/en-US/docs/XPCOM_Interface_Reference/nsINavBookmarksService#moveItem)
-* `removeAllChildren()` [docs](https://developer.mozilla.org/en-US/docs/XPCOM_Interface_Reference/nsINavBookmarksService#removeFolderChildren%28%29)
+##### Promise Bookmark.save(BookmarkNode|Array properties, Function callback)
 
-##### Properties
+```
+let { save } = require('bookmarks');
 
-* `id`
-* `name` (get/setable)
-* `index` (get/setable)
+let folder = create(…);
+let itemA = create({ parent: folder, … });
+let itemB; // Assume this was from a query, exists
+
+// First, update itemB's url,
+// and an example of using callbacks
+itemB.url = 'http://bar';
+update(itemB, function (err) {
+  if (!err) { console.log('success'); }
+  next();
+});
+// this would either need to do a full overwrite of
+// the real bookmark's properties, or query each property
+// to check if it should change
+
+
+// After we updated itemB's url, now let's
+// change both titles just for user confusion.
+function next () {
+  itemA.title = itemB.title = "A new title";
+  // Can use promises, and pass in an array of
+  // items to be updated
+  update([itemA, itemB]).then(handleSuccess, handleFailure);
+  // ^^^ what happens here is since itemA's parent,
+  // `folder` does not yet exist, it'll save that first
+  // behind the scenes and then create/save itemA.
+  // itemB will be saved at some point in parallel.
+  // 
+  // When both itemA and itemB have been updated,
+  // the returned promise will be resolved
+}
+
+```
+
+##### Promise Bookmark.remove(BookmarkItem item, Function callback)
+
+Removes the platform's bookmark based off of `item`'s ID.
+
+```
+let { remove } = require('bookmark');
+
+let item = someQueryReturningAnItem();
+
+remove(item).then(function () {
+  console.log('removed');
+})
+```
+
+##### Promise Bookmark.removeAllChildren(BookmarkItem item, Function callback)
+
+Removes all children from a BookmarkItem of `'folder'` type.
+
+##### Promise Bookmark.addTag(BookmarkItem item, String|Array tag, Function callback)
+
+Adds tag/s to bookmark item (adds tags to all bookmarks that share this URI)
+
+##### Promise Bookmark.removeTag(BookmarkItem item, String|Array tag, Function callback)
+
+Removes tag/s from bookmark (removes tags from all bookmarks that share this URI)
+
+##### Promise Bookmark.getBookmarksByURL(String|URL url, Function callback)
+
+##### Promise Bookmark.isBookmarked(String|URL, Function callback)
+
+
 
 #### Properties
 
 These constants store the IDs of default folders and are used in other methods in `Folder` and `Bookmark`
 
-* `Folder.MENU`
-* `Folder.PLACES`
-* `Folder.TAGS`
-* `Folder.TOOLBAR`
-* `Folder.UNSORTED`
+* `Bookmark.MENU`
+* `Bookmark.PLACES`
+* `Bookmark.TAGS`
+* `Bookmark.TOOLBAR`
+* `Bookmark.UNSORTED`
+
+
+#### BookmarkNode Class
+
+##### Properties
+
+* `id`
+* `dateAdded`
+* `name`
+* `isReadOnly`
+* `index`
+* `name`
+* `url`
+* `parent`
+* `type`
 
 
 ### Tags
 
 Tags are URL based, so if several bookmarks of `http://mozilla.com` exist, adding a tag of `moz` to this URL would add it to all bookmarks with that URL. This can be a utility to be used standalone for querying/editing tags, and also used within the **Bookmarks** module to tag bookmarks.
+
+**Need to make async**
 
 ##### Functions
 * `void Tags.tag(String|URL url, String|Array tags)`
