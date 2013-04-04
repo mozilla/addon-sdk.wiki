@@ -26,19 +26,22 @@ An API for Firefox [Places](https://developer.mozilla.org/en-US/docs/Places) (Hi
 
 ### Bookmark
 
-**Bookmark** contains static methods to create, update and manipulate `BookmarkNode` objects.
+**Bookmark** contains static methods to create, update and manipulate `BookmarkItem` objects.
 
 #### Functions
 
-##### BookmarkNode Bookmark.create(Object properties)
+##### create(Object properties)
 
-Takes an object of properties, or an array of objects and returns a `BookmarkNode` object. This object is not yet synced with the user's bookmarks.
+* @param {Object} properties
+* @return {BookmarkItem}
 
-**While I like accepting both a folder ID and BookmarkNode object as a parent, if the parent is not yet created, we wouldn't be able to store the ID immediately. This has a side effect of the property being stored differently for different instances, rather than converting on construction.**
+Takes an object of properties, or an array of objects and returns a `BookmarkItem` object. This object is not yet synced with the user's bookmarks.
+
+**While I like accepting both a folder ID and BookmarkItem object as a parent, if the parent is not yet created, we wouldn't be able to store the ID immediately. This has a side effect of the property being stored differently for different instances, rather than converting on construction.**
 
 * `String name`: *required* The name of the bookmark
 * `String|URL url`: *required* the url (either as a `String` or `URL` instance)
-* `BookmarkNode|Number parent`: The ID of the parent folder where the bookmark should live. *(Default: ID of the menu folder)*
+* `BookmarkItem|Number parent`: The ID of the parent folder where the bookmark should live. *(Default: ID of the menu folder)*
 * `Number index`: The position of the Folder within its parent. Defaults to the last position. *(Default: -1)*
 * `String type`: The type of bookmark item. Can be `folder`, `bookmark`, or `separator`. *(Default: 'bookmark')*
 
@@ -53,7 +56,10 @@ var properties = {
 var bookmark = create(properties)
 ```
 
-##### Promise Bookmark.save(BookmarkNode|Array properties, Function callback)
+##### save(items, callback)
+* @param {BookmarkItem|Array} items
+* @param {Function=} callback
+* @return {Promise}
 
 ```
 let { save } = require('bookmarks');
@@ -92,7 +98,11 @@ function next () {
 
 ```
 
-##### Promise Bookmark.remove(BookmarkItem item, Function callback)
+##### remove(item, callback)
+
+* @param {BookmarkItem} item
+* @param {Function=} callback
+* @return {Promise}
 
 Removes the platform's bookmark based off of `item`'s ID.
 
@@ -106,22 +116,40 @@ remove(item).then(function () {
 })
 ```
 
-##### Promise Bookmark.removeAllChildren(BookmarkItem item, Function callback)
+##### removeAllChildren(item, callback)
+
+* @param {BookmarkItem} item
+* @param {Function=} callback
+* @return {Promise}
 
 Removes all children from a BookmarkItem of `'folder'` type.
 
-##### Promise Bookmark.addTag(BookmarkItem item, String|Array tag, Function callback)
+##### addTag(item, tag, callback)
+* @param {BookmarkItem} item
+* @param {String|Array} tag
+* @param {Function=} callback
+* @return {Promise}
 
 Adds tag/s to bookmark item (adds tags to all bookmarks that share this URI)
 
-##### Promise Bookmark.removeTag(BookmarkItem item, String|Array tag, Function callback)
+##### removeTag(item, tag, callback)
+
+* @param {BookmarkItem} item
+* @param {String|Array} tag
+* @param {Function=} callback
+* @return {Promise}
 
 Removes tag/s from bookmark (removes tags from all bookmarks that share this URI)
 
-##### Promise Bookmark.getBookmarksByURL(String|URL url, Function callback)
+##### getBookmarksByURL(url, callback)
+* @param {String|URL} url
+* @param {Function=} callback
+* @return {Promise}
 
-##### Promise Bookmark.isBookmarked(String|URL, Function callback)
-
+##### isBookmarked(url, callback)
+* @param {String|URL} url
+* @param {Function=} callback
+* @return {Promise}
 
 
 #### Properties
@@ -135,7 +163,7 @@ These constants store the IDs of default folders and are used in other methods i
 * `Bookmark.UNSORTED`
 
 
-#### BookmarkNode Class
+#### BookmarkItem Class
 
 ##### Properties
 
