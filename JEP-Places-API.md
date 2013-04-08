@@ -56,7 +56,7 @@ var properties = {
 var bookmark = create(properties)
 ```
 
-##### save(items, callback)
+##### save(items, [callback])
 * @param {BookmarkItem|Array} items
 * @param {Function=} callback
 * @return {Promise}
@@ -98,7 +98,7 @@ function next () {
 
 ```
 
-##### remove(item, callback)
+##### remove(item, [callback])
 
 * @param {BookmarkItem} item
 * @param {Function=} callback
@@ -116,7 +116,7 @@ remove(item).then(function () {
 })
 ```
 
-##### removeAllChildren(item, callback)
+##### removeAllChildren(item, [callback])
 
 * @param {BookmarkItem} item
 * @param {Function=} callback
@@ -124,7 +124,7 @@ remove(item).then(function () {
 
 Removes all children from a BookmarkItem of `'folder'` type.
 
-##### addTag(item, tag, callback)
+##### addTag(item, tag, [callback])
 * @param {BookmarkItem} item
 * @param {String|Array} tag
 * @param {Function=} callback
@@ -132,7 +132,7 @@ Removes all children from a BookmarkItem of `'folder'` type.
 
 Adds tag/s to bookmark item (adds tags to all bookmarks that share this URI)
 
-##### removeTag(item, tag, callback)
+##### removeTag(item, tag, [callback])
 
 * @param {BookmarkItem} item
 * @param {String|Array} tag
@@ -141,12 +141,12 @@ Adds tag/s to bookmark item (adds tags to all bookmarks that share this URI)
 
 Removes tag/s from bookmark (removes tags from all bookmarks that share this URI)
 
-##### getBookmarksByURL(url, callback)
+##### getBookmarksByURL(url, [callback])
 * @param {String|URL} url
 * @param {Function=} callback
 * @return {Promise}
 
-##### isBookmarked(url, callback)
+##### isBookmarked(url, [callback])
 * @param {String|URL} url
 * @param {Function=} callback
 * @return {Promise}
@@ -182,32 +182,54 @@ These constants store the IDs of default folders and are used in other methods i
 
 Tags are URL based, so if several bookmarks of `http://mozilla.com` exist, adding a tag of `moz` to this URL would add it to all bookmarks with that URL. This can be a utility to be used standalone for querying/editing tags, and also used within the **Bookmarks** module to tag bookmarks.
 
-**Need to make async**
+#### Functions
 
-##### Functions
-* `void Tags.tag(String|URL url, String|Array tags)`
+##### tag(url, tags, [callback])
 Tags `url` with `tags`
 
-* `void Tags.untag(String|URL url, String|Array tags)`
+* @param {String|URL} url
+* @param {String|Array} tags
+* @param {Function=} callback
+* @return {Promise}
+
+##### untag(url, tags, [callback])
 Removes `tags` from `url`
 
-* `[String] Tags.getURLsWithTag(String tag)`
+* @param {String|URL} url
+* @param {String|Array} tags
+* @param {Function=} callback
+* @return {Promise}
+
+##### getURLsWithTag(tag, [callback])
 Returns an array of URLs that are tagged with `tag`
 
-* `[String] Tags.getTagsFromURL(String|URL url)`
+* @param {String|Array} tags
+* @param {Function=} callback
+* @return {Promise}
+
+
+##### getTagsFromURL(url, [callback])
 Returns an array of tags that match `url`
+
+* @param {String|URL} url
+* @param {Function=} callback
+* @return {Promise}
+
 
 ```
 var { Tags } = require('sdk/places/tags');
 var url = 'http://mozilla.com';
 
-Tags.tag(url, ['mozilla', 'javascript', 'jetpacks']);
-
-Tags.untag(url, 'javascript');
-
-Tags.getURLsWithTag('mozilla'); // ['http://mozilla.com']
-Tags.getTagsFromURL(url); // ['mozilla', 'jetpacks']
-
+Tags.tag(url, ['mozilla', 'javascript', 'jetpacks'])
+  .then(Tags.untag(url, 'javascript'))
+  .then(Tags.getURLsWithTag('mozilla'))
+  .then(function (val) {
+    val; // ['http://mozilla.com']
+    return Tags.getTagsFromURL(url);
+  })
+  .then(function (val) {
+    val; // ['mozilla', 'jetpacks'];
+  });
 ```
 
 
