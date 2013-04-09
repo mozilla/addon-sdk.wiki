@@ -119,7 +119,7 @@ Returns an array of URLs that are tagged with `tag`
 * `[String] Tags.getTagsFromURL(String|URL url)`
 Returns an array of tags that match `url`
 
-```
+```js
 var { Tags } = require('sdk/places/tags');
 var url = 'http://mozilla.com';
 
