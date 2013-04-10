@@ -25,3 +25,4 @@ To champion a JEP, assign it the next available integer and create a wiki page f
 - [Add-on Building Add-on](JEP:-Addon-building-addon)
 - [Panel positioning](JEP-Panel-positioning)
 - [Places API](JEP-places-API)
+- [Add-on UI Integration](Add-on-UI-Integration)
