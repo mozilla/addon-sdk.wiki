@@ -1,1 +1,3 @@
-Stub for sidebars
+### Mockup
+
+<img src="http://people.mozilla.com/~shorlander/files/addons-in-toolbar-i01/images/05.png">
