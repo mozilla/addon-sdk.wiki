@@ -6,6 +6,16 @@ This project has two interleaved goals: to show add-on developers that Mozilla i
 
 Provide a set of simple, usable APIs that cover the most common Add-on use cases for integrating with the Firefox UI.
 
+### Mockups
+
+Stephen Horlander [created mockups](http://people.mozilla.com/~shorlander/files/addons-in-toolbar-i01/addons-in-toolbar.html) for these UI pieces last year:
+
+[<img src="http://people.mozilla.com/~shorlander/files/addons-in-toolbar-i01/images/addon-types.png">](http://people.mozilla.com/~shorlander/files/addons-in-toolbar-i01/addons-in-toolbar.html)
+
+### Related APIs
+
+Erik Vold has implemented a very popular module that adds buttons into the [navigation bar](https://github.com/erikvold/toolbarbutton-jplib/).
+
 ### APIs
 
 * [Toggle / Action Buttons](JEP-Navbar-Buttons) buttons that either trigger an action or toggle an on/off state. These buttons are the basic UI piece that anchors most other APIs.
