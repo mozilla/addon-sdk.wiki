@@ -5,7 +5,7 @@ This project has two interleaved goals: to show add-on developers that Mozilla i
 ### APIs
 
 * [Toggle / Action Buttons]() buttons that either trigger an action or toggle an on/off state. These buttons are the basic UI piece that anchors most other APIs.
-* [Location Bar Widgets] buttons or anchored panels that appear by default inside the location field.
+* [Location Bar Widgets]() buttons or anchored panels that appear by default inside the location field.
 * [Anchored Panels]() a button / panel combination.
 * [Toolbars]() a toggle button / toolbar combination.
 * [Sidebars]() a toggle button / sidebar combination.
