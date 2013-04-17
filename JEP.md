@@ -13,6 +13,7 @@ To champion a JEP, assign it the next available integer and create a wiki page f
 
 # Proposals
 
+- [DOM Window for add-ons](JEP-Window)
 - [Packageless](JEP-packageless)
 - [Add-on URLs](JEP-Add-on-URLs)
 - [Linker](JEP-Linker)
