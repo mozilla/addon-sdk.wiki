@@ -42,7 +42,8 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
 - [GCLI Commands](https://github.com/erikvold/gcli-jplib) by [@erikvold]
   Makes it easy to add new gcli commands.
 - [NativeWindow](https://gist.github.com/4093972) by [@canuckistani] a small modue that allows you to add Menus, etc on Firefox for Android via the [NativeWindow](https://developer.mozilla.org/en-US/docs/DOM/window.NativeWindow) api.
-- [Bottom Panel](https://github.com/yelloroadie/bottom_panel)  by @yelloroadie
+- [Bottom Panel](https://github.com/yelloroadie/bottom_panel)  by @yelloroadie.
+  ![Bottom Panel Screen Shot](http://i.imgur.com/DZ6R658.png)
   Add a content panel below the main window. Useful if you want content to show constantly while the user is browsing, or if your content is too large for the sdk Panel module. 
 
 ## Web APIs ##
