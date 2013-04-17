@@ -22,7 +22,7 @@ this specific task) of modeling add-on environment as a more familiar web interf
   limited degree, recognized by platform such that they'll appear in the specific
   areas of browser UI. (Proof of concept https://github.com/ZER0/ui-html-addon)
 - Since add-on is just a hidden iframe it can use standard [cross frame communication]
-  ](https://developer.mozilla.org/en-US/docs/DOM/window.postMessage) channels to
+  (https://developer.mozilla.org/en-US/docs/DOM/window.postMessage) channels to
   interact with panel content etc..
 
 ## Deliverable
