@@ -16,7 +16,8 @@ This Button component is the foundation of mostly all the new UI components we'r
 I will personally leave out the "grouping" feature for the first iteration, because to me it's a different kind of object – it's not just a "visual thing", but also behavioral, see the proposal below – and should be implemented separately. Plus, we do not have any UX mockup yet for it.
 Same could be applied for the "badge" feature, we still missing the UX mockup, but maybe in this case it's more strictly related to the `button` itself, and could be implemented in the first iteration, but maybe makes sense to leave out as well for the moment.
 
-I'd like also to implement Image's Sprite, in order to avoid to use several images, but that's definitely a future enhancement.
+I'd like also to implement Image's Sprite, in order to avoid to use several images; and an 'accessKey` feature (or 'shortcut') where we pass a combination keys that automatically trigger the button. This it will be possible in any case using `sdk/hotkeys` module and writes some code, it would be just a sugar syntax.
+But those are definitely future enhancements.
 
 
 
