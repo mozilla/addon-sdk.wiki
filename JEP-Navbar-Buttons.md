@@ -308,6 +308,9 @@ That will give us more time also to define better the DOM API proposal, and make
 
 The **cons**: we introduce two mechanism to do exactly the same thing, at the end, and that could be confusing.
 
+## Discussions
+
+- https://etherpad.mozilla.org/navbar-buttons
 
 ## Mockups
 
