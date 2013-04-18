@@ -23,7 +23,7 @@ But those are definitely future enhancements.
 
 ## API
 
-### Canonical Jetpack API proposal
+### The Canonical Jetpack API proposal
 
 ```js
     const { Button } = require("sdk/button"); // or maybe `sdk/ui`?
@@ -166,7 +166,7 @@ But those are definitely future enhancements.
     });
 ```
 
-### A Web Standard API proposal
+### The Web Standard API proposal
 
 There is another approach that is totally different from the previous one. You can have a look to the working prototype, with some comments, here: https://github.com/ZER0/ui-html-addon/
 
