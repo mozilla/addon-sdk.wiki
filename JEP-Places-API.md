@@ -6,6 +6,11 @@ An API for Firefox [Places](https://developer.mozilla.org/en-US/docs/Places) (Hi
 
 [Current Hacking](https://github.com/jsantell/addon-sdk/tree/places-api)
 
+### todo
+
+* More common use case examples
+* a 'before and after' example of a popular add-on moving from XPCOM to Jetpacks Places API
+
 ## Goals
 
 * **Phase 1**
