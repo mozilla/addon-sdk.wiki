@@ -101,6 +101,9 @@ I'd like also to implement Image's Sprite, in order to avoid to use several imag
       }
     });
 
+    // it should be possible trigger the click programmatically too
+    drinkButton.click();
+
     // Once `size` is set, it can't be change, it's read-only. Therefore this code
     // will throw an exception
     drinkButton.size = "small";
