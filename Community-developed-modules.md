@@ -76,6 +76,7 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
   SDK API for registering new resource URIs
 - [chrome](https://gist.github.com/3493210) by [@gozala]
   API for chrome URI registration
+- [about](https://github.com/erikvold/about-jplib/blob/master/lib/about.js) by [@erikvold] API to create `about:what` urls
 - [ShowForPage](https://github.com/voxpelli/moz-showforpage) by [@VoxPelli](https://github.com/VoxPelli).
   API for acting on page load related events.
 - [Geolocation](https://github.com/ZER0/geolocation)
