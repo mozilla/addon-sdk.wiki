@@ -1,13 +1,13 @@
 ## Requirements
 
-* Button / Panel combinations are defined as a single object
-* the content of panels is composed from html content located in the add-ons data folder.
+* the content of panels is composed from HTML content located in the add-ons data folder.
 * panels can be shown programmatically
 * panels are always visually anchored to their related button 
 
 ## API
 
-I believe we don't need an additional component for that, but some sugar syntax. Once the [Navbar Buttons](JEP Navbar Buttons) are implemented, we could have:
+I believe we don't need an additional component for that, but some sugar syntax.
+Once the [Navbar Buttons](JEP Navbar Buttons) are implemented, we could have:
 
 ```js
 const { data } = require("sdk/self");
