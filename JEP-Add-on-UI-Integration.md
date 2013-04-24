@@ -19,7 +19,7 @@ Erik Vold has implemented a very popular module that adds buttons into the [navi
 ### APIs
 
 * [Toggle / Action Buttons](JEP-Navbar-Buttons) buttons that either trigger an action or toggle an on/off state. These buttons are the basic UI piece that anchors most other APIs.
-* [Location Bar Widgets](JEP-Location-Bar-Widgets) buttons or anchored panels that appear by default inside the location field.
+* [Location Bar Button](JEP-Location-Bar-Button) buttons or anchored panels that appear by default inside the location field.
 * [Anchored Panels](JEP-Anchored-Panels) a button / panel combination.
 * [Toolbars](JEP-Toolbars) a toggle button / toolbar combination.
 * [Sidebars](JEP-Sidebars) a toggle button / sidebar combination.
