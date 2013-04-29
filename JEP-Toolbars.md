@@ -26,7 +26,7 @@ The design would closely match that for Widgets, being 1-many, in other words on
 
 #### Example
 
-    const { Widget } = require('');
+    const { Widget } = require('sdk/widget');
     const { Toolbar } = require('sdk/ui/toolbar');
 
     let toolbar = Toolbar({
