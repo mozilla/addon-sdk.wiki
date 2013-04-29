@@ -29,8 +29,8 @@ The design would closely match that for Widgets, being 1-many, in other words on
 ##### Toolbar
 
 * options
-** id: to define an id to be used for the underlying XUL elements
-** position: to set the position to be top or bottom (possibly left and right?)
+  * id: to define an id to be used for the underlying XUL elements
+  * position: to set the position to be top or bottom (possibly left and right?)
 
 ###### Methods
 
