@@ -74,3 +74,7 @@ The design would closely match that for Widgets, being 1-many, in other words on
     toolbar.appendChild(Button({
       image: "https://yahoo.com/firefox/toolbar.png"
     }));
+
+## Comments
+
+* [Discuss this JEP further on this etherpad page](https://etherpad.mozilla.org/jetpack-toolbar).
