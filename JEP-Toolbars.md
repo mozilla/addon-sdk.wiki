@@ -22,9 +22,23 @@ The design would closely match that for Widgets, being 1-many, in other words on
 
 ### Dependencies & Requirements 
 
-### API 
+### API
 
-#### Example
+#### Constructors
+
+##### Toolbar
+
+* options
+** id: to define an id to be used for the underlying XUL elements
+** position: to set the position to be top or bottom (possibly left and right?)
+
+###### Methods
+
+* appendChild: to add elements on all windows
+* on/once/off: for event listening on all windows
+* show/hide: to show hide the toolbar in all windows
+
+#### Example with Widget
 
     const { Widget } = require('sdk/widget');
     const { Toolbar } = require('sdk/ui/toolbar');
@@ -39,3 +53,16 @@ The design would closely match that for Widgets, being 1-many, in other words on
 
     if (require('self').loadReason == 'install')
       toolbar.show(); // shows the toolbar
+
+
+#### Example with Button
+
+    const { Button } = require('sdk/ui/button');
+    const { Toolbar } = require('sdk/ui/toolbar');
+
+    let toolbar = Toolbar({
+      id: 'yahoo-button-toolbar'
+    });
+    toolbar.appendChild(Button({
+      image: "https://yahoo.com/firefox/toolbar.png"
+    }));
