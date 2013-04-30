@@ -38,6 +38,7 @@ The design would closely match that for Widgets, being 1-many, in other words on
 * on/once/off: for event listening on all windows
 * show/hide: to show hide the toolbar in all windows
 * destroy: erases the toolbar
+* postMessage?
 
 ###### Events
 
