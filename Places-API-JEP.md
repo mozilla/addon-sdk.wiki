@@ -1,1 +1,1 @@
-# [Correct link for JEP Places API](https://github.com/mozilla/addon-sdk/wiki/JEP-places-API)
+[Correct link for JEP Places API](https://github.com/mozilla/addon-sdk/wiki/JEP-places-API)
