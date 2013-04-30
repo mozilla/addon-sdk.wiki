@@ -6,19 +6,12 @@ An API for Firefox [Places](https://developer.mozilla.org/en-US/docs/Places) (Hi
 
 [Current Hacking](https://github.com/jsantell/addon-sdk/tree/places-api)
 
-### todo
-
-* More common use case examples
-* a 'before and after' example of a popular add-on moving from XPCOM to Jetpacks Places API
-
 ## Goals
 
 * **Phase 1**
 	* Provide easy to use API for CRUD, querying, and tagging behaviour for bookmarks, folders, separaters (must have)
 	* Hook Bookmark instances to platform observers ([nsINavBookmarkObserver](https://developer.mozilla.org/en-US/docs/XPCOM_Interface_Reference/nsINavBookmarkObserver))
-* **Phase 2**
 	* Provide easy to use API for CRUD, querying History and Bookmarks (nice to have)
-* ~~Integration with awesomebar?~~
 
 ## Questions/Concerns
 
@@ -42,13 +35,12 @@ An API for Firefox [Places](https://developer.mozilla.org/en-US/docs/Places) (Hi
 
 Takes an object of properties, or an array of objects and returns a `BookmarkItem` object. This object is not yet synced with the user's bookmarks.
 
-**While I like accepting both a folder ID and BookmarkItem object as a parent, if the parent is not yet created, we wouldn't be able to store the ID immediately. This has a side effect of the property being stored differently for different instances, rather than converting on construction.**
-
 * `String name`: *required* The name of the bookmark
 * `String|URL url`: *required* the url (either as a `String` or `URL` instance)
 * `BookmarkItem|Number parent`: The ID of the parent folder where the bookmark should live. *(Default: ID of the menu folder)*
 * `Number index`: The position of the Folder within its parent. Defaults to the last position. *(Default: -1)*
 * `String type`: The type of bookmark item. Can be `folder`, `bookmark`, or `separator`. *(Default: 'bookmark')*
+* `Array children`: An array of bookmarkitem children, of similar construction to this item
 
 ```
 let { create } = require('bookmark');
@@ -181,6 +173,7 @@ These constants store the IDs of default folders and are used in other methods i
 * `url`
 * `parent`
 * `type`
+* `children`
 
 
 ### Tags
