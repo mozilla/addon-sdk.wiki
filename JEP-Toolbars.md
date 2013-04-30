@@ -12,7 +12,7 @@ Toolbars in general merely provide UI real estate for other UI elements like wid
 
 * Displaying a toolbar with no UI association.
 * Associating a Widget to a toolbar.
-* Associating a Button to the toolbar.
+* Associating a Button to a toolbar.
 * Adding Buttons to the toolbar.
 * Adding Widgets to the toolbar.
 
