@@ -8,7 +8,7 @@ It should be possible to create sidebars for browser windows which can have remo
 
 ### Use Cases
 
-Sidebars are UI real estate, just like Toolbars are, the main difference is that a Sidebar is meant to take more real estate which means that unlike Toolbars, and more like Panels, only one should be displayed at a time.
+Sidebars are UI real estate, just like Toolbars are, the main difference is that a Sidebar is meant to take more real estate, and therefore contain a different sort of content.  A Sidebar is more likely to contain data or communication content and have fewer controls than would be found in a toolbar for example.
 
 * Displaying streams of data (social feed, rss, twitter, etc). Example Firefox Social
 * Adding controls. Example Firebug, Devtools
