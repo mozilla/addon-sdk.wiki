@@ -16,7 +16,7 @@ Sidebars are UI real estate, just like Toolbars are, the main difference is that
 
 ## Implementation
 
-The design would closely match that for Widgets, being 1-many, in other words one instance of a Toolbar would control multiple XUL elements which implement the toolbar on specific windows.
+The design would closely match that for Widgets, being 1-many, in other words one instance of a Sidebar would control multiple XUL elements which implement the sidebar on specific windows.
 
 ### API
 
