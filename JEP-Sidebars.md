@@ -27,21 +27,17 @@ The design would closely match that for Widgets, being 1-many, in other words on
 * options
   * id: 
   * contentURL: a remote or local url of content for the sidebar
-  * contentScript/contentScriptFile: 
-  * contentScriptWhen
   * position: `top`, `bottom`, `left`, `right`
   * length?: this can be done at a later time, it would control the height/width.
 
 ###### Methods
 
 * destroy
-* postMessage: sends a message to all instances of sidebar
 * show/hide: shows or hides the sidebar
 * on/once/off
 
 ###### Events
 
-* attach
 * destroy
 * show
 * hide
