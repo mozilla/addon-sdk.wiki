@@ -41,7 +41,6 @@ The design would closely match that for Widgets, being 1-many, in other words on
 
 ###### Events
 
-* attach
 * destroy
 * show
 * hide
