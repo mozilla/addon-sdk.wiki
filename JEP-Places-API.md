@@ -16,7 +16,7 @@ An API for Firefox [Places](https://developer.mozilla.org/en-US/docs/Places) (Hi
 ## Questions/Concerns
 
 * [How are keywords used?](https://developer.mozilla.org/en-US/docs/XPCOM_Interface_Reference/nsINavBookmarksService#getKeywordForURI%28%29)
-* Should Folder/Bookmark constructor also take just an ID instead of options so we can retrieve **ID**s from queries and create new Bookmark/Folder objects to return? May be too heavy.
+* Should we have node-style callbacks when using the optional callback parameter instead of promises? `function (err, res) {}`
 * Should Backup/Restore be implemented? [backup/restore](https://developer.mozilla.org/en-US/docs/Places_Developer_Guide#Backup.2FRestore)
 
 ## Proposed API
@@ -24,23 +24,46 @@ An API for Firefox [Places](https://developer.mozilla.org/en-US/docs/Places) (Hi
 
 ### Bookmark
 
-**Bookmark** contains static methods to create, update and manipulate `BookmarkItem` objects.
+**Bookmark** contains static methods to create, update and manipulate bookmark items like bookmarks, folders and separators.
 
 #### Functions
 
-##### create(Object properties)
+##### createBookmark(Object properties, Function callback)
 
 * @param {Object} properties
-* @return {BookmarkItem}
+* @param {Function=} callback
+* @return {Promise}
 
-Takes an object of properties, or an array of objects and returns a `BookmarkItem` object. This object is not yet synced with the user's bookmarks.
+Takes an object of properties, or an array of objects and returns a a promise for a `Bookmark` object. Upon creation, the item makes an asynchronous saves.
 
-* `String name`: *required* The name of the bookmark
+* `String title`: *required* The name of the bookmark
 * `String|URL url`: *required* the url (either as a `String` or `URL` instance)
 * `BookmarkItem|Number parent`: The ID of the parent folder where the bookmark should live. *(Default: ID of the menu folder)*
 * `Number index`: The position of the Folder within its parent. Defaults to the last position. *(Default: -1)*
-* `String type`: The type of bookmark item. Can be `folder`, `bookmark`, or `separator`. *(Default: 'bookmark')*
-* `Array children`: An array of bookmarkitem children, of similar construction to this item
+
+##### createFolder(Object properties, Function callback)
+
+* @param {Object} properties
+* @param {Function=} callback
+* @return {Promise}
+
+Takes an object of properties, or an array of objects and returns a a promise for a `Folder` object. Upon creation, the item makes an asynchronous saves.
+
+* `String title`: *required* The name of the bookmark
+* `BookmarkItem|Number parent`: The ID of the parent folder where the bookmark should live. *(Default: ID of the menu folder)*
+* `Number index`: The position of the Folder within its parent. Defaults to the last position. *(Default: -1)*
+
+
+##### createSeparator(Object properties, Function callback)
+
+* @param {Object} properties
+* @param {Function=} callback
+* @return {Promise}
+
+Takes an object of properties, or an array of objects and returns a a promise for a `Separator` object. Upon creation, the item makes an asynchronous saves.
+
+* `BookmarkItem|Number parent`: The ID of the parent folder where the separator should live. *(Default: ID of the menu folder)*
+* `Number index`: The position of the Folder within its parent. Defaults to the last position. *(Default: -1)*
 
 ```
 let { create } = require('bookmark');
@@ -54,7 +77,7 @@ var bookmark = create(properties)
 ```
 
 ##### save(items, [callback])
-* @param {BookmarkItem|Array} items
+* @param {Bookmark|Folder|Separator|Array} items
 * @param {Function=} callback
 * @return {Promise}
 
@@ -97,7 +120,7 @@ function next () {
 
 ##### remove(item, [callback])
 
-* @param {BookmarkItem} item
+* @param {Bookmark|Folder|Separator|Array} items
 * @param {Function=} callback
 * @return {Promise}
 
@@ -113,41 +136,45 @@ remove(item).then(function () {
 })
 ```
 
-##### removeAllChildren(item, [callback])
+##### removeChildren(item, [callback])
 
-* @param {BookmarkItem} item
+* @param {Folder|Array} folder
 * @param {Function=} callback
 * @return {Promise}
 
-Removes all children from a BookmarkItem of `'folder'` type.
+Removes all children from a `Folder`, also takes an array of folders.
 
-##### addTag(item, tag, [callback])
-* @param {BookmarkItem} item
-* @param {String|Array} tag
+##### getChildren(item, [callback])
+
+* @param {Folder} folder
 * @param {Function=} callback
 * @return {Promise}
 
-Adds tag/s to bookmark item (adds tags to all bookmarks that share this URI)
+Get all children from a `Folder`, or array of `Folder`s.
 
-##### removeTag(item, tag, [callback])
+```
+let { getChildren } = require('bookmark');
 
-* @param {BookmarkItem} item
-* @param {String|Array} tag
-* @param {Function=} callback
-* @return {Promise}
+getChildren(folder).then(function (children) {
+	
+});
 
-Removes tag/s from bookmark (removes tags from all bookmarks that share this URI)
+```
 
 ##### getBookmarksByURL(url, [callback])
 * @param {String|URL} url
 * @param {Function=} callback
 * @return {Promise}
 
+Returns a promise that resolves to an array of `Bookmark`s.
+
+
 ##### isBookmarked(url, [callback])
 * @param {String|URL} url
 * @param {Function=} callback
 * @return {Promise}
 
+Returns a promise that resolves to a boolean indicating whether or not the URL has been bookmarked.
 
 #### Properties
 
@@ -160,21 +187,32 @@ These constants store the IDs of default folders and are used in other methods i
 * `Bookmark.UNSORTED`
 
 
-#### BookmarkItem Class
+#### Bookmark Class
 
 ##### Properties
 
-* `id`
-* `dateAdded`
-* `name`
-* `isReadOnly`
+* `id` *readonly*
 * `index`
-* `name`
+* `title`
 * `url`
 * `parent`
-* `type`
-* `children`
 
+#### Folder Class
+
+##### Properties
+
+* `id` *readonly*
+* `index`
+* `title`
+* `parent`
+* `readonly` (should this be implemented?)
+
+#### Separator Class
+
+##### Properties
+
+* `id` *readonly*
+* `index`
 
 ### Tags
 
