@@ -41,6 +41,17 @@ Takes an object of properties, or an array of objects and returns a a promise fo
 * `BookmarkItem|Number parent`: The ID of the parent folder where the bookmark should live. *(Default: ID of the menu folder)*
 * `Number index`: The position of the Folder within its parent. Defaults to the last position. *(Default: -1)*
 
+```
+let { createBookmark } = require('bookmark');
+
+createBookmark({
+	title: 'Mozilla',
+	url: 'http://www.mozilla.org
+}).then(function (bookmark) {
+	
+})
+```
+
 ##### createFolder(Object properties, Function callback)
 
 * @param {Object} properties
@@ -65,56 +76,57 @@ Takes an object of properties, or an array of objects and returns a a promise fo
 * `BookmarkItem|Number parent`: The ID of the parent folder where the separator should live. *(Default: ID of the menu folder)*
 * `Number index`: The position of the Folder within its parent. Defaults to the last position. *(Default: -1)*
 
-```
-let { create } = require('bookmark');
-
-var properties = {
-	title: 'Mozilla',
-	url: 'http://www.mozilla.org'
-};
-
-var bookmark = create(properties)
-```
 
 ##### save(items, [callback])
 * @param {Bookmark|Folder|Separator|Array} items
 * @param {Function=} callback
 * @return {Promise}
 
+Pushes properties of `items` to their platform counterparts -- returns a promise that resolves to instances of these items upon saving.
+
 ```
 let { save } = require('bookmarks');
 
-let folder = create(…);
-let itemA = create({ parent: folder, … });
-let itemB; // Assume this was from a query, exists
+createFolder(…).then(function (folder) {
+	createBookmark({ url: 'http://foo', parent: folder, … })
+	.then(function (bookmark) {
+		// Now update bookmark's url to 'http://bar'
+		bookmark.url	= 'http://bar';
+		save(bookmark).then(function (bm) {
+			// Now the bookmark on the platform
+			// has been updated with url 'http://bar'
+		})
+	})
+})
 
-// First, update itemB's url,
-// and an example of using callbacks
-itemB.url = 'http://bar';
-update(itemB, function (err) {
-  if (!err) { console.log('success'); }
-  next();
+##### update(items, [callback])
+* @param {Bookmark|Folder|Separator|Array} items
+* @param {Function=} callback
+* @return {Promise}
+
+**THIS NEEDS A BETTER NAME?**
+
+Updating `items` refreshes the properties of the instance with the most up-to-date properties from the host. Returns a promise that resolves to the instances upon completion.
+
+```
+let { update } = require('bookmarks');
+
+let bookmark; 
+createBookmark(…).then(function (bm) {
+	// We store the saved bookmark and use it later down the road…
+	bookmark = bm;
 });
-// this would either need to do a full overwrite of
-// the real bookmark's properties, or query each property
-// to check if it should change
 
+// ..later..
 
-// After we updated itemB's url, now let's
-// change both titles just for user confusion.
-function next () {
-  itemA.title = itemB.title = "A new title";
-  // Can use promises, and pass in an array of
-  // items to be updated
-  update([itemA, itemB]).then(handleSuccess, handleFailure);
-  // ^^^ what happens here is since itemA's parent,
-  // `folder` does not yet exist, it'll save that first
-  // behind the scenes and then create/save itemA.
-  // itemB will be saved at some point in parallel.
-  // 
-  // When both itemA and itemB have been updated,
-  // the returned promise will be resolved
-}
+// We update `bookmark` because another addon or
+// the user could've changed it
+
+update(bookmark).then(function (bm) {
+	// Now the properties of `bookmark` are updated
+	// if there were any changes
+})
+
 
 ```
 
@@ -161,13 +173,20 @@ getChildren(folder).then(function (children) {
 
 ```
 
-##### getBookmarksByURL(url, [callback])
-* @param {String|URL} url
+##### getBookmarksByURL(urls, [callback])
+* @param {String|Array} urls
 * @param {Function=} callback
 * @return {Promise}
 
 Returns a promise that resolves to an array of `Bookmark`s.
 
+##### getBookmarksByTag(tag, [callback])
+
+* @param {String|Array} tag
+* @param {Function=} callback
+* @return {Promise}
+
+Returns a promise that resolves to an array of `Bookmark`s that have been tagged with `tag`.
 
 ##### isBookmarked(url, [callback])
 * @param {String|URL} url
@@ -247,7 +266,7 @@ Returns an array of URLs that are tagged with `tag`
 ##### getTagsFromURL(url, [callback])
 Returns an array of tags that match `url`
 
-* @param {String|URL} url
+* @param {String|URL|Array} url
 * @param {Function=} callback
 * @return {Promise}
 
