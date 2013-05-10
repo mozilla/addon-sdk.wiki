@@ -90,10 +90,10 @@ both `contentStyle*` and `contentScript*`.
 
 ## Bugs
 
-- [Allow adding CSS stylesheets to page with page-mod API][bug 634764]
+- [~~Allow adding CSS stylesheets to page with page-mod API~~][bug 634764]
 - [~~Offer a way to apply user agent stylesheet on a given document~~][bug 737003]
-- [css rules tested in style editor don't apply the same way via page-mod][bug 755606]
-- [contentStyleFile breaks relative paths in stylesheets][bug 759190]
+- [~~css rules tested in style editor don't apply the same way via page-mod~~][bug 755606]
+- [~~contentStyleFile breaks relative paths in stylesheets~~][bug 759190]
 - [~~Provide AUTHOR_SHEET type for registering with nsIStyleSheetService~~][bug 676054]
 - [~~Offer a way to apply author stylesheet on a given document~~][bug 804120]
 
