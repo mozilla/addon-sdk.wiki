@@ -63,6 +63,7 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
 - [Define custom URI protocols](http://hg.mozilla.org/users/avarma_mozilla.com/atul-packages/file/793c25db8523/packages/cuddlefish-lab/lib/cuddlefish-lab.js) by [@toolness]
 - [Define custom URI protocols](https://github.com/Gozala/jetpack-protocol) by [@gozala]
   Supports async protocol handlers.
+- [Download](https://github.com/erikvold/download-jplib) by [@erikvold] Easy API for downloading files to the HD.
 - [Sync for Panorama](https://github.com/ttaubert/sync-for-panorama) by [@ttaubert]
   show synchronized devices as dedicated groups in Panorama
   (used by [Stylish](https://addons.mozilla.org/en-US/firefox/addon/stylish/)). 
