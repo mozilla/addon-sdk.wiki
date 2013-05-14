@@ -119,7 +119,7 @@ The API follows the standard convention we have in jetpack for the high level AP
     });
 
     // read-only, it will throw an exception
-    myGroup.exclusive = false;
+    mySet.exclusive = false;
 
     let actionButton = Button({
       id: "my-button",
