@@ -98,6 +98,7 @@ createFolder(…).then(function (folder) {
 		})
 	})
 })
+```
 
 ##### update(items, [callback])
 * @param {Bookmark|Folder|Separator|Array} items
