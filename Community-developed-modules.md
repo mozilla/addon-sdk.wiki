@@ -45,7 +45,7 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
 - [Bottom Panel](https://github.com/yelloroadie/bottom_panel)  by @yelloroadie.
   Add a content panel below the main window. Useful if you want content to show constantly while the user is browsing, or if your content is too large for the sdk Panel module. 
   ![Bottom Panel Screen Shot](http://i.imgur.com/DZ6R658.png)
-  
+- [XUL](https://github.com/erikvold/xul-jplib/) by [@erikvold] A simple package to add any XUL to browser windows (soon any XUL window).
 
 ## Web APIs ##
 
