@@ -41,9 +41,9 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
   Allows one to add find bar suggestions.
 - [GCLI Commands](https://github.com/erikvold/gcli-jplib) by [@erikvold]
   Makes it easy to add new gcli commands.
-- [NativeWindow](https://gist.github.com/4093972) by [@canuckistani] a small modue that allows you to add Menus, etc on Firefox for Android via the [NativeWindow](https://developer.mozilla.org/en-US/docs/DOM/window.NativeWindow) api.
+- [NativeWindow](https://gist.github.com/4093972) by [@canuckistani] a small module that allows you to add Menus, etc on Firefox for Android via the [NativeWindow](https://developer.mozilla.org/en-US/docs/DOM/window.NativeWindow) API.
 - [Bottom Panel](https://github.com/yelloroadie/bottom_panel)  by @yelloroadie.
-  Add a content panel below the main window. Useful if you want content to show constantly while the user is browsing, or if your content is too large for the sdk Panel module. 
+  Add a content panel below the main window. Useful if you want content to show constantly while the user is browsing, or if your content is too large for the SDK Panel module. 
   ![Bottom Panel Screen Shot](http://i.imgur.com/DZ6R658.png)
 - [XUL](https://github.com/erikvold/xul-jplib/) by [@erikvold] A simple package to add any XUL to browser windows (soon any XUL window).
 
@@ -68,7 +68,7 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
   show synchronized devices as dedicated groups in Panorama
   (used by [Stylish](https://addons.mozilla.org/en-US/firefox/addon/stylish/)). 
 - [IO](https://github.com/Gozala/jetpack-io) by [@gozala]
-  NodeJS style IO for jetpack.
+  Node.js-style IO for Jetpack.
 - [subprocesses](https://github.com/ochameau/jetpack-subprocess) by [@ochameau]
   API to spawn and kill child processes and manipulate their stdin/out.
 - [moz-js](https://github.com/ochameau/moz-js) by [@ochameau]
@@ -77,7 +77,7 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
   SDK API for registering new resource URIs
 - [chrome](https://gist.github.com/3493210) by [@gozala]
   API for chrome URI registration
-- [about](https://github.com/erikvold/about-jplib/blob/master/lib/about.js) by [@erikvold] API to create `about:what` urls
+- [about](https://github.com/erikvold/about-jplib/blob/master/lib/about.js) by [@erikvold] API to create `about:what` URLs
 - [ShowForPage](https://github.com/voxpelli/moz-showforpage) by [@VoxPelli](https://github.com/VoxPelli).
   API for acting on page load related events.
 - [Geolocation](https://github.com/ZER0/geolocation)
@@ -87,7 +87,7 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
 ## Async JavaScript APIs ##
 
 - [Actors](https://github.com/Gozala/actor) by [@gozala]
-  Generators based implementation of scala like Actor's for writing calbackless async code.
+  Generators based implementation of Scala-like Actors for writing callbackless async code.
 - [Q](https://github.com/Gozala/q) by [@kriskowal] _port to SDK by [@gozala]_
   Library for working with promises.
 - [meta-promise](https://github.com/Gozala/meta-promise) by [@gozala]
@@ -101,9 +101,9 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
 ## Dev tools ##
 
 - [repl](https://github.com/Gozala/jep4repl) by [@gozala] 
-  Telnet based [REPL](http://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop) for jetpack
+  Telnet based [REPL](http://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop) for Jetpack
 - [graphquire](https://github.com/Gozala/graphquire) by [@gozala]
-  Dependency management (node.js based) tool for installing third party dependencies.
+  Dependency management (Node.js based) tool for installing third party dependencies.
 
 ## Miscellaneous ##
 
@@ -111,7 +111,7 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
 - [Module for choosing and loading an external editor](https://gist.github.com/723173) by [@autonome]
   Ported from the Ubiquity add-on.
 - [Socket API](https://github.com/Gozala/jetpack-net) by [@gozala]
-  implements nodejs's [Socket API](http://nodejs.org/docs/v0.4.0/api/net.html#net.Socket)
+  implements Node.js's [Socket API](http://nodejs.org/docs/v0.4.0/api/net.html#net.Socket)
 - [Smarter console](https://gist.github.com/1002838) by [@ongaeshi]
   `console.log` that pretty-prints objects (for details see [blog post](http://d.hatena.ne.jp/tuto0621/20110606/1307372130))
 - [Alien FX LED lights manipulation](https://github.com/ochameau/jetalienfx) by [@ochameau]
@@ -126,7 +126,7 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
 - **DirectoryWatcher**
   Polls a directory, notifies listeners of events like file added, deleted, changed, etc.
 - **Cookie Manager**
-  Provides access to nsICookieManager and nsICookieManager2
+  Provides access to `nsICookieManager` and `nsICookieManager2`
 - **Notifications**
   Provides the ability to make notifications, [see here](https://developer.mozilla.org/en-US/docs/DOM/Displaying_notifications), [and here for more information](https://developer.mozilla.org/en-US/docs/XPCOM_Interface_Reference/nsIAlertsService).
 - **Menu**
