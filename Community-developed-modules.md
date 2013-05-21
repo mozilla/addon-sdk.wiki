@@ -17,6 +17,8 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
 - [awesomebar](https://github.com/voldsoftware/awesomebar-jplib) by [@erikvold]
 - [Toolbar Buttons](https://github.com/voldsoftware/toolbarbutton-jplib) by [@erikvold].
   Adds buttons (ie: `toolbarbutton`) to toolbars, instead of widgets.
+- [Toolbar Widgets](https://github.com/Rob--W/toolbarwidget-jplib) by [@Rob--W].
+  Place Jetpack widgets on any toolbar.
 - [BarButton](https://github.com/AbdullahDiaa/BarButton) by [@AbdullahDiaa](https://github.com/AbdullahDiaa).
   Adds Images to Address bar with panels.
 - [UrlbarButton](https://github.com/voxpelli/moz-urlbarbutton) by [@VoxPelli](https://github.com/VoxPelli).
@@ -150,3 +152,4 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
 [@ochameau]:https://github.com/ochameau "Alexandre Poirot"
 [@madarche]:https://developer.mozilla.org/User:madarche "Marc-Aurèle Darche"
 [@canuckistani]:https://github.com/canuckistani "Jeff Griffiths"
+[@Rob--W]:https://github.com/Rob--W "Rob Wu"
