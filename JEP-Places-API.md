@@ -28,13 +28,13 @@ An API for Firefox [Places](https://developer.mozilla.org/en-US/docs/Places) (Hi
 
 #### Functions
 
-##### createBookmark(Object properties, Function callback)
+##### createBookmark(properties, callback)
 
-* @param {Object} properties
+* @param {Object|Array} properties
 * @param {Function=} callback
 * @return {Promise}
 
-Takes an object of properties, or an array of objects and returns a a promise for a `Bookmark` object. Upon creation, the item makes an asynchronous saves.
+Takes an object of properties, or an array of objects and returns a promise for a `Bookmark` object. Upon creation, the item makes an asynchronous saves.
 
 * `String title`: *required* The name of the bookmark
 * `String|URL url`: *required* the url (either as a `String` or `URL` instance)
@@ -52,9 +52,9 @@ createBookmark({
 })
 ```
 
-##### createFolder(Object properties, Function callback)
+##### createFolder(properties, callback)
 
-* @param {Object} properties
+* @param {Object|Array} properties
 * @param {Function=} callback
 * @return {Promise}
 
@@ -65,9 +65,9 @@ Takes an object of properties, or an array of objects and returns a a promise fo
 * `Number index`: The position of the Folder within its parent. Defaults to the last position. *(Default: -1)*
 
 
-##### createSeparator(Object properties, Function callback)
+##### createSeparator(properties, callback)
 
-* @param {Object} properties
+* @param {Object|Array} properties
 * @param {Function=} callback
 * @return {Promise}
 
@@ -85,6 +85,7 @@ Takes an object of properties, or an array of objects and returns a a promise fo
 Pushes properties of `items` to their platform counterparts -- returns a promise that resolves to instances of these items upon saving.
 
 ```
+
 let { save } = require('bookmarks');
 
 createFolder(…).then(function (folder) {
@@ -98,6 +99,7 @@ createFolder(…).then(function (folder) {
 		})
 	})
 })
+
 ```
 
 ##### update(items, [callback])
@@ -175,7 +177,7 @@ getChildren(folder).then(function (children) {
 ```
 
 ##### getBookmarksByURL(urls, [callback])
-* @param {String|Array} urls
+* @param {String|URL|Array} urls
 * @param {Function=} callback
 * @return {Promise}
 
@@ -291,6 +293,42 @@ Tags.tag(url, ['mozilla', 'javascript', 'jetpacks'])
 
 
 ### History
+
+#### Functions
+
+##### query(options, [callback])
+
+* @param {Object} options
+* @param {Function=} callback
+* @return {Promise}
+
+Returns a promise for an array of history items that match the query's `options`.
+
+###### Options
+
+* `String sort`: A string to specify the type of sort to use. Possible options: `'title'`, `'date'`, `'url'`, `'visitCount'`, `'keyword'`, `'dateAdded'`, `'lastModified'`. Default is unsorted.
+* `Boolean ascending`: Whether or not the sorted results should be ascending. Default is `false`, which returns the results in a descending order. Has no effect if `sort` is undefined.
+* `Number count`: Upper limit of how many items are returned. Default is no limit.
+* `Date|Number from`: Time relative from the [epoch](http://en.wikipedia.org/wiki/Unix_time) that history results should be limited to occuring after. Can accept a `Date` object, or milliseconds from the epoch. Default is from the epoch (all time).
+* `Date|Number to`: Time relative from the [epoch](http://en.wikipedia.org/wiki/Unix_time) that history results should be limited to occuring before. Can accept a `Date` object, or milliseconds from the epoch. Default is the current time.
+*  `String query`: Search terms to match history results with `query` in its URL or title.
+*  `String domain`: Limit results that originated from a specific domain. Can limit to when `domain` is only the host, like `'mozilla.org'`, or specify that subdomains are allowed like `'*.mozilla.org'`.
+
+
+```
+let { query } = require('sdk/places/history');
+
+query({
+  sort: 'date',
+  count: 15,
+  from: new Date('1/1/2006'),
+  to: new Date('12/31/2006')
+}).then(function (items) {
+  // `items` contain the first 15 results
+  // from the year 2006 in order
+})
+
+```
 
 ## Resources
 
