@@ -85,6 +85,7 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
 - [Geolocation](https://github.com/ZER0/geolocation)
 - [Content Policy](https://github.com/erikvold/content-policy-jplib): by [@erikvold](https://github.com/erikvold)
   Allows one to reject network requests.
+- [Content Permissions](https://github.com/erikvold/content-permissions-jplib) by [@erikvold] Allows one to set permissions for content domains.
 
 ## Async JavaScript APIs ##
 
