@@ -205,6 +205,10 @@ The `state` is also passed automatically to the event's handler, as first parame
     });
 ```
 
+## Notes
+
+- The `badge` API here described are "nice to have" for the first iteration.
+
 ## Discussions
 
 - https://etherpad.mozilla.org/navbar-buttons
