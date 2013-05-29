@@ -29,7 +29,7 @@ Note: Currently Firefox Sidebars are reloaded when shown, and closed when they a
 * options
   * id: 
   * contentURL: a remote or local url of content for the sidebar
-  * position: `top`, `bottom`, `left`, `right`
+  * position?: `top`, `bottom`, `left`, `right`
   * length?: this can be done at a later time, it would control the height/width.
 
 ###### Methods
@@ -42,7 +42,22 @@ Note: Currently Firefox Sidebars are reloaded when shown, and closed when they a
 * show
 * hide
 
+### Examples
+
+`lib/main.js`:
+
+    const { Sidebar } = require('sdk/ui/sidebar');
+
+    let sidebar = Sidebar({
+      id: 'twitter-sidebar',
+      contentURL: require('self').data.url('twitter.html') // Has access to a `addon` global to communicate with the addon
+    });
+    sidebar.show(); // loads the contentURL
+    sidebar.hide(); // closes the contentURL
+
 ### Dependencies & Requirements
+
+* Toolbar Button
 
 ## Prior Art
 
