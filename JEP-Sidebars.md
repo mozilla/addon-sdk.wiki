@@ -57,7 +57,7 @@ Note: Currently Firefox Sidebars are reloaded when shown, and closed when they a
 
 ### Dependencies & Requirements
 
-* Toolbar Button
+* [Navbar Button](https://github.com/mozilla/addon-sdk/wiki/JEP-Navbar-Buttons)
 
 ## Prior Art
 
