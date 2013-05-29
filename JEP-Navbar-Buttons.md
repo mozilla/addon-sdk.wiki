@@ -9,7 +9,7 @@ This Button component is the foundation of mostly all the new UI components we'r
 * following UI specs, the size of a button can be only 16x16 (default), 32x16 or 64x16.
 * button has an icon and a label. However, in default Firefox settings label for button are hidden.
 * button can be disabled
-* button can have a badge to display text (around 3, 4 characters, tipically numbers), or a small icons from a preset (e.g. "warning" type, etc) see [badge mockup](JEP-Navbar-Buttons#Badge).
+* button can have a badge to display text (around 3, 4 characters, tipically numbers), or a small icons from a preset (e.g. "warning" type, etc) see [badge mockup](JEP-Navbar-Buttons#badge).
 
 ## API
 
