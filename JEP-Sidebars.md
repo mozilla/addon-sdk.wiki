@@ -24,6 +24,10 @@ Note: Currently Firefox Sidebars are reloaded when shown, and closed when they a
 
 #### Constructors
 
+##### Freebies
+
+A navbar button will be created for free with Sidebars, as will a menuitem in relevant sidebar menus.  These are used to reflect state and provide an interface for users to show/hide the sidebar.
+
 ##### Sidebar
 
 * options
