@@ -18,6 +18,8 @@ Sidebars are UI real estate, just like Toolbars are, the main difference is that
 
 The design would closely match that for Widgets, being 1-many, in other words one instance of a Sidebar would control multiple XUL elements which implement the sidebar on specific windows.
 
+Note: Currently Firefox Sidebars are reloaded when shown, and closed when they are hidden, so initially Jetpack Sidebars will work the same way and if can implement deviations from this behavior at a later time.
+
 ### API
 
 #### Constructors
