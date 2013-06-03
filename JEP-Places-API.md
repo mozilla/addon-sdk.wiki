@@ -28,10 +28,9 @@ An API for Firefox [Places](https://developer.mozilla.org/en-US/docs/Places) (Hi
 
 #### Functions
 
-##### createBookmark(properties, callback)
+##### createBookmark(properties)
 
 * @param {Object|Array} properties
-* @param {Function=} callback
 * @return {Promise}
 
 Takes an object of properties, or an array of objects and returns a promise for a `Bookmark` object. Upon creation, the item makes an asynchronous saves.
@@ -52,10 +51,9 @@ createBookmark({
 })
 ```
 
-##### createFolder(properties, callback)
+##### createFolder(properties)
 
 * @param {Object|Array} properties
-* @param {Function=} callback
 * @return {Promise}
 
 Takes an object of properties, or an array of objects and returns a a promise for a `Folder` object. Upon creation, the item makes an asynchronous saves.
@@ -65,10 +63,9 @@ Takes an object of properties, or an array of objects and returns a a promise fo
 * `Number index`: The position of the Folder within its parent. Defaults to the last position. *(Default: -1)*
 
 
-##### createSeparator(properties, callback)
+##### createSeparator(properties)
 
 * @param {Object|Array} properties
-* @param {Function=} callback
 * @return {Promise}
 
 Takes an object of properties, or an array of objects and returns a a promise for a `Separator` object. Upon creation, the item makes an asynchronous saves.
@@ -77,9 +74,8 @@ Takes an object of properties, or an array of objects and returns a a promise fo
 * `Number index`: The position of the Folder within its parent. Defaults to the last position. *(Default: -1)*
 
 
-##### save(items, [callback])
+##### save(items)
 * @param {Bookmark|Folder|Separator|Array} items
-* @param {Function=} callback
 * @return {Promise}
 
 Pushes properties of `items` to their platform counterparts -- returns a promise that resolves to instances of these items upon saving.
@@ -102,9 +98,8 @@ createFolder(…).then(function (folder) {
 
 ```
 
-##### update(items, [callback])
+##### update(items)
 * @param {Bookmark|Folder|Separator|Array} items
-* @param {Function=} callback
 * @return {Promise}
 
 **THIS NEEDS A BETTER NAME?**
@@ -133,10 +128,9 @@ update(bookmark).then(function (bm) {
 
 ```
 
-##### remove(item, [callback])
+##### remove(item)
 
 * @param {Bookmark|Folder|Separator|Array} items
-* @param {Function=} callback
 * @return {Promise}
 
 Removes the platform's bookmark based off of `item`'s ID.
@@ -151,18 +145,16 @@ remove(item).then(function () {
 })
 ```
 
-##### removeChildren(item, [callback])
+##### removeChildren(item)
 
 * @param {Folder|Array} folder
-* @param {Function=} callback
 * @return {Promise}
 
 Removes all children from a `Folder`, also takes an array of folders.
 
-##### getChildren(item, [callback])
+##### getChildren(item)
 
 * @param {Folder} folder
-* @param {Function=} callback
 * @return {Promise}
 
 Get all children from a `Folder`, or array of `Folder`s.
@@ -176,24 +168,21 @@ getChildren(folder).then(function (children) {
 
 ```
 
-##### getBookmarksByURL(urls, [callback])
+##### getBookmarksByURL(urls)
 * @param {String|URL|Array} urls
-* @param {Function=} callback
 * @return {Promise}
 
 Returns a promise that resolves to an array of `Bookmark`s.
 
-##### getBookmarksByTag(tag, [callback])
+##### getBookmarksByTag(tag)
 
 * @param {String|Array} tag
-* @param {Function=} callback
 * @return {Promise}
 
 Returns a promise that resolves to an array of `Bookmark`s that have been tagged with `tag`.
 
-##### isBookmarked(url, [callback])
+##### isBookmarked(url)
 * @param {String|URL} url
-* @param {Function=} callback
 * @return {Promise}
 
 Returns a promise that resolves to a boolean indicating whether or not the URL has been bookmarked.
@@ -242,35 +231,31 @@ Tags are URL based, so if several bookmarks of `http://mozilla.com` exist, addin
 
 #### Functions
 
-##### tag(url, tags, [callback])
+##### tag(url, tags)
 Tags `url` with `tags`
 
 * @param {String|URL} url
 * @param {String|Array} tags
-* @param {Function=} callback
 * @return {Promise}
 
-##### untag(url, tags, [callback])
+##### untag(url, tags)
 Removes `tags` from `url`
 
 * @param {String|URL} url
 * @param {String|Array} tags
-* @param {Function=} callback
 * @return {Promise}
 
-##### getURLsWithTag(tag, [callback])
+##### getURLsWithTag(tag)
 Returns an array of URLs that are tagged with `tag`
 
 * @param {String|Array} tags
-* @param {Function=} callback
 * @return {Promise}
 
 
-##### getTagsFromURL(url, [callback])
+##### getTagsFromURL(url)
 Returns an array of tags that match `url`
 
 * @param {String|URL|Array} url
-* @param {Function=} callback
 * @return {Promise}
 
 
@@ -296,10 +281,9 @@ Tags.tag(url, ['mozilla', 'javascript', 'jetpacks'])
 
 #### Functions
 
-##### query(options, [callback])
+##### query(options)
 
 * @param {Object} options
-* @param {Function=} callback
 * @return {Promise}
 
 Returns a promise for an array of history items that match the query's `options`.
