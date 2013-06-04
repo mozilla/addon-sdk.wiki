@@ -39,14 +39,13 @@ save({}, { resolve: function (mine, theirs) {
 ## Goals
 
 * **Phase 1**
-	* Provide easy to use API for CRUD, querying, and tagging behaviour for bookmarks, folders, separaters (must have)
+	* Provide easy to use API for CRUD, querying History and Bookmarks
+* **Phase 2**
 	* Hook Bookmark instances to platform observers ([nsINavBookmarkObserver](https://developer.mozilla.org/en-US/docs/XPCOM_Interface_Reference/nsINavBookmarkObserver))
-	* Provide easy to use API for CRUD, querying History and Bookmarks (nice to have)
 
 ## Questions/Concerns
 
 * [How are keywords used?](https://developer.mozilla.org/en-US/docs/XPCOM_Interface_Reference/nsINavBookmarksService#getKeywordForURI%28%29)
-* Should we have node-style callbacks when using the optional callback parameter instead of promises? `function (err, res) {}`
 * Should Backup/Restore be implemented? [backup/restore](https://developer.mozilla.org/en-US/docs/Places_Developer_Guide#Backup.2FRestore)
 
 ## Proposed API
@@ -54,109 +53,183 @@ save({}, { resolve: function (mine, theirs) {
 
 ### Bookmark
 
-**Bookmark** contains static methods to create, update and manipulate bookmark items like bookmarks, folders and separators.
+**Bookmark** contains static methods to create, update and manipulate bookmark items like bookmarks, folders and separators. `Bookmark`, `Group` and `Separator` classes all are considered `BookmarkItem` types.
 
 #### Functions
 
-##### createBookmark(properties)
+##### Bookmark(properties)
 
-* @param {Object|Array} properties
-* @return {Promise}
+* @param {Object} properties
+* @return {Bookmark}
 
-Takes an object of properties, or an array of objects and returns a promise for a `Bookmark` object. Upon creation, the item makes an asynchronous saves.
+Takes an object of properties, and returns a new `Bookmark` object.
 
 * `String title`: *required* The name of the bookmark
 * `String|URL url`: *required* the url (either as a `String` or `URL` instance)
-* `BookmarkItem|Number parent`: The ID of the parent folder where the bookmark should live. *(Default: ID of the menu folder)*
-* `Number index`: The position of the Folder within its parent. Defaults to the last position. *(Default: -1)*
+* `Group group`: The `Group` instance that the bookmark should live under. *(Default: the menu folder)*
+* `Number index`: The position of the bookmark within its parent. Defaults to the last position. *(Default: -1)* **MAY BE REMOVED**
+* `Set tags`: A `Set` of tags.
 
 ```
-let { createBookmark } = require('bookmark');
+let { Bookmark } = require('bookmark');
 
-createBookmark({
+Bookmark({
 	title: 'Mozilla',
 	url: 'http://www.mozilla.org
-}).then(function (bookmark) {
-	
-})
-```
-
-##### createFolder(properties)
-
-* @param {Object|Array} properties
-* @return {Promise}
-
-Takes an object of properties, or an array of objects and returns a a promise for a `Folder` object. Upon creation, the item makes an asynchronous saves.
-
-* `String title`: *required* The name of the bookmark
-* `BookmarkItem|Number parent`: The ID of the parent folder where the bookmark should live. *(Default: ID of the menu folder)*
-* `Number index`: The position of the Folder within its parent. Defaults to the last position. *(Default: -1)*
-
-
-##### createSeparator(properties)
-
-* @param {Object|Array} properties
-* @return {Promise}
-
-Takes an object of properties, or an array of objects and returns a a promise for a `Separator` object. Upon creation, the item makes an asynchronous saves.
-
-* `BookmarkItem|Number parent`: The ID of the parent folder where the separator should live. *(Default: ID of the menu folder)*
-* `Number index`: The position of the Folder within its parent. Defaults to the last position. *(Default: -1)*
-
-
-##### save(items)
-* @param {Bookmark|Folder|Separator|Array} items
-* @return {Promise}
-
-Pushes properties of `items` to their platform counterparts -- returns a promise that resolves to instances of these items upon saving.
-
-```
-
-let { save } = require('bookmarks');
-
-createFolder(…).then(function (folder) {
-	createBookmark({ url: 'http://foo', parent: folder, … })
-	.then(function (bookmark) {
-		// Now update bookmark's url to 'http://bar'
-		bookmark.url	= 'http://bar';
-		save(bookmark).then(function (bm) {
-			// Now the bookmark on the platform
-			// has been updated with url 'http://bar'
-		})
-	})
-})
-
-```
-
-##### update(items)
-* @param {Bookmark|Folder|Separator|Array} items
-* @return {Promise}
-
-**THIS NEEDS A BETTER NAME?**
-
-Updating `items` refreshes the properties of the instance with the most up-to-date properties from the host. Returns a promise that resolves to the instances upon completion.
-
-```
-let { update } = require('bookmarks');
-
-let bookmark; 
-createBookmark(…).then(function (bm) {
-	// We store the saved bookmark and use it later down the road…
-	bookmark = bm;
 });
+```
 
-// ..later..
+##### Group(properties)
 
-// We update `bookmark` because another addon or
-// the user could've changed it
+* @param {Object} properties
+* @return {Group}
 
-update(bookmark).then(function (bm) {
-	// Now the properties of `bookmark` are updated
-	// if there were any changes
+Takes an object of properties, and returns a new `Group` object.
+
+* `String title`: *required* The name of the group
+* `Group group`: The `Group` instance that the group should live under. *(Default: the menu folder)*
+* `Number index`: The position of the bookmark within its parent. Defaults to the last position. *(Default: -1)* **MAY BE REMOVED**
+
+##### Separator(properties)
+
+* @param {Object} properties
+* @return {Separator}
+
+Takes an object of properties, and returns a new `Separator` object.
+
+* `Group group`: The `Group` instance that the separator should live under. *(Default: the menu folder)*
+* `Number index`: The position of the separator within its parent. Defaults to the last position. *(Default: -1)* **MAY BE REMOVED**
+
+
+##### save(…items, [options])
+* @param {BookmarkItems|Array} …items
+* @param {Object} options
+* @return {Promise}
+
+Pushes properties of `items` to their platform counterparts -- returns a promise that resolves to new instances of these items upon saving.
+
+Options object has one property, `resolve`, which is a function accepting `mine` and `theirs` arguments, which are the item attempting to save and the item currently saved on the platform. `resolve` is called if attempting to save a `BookmarkItem` that has been updated since the object was fetched from the platform to perform a manual diff.
+
+```
+
+let { Bookmark, save } = require('bookmarks');
+
+var bookmarks = [
+	{ title: "Moz", url: "http://mozilla.org" },
+	{ title: "Twitter", url: "http://twitter.com" }
+].map(Bookmark);
+
+save(bookmarks).then(function (bookmarks) {
+  // Updated `bookmarks`!
+  // These instances are new, fresh instances
+  // and !== the initial bookmarks passed into input
+})
+
+```
+
+Resolving
+
+```
+let { query, save } = require('bookmarks');
+
+query({ url: 'http://mozilla.org' }).then(updateBookmark);
+
+function updateBookmark (bm) {
+  // So let's update this bookmark, and say the user
+  // or another add-on has already changed it, so
+  // this instance is out of date already.
+  
+  bm.title = "My Moz";
+  
+  save(bm, {
+    resolve: function (mine, theirs) {
+       // Here we can either just choose to 
+       // overwrite the title via
+       // `theirs.title = mine.title; return theirs;`
+       // Which will keep the users' changes other
+       // than the title
+       
+       // Or we can just completely ignore everything the
+       // user did and pass all of `bm`s current props:
+       // `return mine;`
+    }
+  })
+   
+}
+
+```
+
+Recursive Saving
+
+```
+let { Bookmark, Group, save } = require('bookmarks');
+
+var g = Group({ title: "Mine" });
+var b1 = Bookmark({ url: "http://foo", title: "foo", group: g });
+var b2 = Bookmark({ url: "http://bar", title: "bar", group: g});
+
+// Since both `b1` and `b2` have `g` as their parent,
+// and `g` has not yet been saved, this will first 
+// save `g`, and then save `b1` and `b2`
+save(b1, b2)
+
+```
+
+##### query(…options)
+
+* @param {Object} options
+* @return {Promise}
+
+Queries can be performed on bookmark items by passing in one or more query options. Each query option can take several properties, which are AND'd together to make one complete query. For additional queries within the query, passing more query options in will OR the total results.
+
+Query options:
+
+** SHOULD THESE BE SINGULAR OR PLURAL? **
+
+** Multiple groups should not be allow within a single query. Other properties are AND'd together, and even properties within itself (multiple tags for example) are AND'd, and while it wouldn't make sense to AND groups, following this pattern makes more sense **
+
+* `String|Array tags`: Bookmarks with corresponding tags
+* `String|Array urls`: URLs that should match bookmarks
+* `Group group`: Group instances that should be owners of the returned children bookmarks
+* `String query`: Search terms to search url, title
+
+More properties may be added via the HistoryQuerying service, such as searching titles.
+
+```
+let { query } = require('bookmarks');
+
+// Assume we have group `g1`
+
+// This query gives us all bookmarks with tag 'mozilla'
+// that are children of `g1`.
+query({
+  tags: 'mozilla',
+  group: g1
+})
+
+// If we wanted to get the children of g1 
+// that have tag 'mozilla' OR a bookmark anywhere that
+// has tag 'firefox', we can make two query options that
+// are OR'd together
+query({
+  tags: 'mozilla',
+  group: g1
+}, {
+  tags: 'firefox'
+})
+
+// Similar to the last query, we can all bookmarks that
+// are children of `g1` that have BOTH the 'mozilla' and
+// 'firefox' tag, as all the properties within a query
+// are AND'd together
+query({
+  tags: ['mozilla', 'firefox'],
+  group: g1
 })
 
 
 ```
+
 
 ##### remove(item)
 
@@ -175,47 +248,49 @@ remove(item).then(function () {
 })
 ```
 
-##### removeChildren(item)
+##### Examples
 
-* @param {Folder|Array} folder
-* @return {Promise}
+Here are some platform methods converted to using this API
 
-Removes all children from a `Folder`, also takes an array of folders.
+###### Removing Children
 
-##### getChildren(item)
 
-* @param {Folder} folder
-* @return {Promise}
 
-Get all children from a `Folder`, or array of `Folder`s.
+###### Getting Children
 
 ```
-let { getChildren } = require('bookmark');
+let p = query({ query: 'my-folder' })
 
-getChildren(folder).then(function (children) {
-	
-});
+p.then((res) => query({ group: res[0] }))
 
 ```
 
-##### getBookmarksByURL(urls)
-* @param {String|URL|Array} urls
-* @return {Promise}
+###### Get Bookmarks by URL
 
-Returns a promise that resolves to an array of `Bookmark`s.
+```
+query({ url: 'http://mozilla.org' })
+```
 
-##### getBookmarksByTag(tag)
 
-* @param {String|Array} tag
-* @return {Promise}
+###### Get Bookmarks by Tag
 
-Returns a promise that resolves to an array of `Bookmark`s that have been tagged with `tag`.
+```
+query({ tags: 'firefox' })
+```
 
-##### isBookmarked(url)
-* @param {String|URL} url
-* @return {Promise}
+###### Is URL bookmarked
 
-Returns a promise that resolves to a boolean indicating whether or not the URL has been bookmarked.
+```
+function isBookmarked (url) {
+  let deferred = defer();
+  
+  query({ url: 'http://mozilla.org' }).then((x) => {
+    deferred.resolve(!!x.length);
+  }, deferred.reject)
+  
+  return deferred.promise;
+}
+```
 
 #### Properties
 
@@ -236,17 +311,18 @@ These constants store the IDs of default folders and are used in other methods i
 * `index`
 * `title`
 * `url`
-* `parent`
+* `group`
+* `tags`
 
-#### Folder Class
+#### Group Class
 
 ##### Properties
 
 * `id` *readonly*
 * `index`
 * `title`
-* `parent`
-* `readonly` (should this be implemented?)
+* `group`
+* `tags`
 
 #### Separator Class
 
@@ -254,58 +330,7 @@ These constants store the IDs of default folders and are used in other methods i
 
 * `id` *readonly*
 * `index`
-
-### Tags
-
-Tags are URL based, so if several bookmarks of `http://mozilla.com` exist, adding a tag of `moz` to this URL would add it to all bookmarks with that URL. This can be a utility to be used standalone for querying/editing tags, and also used within the **Bookmarks** module to tag bookmarks.
-
-#### Functions
-
-##### tag(url, tags)
-Tags `url` with `tags`
-
-* @param {String|URL} url
-* @param {String|Array} tags
-* @return {Promise}
-
-##### untag(url, tags)
-Removes `tags` from `url`
-
-* @param {String|URL} url
-* @param {String|Array} tags
-* @return {Promise}
-
-##### getURLsWithTag(tag)
-Returns an array of URLs that are tagged with `tag`
-
-* @param {String|Array} tags
-* @return {Promise}
-
-
-##### getTagsFromURL(url)
-Returns an array of tags that match `url`
-
-* @param {String|URL|Array} url
-* @return {Promise}
-
-
-```
-var { Tags } = require('sdk/places/tags');
-var url = 'http://mozilla.com';
-
-Tags.tag(url, ['mozilla', 'javascript', 'jetpacks'])
-  .then(Tags.untag(url, 'javascript'))
-  .then(Tags.getURLsWithTag('mozilla'))
-  .then(function (val) {
-    val; // ['http://mozilla.com']
-    return Tags.getTagsFromURL(url);
-  })
-  .then(function (val) {
-    val; // ['mozilla', 'jetpacks'];
-  });
-```
-
-
+* `group`
 
 ### History
 
