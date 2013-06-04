@@ -6,6 +6,36 @@ An API for Firefox [Places](https://developer.mozilla.org/en-US/docs/Places) (Hi
 
 [Current Hacking](https://github.com/jsantell/addon-sdk/tree/places-api)
 
+#### Notes 6/3/2013
+
+* Don't expose an "update/refresh" method
+* Rename `folders` to `groups` -- more conceptual, and futureproofs if the UI of bookmarks is displayed differently
+* Make `id` property immutable
+* Robust query interface for bookmarks via `.get({}, {}, …)` have properties like `tags`, `urls`, and other bookmark fields. Will use several services to get the aggregate results. ANDs properties in a single query object, and ORs the results of several query objects (need intersection/union operators on bookmarks)
+* Always return a new data object, do not respect identity
+* Add a resolution function to save, in event of out-of-date bookmark:
+
+```
+save({}, { resolve: function (mine, theirs) {
+  // If you want to clobber changes, just return mine
+  // if out of date -- or can only overwrite something like
+  // the tags property. Whatever is returned is saved.
+  return mine;
+}})
+```
+
+* Remove `createBookmark` and similar methods (should just have `Bookmark` which instantiates a data structureish class)
+* Remove `index` on Bookmark items ????
+* Hide `id`???
+* Map `v0` to `v1` since a new bookmark will not have an updated time, so we'll need to map the initial save to the initial data structure to infer if conflict resolution is necessary
+* Remove `delete/remove` functions -- done via a variable like `bookmark.removed = true` and passed into `save` method
+* remove `removeAllChildren` and `getChildren` -- can be done with a query with a `group` property 
+* Recursively save group dependencies when saving bookmarks if needed (save the parent if it doesn't exist while saving a bookmark)
+* remove `isBookmarked` -- can be done with a URL query
+* Support splats
+* Remove `Tags` module -- roll into module with `Set`s
+* Prevent duplicate creation (?)
+
 ## Goals
 
 * **Phase 1**
