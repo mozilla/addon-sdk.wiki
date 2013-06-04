@@ -140,6 +140,13 @@ save(b1, b2)
 
 ```
 
+Duck Typing (requires `type` property)
+
+```
+save({ url: 'http://foo', title: 'foo', type: 'bookmark' })
+
+```
+
 ##### query(…options)
 
 * @param {Object} options
@@ -201,14 +208,14 @@ query({
 * @param {Bookmark|Folder|Separator|Array} items
 * @return {Promise}
 
-Sugar for modifying the `remove` property to true of `BookmarkItems`.
+Sugar for modifying the `remove` property to true of `BookmarkItems`. Simple transformation.
 
 ```
 let { remove } = require('bookmark');
 
 let item = someQueryReturningAnItem();
 
-remove(item).then(save).then(function () {
+save(remove(item)).then(function () {
   // removed
 })
 ```
@@ -216,7 +223,6 @@ remove(item).then(save).then(function () {
 ##### Examples
 
 Here are some platform methods converted to using this API
-
 
 
 ###### Getting Children
@@ -244,6 +250,10 @@ children.then(function (bookmarks) {
 
 children.then(compose(save, remove));
 
+// or
+
+query({ group: group }).then(compose(save, remove));
+
 ```
 
 
@@ -264,15 +274,7 @@ query({ tags: 'firefox' })
 ###### Is URL bookmarked
 
 ```
-function isBookmarked (url) {
-  let deferred = defer();
-  
-  query({ url: 'http://mozilla.org' }).then((x) => {
-    deferred.resolve(!!x.length);
-  }, deferred.reject)
-  
-  return deferred.promise;
-}
+query({ url: 'http://mozilla.org' }).then((x) => !!x.length);
 ```
 
 #### Properties
