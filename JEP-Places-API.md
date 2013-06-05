@@ -66,10 +66,10 @@ Takes an object of properties, and returns a new `Separator` object.
 * `Number index`: The position of the separator within its parent. Defaults to the last position. *(Default: -1)* **MAY BE REMOVED**
 
 
-##### save(…items, [options])
-* @param {BookmarkItems|Array} …items
+##### save(items, [options])
+* @param {BookmarkItems|Array} items
 * @param {Object} options
-* @return {Promise}
+* @return {Emitter}
 
 Pushes properties of `items` to their platform counterparts -- returns a promise that resolves to new instances of these items upon saving.
 
@@ -84,20 +84,19 @@ var bookmarks = [
 	{ title: "Twitter", url: "http://twitter.com" }
 ].map(Bookmark);
 
-save(bookmarks).then(function (bookmarks) {
-  // Updated `bookmarks`!
+save(bookmarks).on('data', function (bookmark) {
   // These instances are new, fresh instances
   // and !== the initial bookmarks passed into input
-})
+});
 
 ```
 
 Resolving
 
 ```
-let { query, save } = require('bookmarks');
+let { search, save } = require('bookmarks');
 
-query({ url: 'http://mozilla.org' }).then(updateBookmark);
+search({ url: 'http://mozilla.org' }).on('data', updateBookmark);
 
 function updateBookmark (bm) {
   // So let's update this bookmark, and say the user
@@ -136,7 +135,7 @@ var b2 = Bookmark({ url: "http://bar", title: "bar", group: g});
 // Since both `b1` and `b2` have `g` as their parent,
 // and `g` has not yet been saved, this will first 
 // save `g`, and then save `b1` and `b2`
-save(b1, b2)
+save([b1, b2])
 
 ```
 
@@ -147,14 +146,14 @@ save({ url: 'http://foo', title: 'foo', type: 'bookmark' })
 
 ```
 
-##### query(…options)
+##### search(…options)
 
 * @param {Object} options
-* @return {Promise}
+* @return {Emitter}
 
 Queries can be performed on bookmark items by passing in one or more query options. Each query option can take several properties, which are AND'd together to make one complete query. For additional queries within the query, passing more query options in will OR the total results.
 
-Query options:
+Search options:
 
 ** SHOULD THESE BE SINGULAR OR PLURAL? **
 
@@ -168,56 +167,39 @@ Query options:
 More properties may be added via the HistoryQuerying service, such as searching titles.
 
 ```
-let { query } = require('bookmarks');
+let { search } = require('bookmarks');
 
 // Assume we have group `g1`
 
 // This query gives us all bookmarks with tag 'mozilla'
 // that are children of `g1`.
-query({
+search({
   tags: 'mozilla',
   group: g1
 })
 
 // If we wanted to get the children of g1 
-// that have tag 'mozilla' OR a bookmark anywhere that
+// that have tag 'mozilla' OR children of g1 that
 // has tag 'firefox', we can make two query options that
 // are OR'd together
-query({
+search({
   tags: 'mozilla',
   group: g1
 }, {
-  tags: 'firefox'
+  tags: 'firefox',
+  group: g1
 })
 
 // Similar to the last query, we can all bookmarks that
 // are children of `g1` that have BOTH the 'mozilla' and
 // 'firefox' tag, as all the properties within a query
 // are AND'd together
-query({
+search({
   tags: ['mozilla', 'firefox'],
   group: g1
 })
 
 
-```
-
-
-##### remove(…items)
-
-* @param {Bookmark|Folder|Separator|Array} items
-* @return {Promise}
-
-Sugar for modifying the `remove` property to true of `BookmarkItems`. Simple transformation.
-
-```
-let { remove } = require('bookmark');
-
-let item = someQueryReturningAnItem();
-
-save(remove(item)).then(function () {
-  // removed
-})
 ```
 
 ##### Examples
@@ -228,9 +210,11 @@ Here are some platform methods converted to using this API
 ###### Getting Children
 
 ```
-let p = query({ query: 'my-folder' })
-
-p.then((res) => query({ group: res[0] }))
+search({ query: 'my-folder' }).on('data', (g) => {
+  search({ group: g }).on('end', function (children) {
+    // children
+  })
+});
 
 ```
 
@@ -238,21 +222,11 @@ p.then((res) => query({ group: res[0] }))
 
 
 ```
-let p = query({ query: 'my-folder' })
-
-let children = p.then((res) => query({ group: res[0] }))
-
-children.then(function (bookmarks) {
-  save(remove(children))
+search({ query: 'my-folder' }).on('data', (g) => {
+  search({ group: g }).on('data', compose(save, remove));
 });
 
-// or
-
-children.then(compose(save, remove));
-
-// or
-
-query({ group: group }).then(compose(save, remove));
+let remove = (item) => item.remove = true && item
 
 ```
 
@@ -261,31 +235,33 @@ query({ group: group }).then(compose(save, remove));
 ###### Get Bookmarks by URL
 
 ```
-query({ url: 'http://mozilla.org' })
+search({ url: 'http://mozilla.org' })
 ```
 
 
 ###### Get Bookmarks by Tag
 
 ```
-query({ tags: 'firefox' })
+search({ tags: 'firefox' })
 ```
 
 ###### Is URL bookmarked
 
 ```
-query({ url: 'http://mozilla.org' }).then((x) => !!x.length);
+search({ url: 'http://mozilla.org' }).on('data', (x) => {
+  console.log(!!x.length);
+});
 ```
 
 #### Properties
 
-These constants store the IDs of default folders and are used in other methods in `Folder` and `Bookmark`
+These constants are `Group` instances of default groups/folders on the platform.
 
-* `Bookmark.MENU`
-* `Bookmark.PLACES`
-* `Bookmark.TAGS`
-* `Bookmark.TOOLBAR`
-* `Bookmark.UNSORTED`
+* `MENU`
+* `PLACES`
+* `TAGS`
+* `TOOLBAR`
+* `UNSORTED`
 
 
 #### Bookmark Class
@@ -324,7 +300,7 @@ These constants store the IDs of default folders and are used in other methods i
 ##### query(options)
 
 * @param {Object} options
-* @return {Promise}
+* @return {Emitter}
 
 Returns a promise for an array of history items that match the query's `options`.
 
@@ -347,7 +323,7 @@ query({
   count: 15,
   from: new Date('1/1/2006'),
   to: new Date('12/31/2006')
-}).then(function (items) {
+}).on('end', function (items) {
   // `items` contain the first 15 results
   // from the year 2006 in order
 })
@@ -357,11 +333,12 @@ query({
 
 ## Notes 6/3/2013
 
+* Use Emitters rather than Promises, as both save and querying returns a collection of information, rather than one computation. With promises, if one save failed, it'd be ambiguous how to recover.
 * Don't expose an "update/refresh" method
 * Rename `folders` to `groups` -- more conceptual, and futureproofs if the UI of bookmarks is displayed differently
-* Make `id` property immutable
-* Robust query interface for bookmarks via `.get({}, {}, …)` have properties like `tags`, `urls`, and other bookmark fields. Will use several services to get the aggregate results. ANDs properties in a single query object, and ORs the results of several query objects (need intersection/union operators on bookmarks)
-* Always return a new data object, do not respect identity
+* Make `id` property immutable and non-enumerable, ID represents the identity of a bookmark so changing this would break everything
+* Robust query interface for bookmarks via `.get({}, {}, …)` have properties like `tags`, `urls`, and other bookmark fields. Will use several services to get the aggregate results. ANDs properties in a single query object, and ORs the results of several query objects (need intersection/union operators on bookmarks).
+* Always return a new data object, do not respect identity -- for example querying a bookmark will give you a *snapshot* of its current state, and should be thought of as representation of state rather than the item itself
 
 ```
 var bm = Bookmark({…});
@@ -369,7 +346,7 @@ save(bm).then(function (bookmark) {
   // bm !== bookmark
 })
 ```
-* Add a resolution function to save, in event of out-of-date bookmark:
+* Add a resolution function to save, in case of out-of-date bookmark, as to not make unwanted or accidental changes and let the developer specify how to resolve a conflict, either ignore the save (return theirs) or do a full overwrite (return mine) or just deal with a diff of one property that was saved
 
 ```
 save({}, { resolve: function (mine, theirs) {
