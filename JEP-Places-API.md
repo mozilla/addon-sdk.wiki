@@ -35,12 +35,12 @@ Takes an object of properties, and returns a new `Bookmark` object.
 * `Number index`: The position of the bookmark within its parent. Defaults to the last position. *(Default: -1)* **MAY BE REMOVED**
 * `Set tags`: A `Set` of tags.
 
-```
+```js
 let { Bookmark } = require('bookmark');
 
 Bookmark({
 	title: 'Mozilla',
-	url: 'http://www.mozilla.org
+	url: 'http://www.mozilla.org'
 });
 ```
 
@@ -75,7 +75,7 @@ Pushes properties of `items` to their platform counterparts -- returns a promise
 
 Options object has one property, `resolve`, which is a function accepting `mine` and `theirs` arguments, which are the item attempting to save and the item currently saved on the platform. `resolve` is called if attempting to save a `BookmarkItem` that has been updated since the object was fetched from the platform to perform a manual diff.
 
-```
+```js
 
 let { Bookmark, save } = require('bookmarks');
 
@@ -93,7 +93,7 @@ save(bookmarks).on('data', function (bookmark) {
 
 Resolving
 
-```
+```js
 let { search, save } = require('bookmarks');
 
 search({ url: 'http://mozilla.org' }).on('data', updateBookmark);
@@ -125,7 +125,7 @@ function updateBookmark (bm) {
 
 Recursive Saving
 
-```
+```js
 let { Bookmark, Group, save } = require('bookmarks');
 
 var g = Group({ title: "Mine" });
@@ -141,7 +141,7 @@ save([b1, b2])
 
 Duck Typing (requires `type` property)
 
-```
+```js
 save({ url: 'http://foo', title: 'foo', type: 'bookmark' })
 
 ```
@@ -166,7 +166,7 @@ Search options:
 
 More properties may be added via the HistoryQuerying service, such as searching titles.
 
-```
+```js
 let { search } = require('bookmarks');
 
 // Assume we have group `g1`
@@ -209,7 +209,7 @@ Here are some platform methods converted to using this API
 
 ###### Getting Children
 
-```
+```js
 search({ query: 'my-folder' }).on('data', (g) => {
   search({ group: g }).on('end', function (children) {
     // children
@@ -221,7 +221,7 @@ search({ query: 'my-folder' }).on('data', (g) => {
 ###### Removing Children
 
 
-```
+```js
 search({ query: 'my-folder' }).on('data', (g) => {
   search({ group: g }).on('data', compose(save, remove));
 });
@@ -234,20 +234,20 @@ let remove = (item) => item.remove = true && item
 
 ###### Get Bookmarks by URL
 
-```
+```js
 search({ url: 'http://mozilla.org' })
 ```
 
 
 ###### Get Bookmarks by Tag
 
-```
+```js
 search({ tags: 'firefox' })
 ```
 
 ###### Is URL bookmarked
 
-```
+```js
 search({ url: 'http://mozilla.org' }).on('data', (x) => {
   console.log(!!x.length);
 });
@@ -315,7 +315,7 @@ Returns a promise for an array of history items that match the query's `options`
 *  `String domain`: Limit results that originated from a specific domain. Can limit to when `domain` is only the host, like `'mozilla.org'`, or specify that subdomains are allowed like `'*.mozilla.org'`.
 
 
-```
+```js
 let { query } = require('sdk/places/history');
 
 query({
@@ -340,7 +340,7 @@ query({
 * Robust query interface for bookmarks via `.get({}, {}, …)` have properties like `tags`, `urls`, and other bookmark fields. Will use several services to get the aggregate results. ANDs properties in a single query object, and ORs the results of several query objects (need intersection/union operators on bookmarks).
 * Always return a new data object, do not respect identity -- for example querying a bookmark will give you a *snapshot* of its current state, and should be thought of as representation of state rather than the item itself
 
-```
+```js
 var bm = Bookmark({…});
 save(bm).then(function (bookmark) {
   // bm !== bookmark
@@ -348,7 +348,7 @@ save(bm).then(function (bookmark) {
 ```
 * Add a resolution function to save, in case of out-of-date bookmark, as to not make unwanted or accidental changes and let the developer specify how to resolve a conflict, either ignore the save (return theirs) or do a full overwrite (return mine) or just deal with a diff of one property that was saved
 
-```
+```js
 save({}, { resolve: function (mine, theirs) {
   // If you want to clobber changes, just return mine
   // if out of date -- or can only overwrite something like
