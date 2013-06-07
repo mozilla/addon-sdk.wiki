@@ -3,10 +3,8 @@ This page lists some community-developed libraries / modules not included in the
 ## Browser UI ##
 - [Notification Box](https://github.com/lduros/notificationbox) by @lduros
 Add notification warnings to the browser.
-![Notification box screenshot](images/modules/notification-box.png)
 - [Popup Notification](https://github.com/ZER0/doorhanger) by @ZER0
 Add notification popup to the browser.
-![Popup notification screenshot](images/modules/popup-notifications.png)
 - [Addon Tab](https://github.com/lduros/addon-tab) by @lduros
 Open a tab with any local page, hide the navigation bar and style the tab itself (color, font, ...)
 - [set new-tab page content](https://github.com/autonome/Jetpack-Modules/blob/master/newtab.js) by [@autonome]
@@ -46,7 +44,6 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
 - [NativeWindow](https://gist.github.com/4093972) by [@canuckistani] a small module that allows you to add Menus, etc on Firefox for Android via the [NativeWindow](https://developer.mozilla.org/en-US/docs/DOM/window.NativeWindow) API.
 - [Bottom Panel](https://github.com/yelloroadie/bottom_panel)  by @yelloroadie.
   Add a content panel below the main window. Useful if you want content to show constantly while the user is browsing, or if your content is too large for the SDK Panel module. 
-  ![Bottom Panel Screen Shot](http://i.imgur.com/DZ6R658.png)
 - [XUL](https://github.com/erikvold/xul-jplib/) by [@erikvold] A simple package to add any XUL to browser windows (soon any XUL window).
 
 ## Web APIs ##
