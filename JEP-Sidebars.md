@@ -68,10 +68,12 @@ Note: Currently Firefox Sidebars are reloaded when shown, and closed when they a
     });
     sidebar.on('show', function() {
       sidebar.on('attach', function(worker) {
-        worker.port.on('message', function(msg) {
-          console.log(msg); // Logs 'Hello World!'
+        worker.port.once('message', function(msg) {
+          worker.port.once('message', function(msg) {
+            console.log(msg); // Logs 'Hello World!'
+          });
+          worker.port.emit('message', msg + "World")
         });
-        worker.port.emit('message', 'Hello');
       })
     })
     show(sidebar); // shows in most recent window
@@ -81,8 +83,9 @@ Note: Currently Firefox Sidebars are reloaded when shown, and closed when they a
 
     <script>
     addon.port.on('message', function(msg) {
-      addon.port.emit('message', msg + " World")
+      addon.port.emit('message', msg + " !")
     })
+    addon.port.emit('message', "Hello ");
     </script>
 
 ### Dependencies & Requirements
