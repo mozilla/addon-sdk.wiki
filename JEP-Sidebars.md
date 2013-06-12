@@ -32,33 +32,56 @@ Note: Currently Firefox Sidebars are reloaded when shown, and closed when they a
 ##### Sidebar
 
 * options
-  * id: 
+  * [id]: a unique identifier, this can be optional
   * contentURL: a remote or local url of content for the sidebar
-  * position?: `top`, `bottom`, `left`, `right`
-  * length?: this can be done at a later time, it would control the height/width.
+  * title: a title used for the sidebar and the menuitem
+  * [position]?: `top`, `bottom`, `left`, `right`
+  * [length]?: this can be done at a later time, it would control the height/width.
+  * onShow/onHide/onDetach/onAttach
+
+###### Properties
+
+* id: the sidebar id (this won't contain the id prefix that will be used)
+* title: the title displayed for the sidebar
 
 ###### Methods
 
-* dispose
+* destroy
 * on/once/off
 
 ###### Events
 
-* show
-* hide
+* show/hide
+* attach/detach?
 
 ### Examples
 
 `lib/main.js`:
 
     const { Sidebar } = require('sdk/ui/sidebar');
+    const { show, hide } = require('sdk/ui/actions');
 
     let sidebar = Sidebar({
       id: 'twitter-sidebar',
-      contentURL: require('self').data.url('twitter.html') // Has access to a `addon` global to communicate with the addon
+      contentURL: require('self').data.url('twitter.html'), // Has access to a `addon` global to communicate with the addon
+      title: 'Twitter'
     });
-    sidebar.show(); // loads the contentURL
-    sidebar.hide(); // closes the contentURL
+    sidebar.on('attach', function(worker) {
+      worker.port.on('message', functionmsg() {
+        console.log(msg); // Logs 'Hello World!'
+      });
+      worker.port.emit('message', 'Hello');
+    })
+    show(sidebar); // shows in most recent window
+    hide(sidebar);  // hides in most recent window
+
+`data/twitter.html`
+
+    <script>
+    addon.port.on('message', function(msg) {
+      addon.port.emit('message', msg + " World")
+    })
+    </script>
 
 ### Dependencies & Requirements
 
