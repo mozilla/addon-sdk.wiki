@@ -66,26 +66,21 @@ Note: Currently Firefox Sidebars are reloaded when shown, and closed when they a
       contentURL: require('self').data.url('twitter.html'), // Has access to a `addon` global to communicate with the addon
       title: 'Twitter'
     });
-    sidebar.on('show', function() {
-      sidebar.on('attach', function(worker) {
-        worker.port.once('message', function(msg) {
-          worker.port.once('message', function(msg) {
-            console.log(msg); // Logs 'Hello World!'
-          });
-          worker.port.emit('message', msg + "World")
-        });
-      })
+    sidebar.on('attach', function(worker) {
+      worker.port.on('message', functionmsg() {
+        console.log(msg); // Logs 'Hello World!'
+      });
+      worker.port.emit('message', 'Hello');
     })
-    show(sidebar); // shows in most recent window
-    hide(sidebar);  // hides in most recent window
+    sidebar.show(); // shows in most recent window
+    sidebar.hide();  // hides in most recent window
 
 `data/twitter.html`
 
     <script>
     addon.port.on('message', function(msg) {
-      addon.port.emit('message', msg + "!")
+      addon.port.emit('message', msg + " World")
     })
-    addon.port.emit('message', "Hello ");
     </script>
 
 ### Dependencies & Requirements
