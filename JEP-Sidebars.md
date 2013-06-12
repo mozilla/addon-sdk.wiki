@@ -61,7 +61,6 @@ Note: Currently Firefox Sidebars are reloaded when shown, and closed when they a
 `lib/main.js`:
 
     const { Sidebar } = require('sdk/ui');
-    const { show, hide } = require('sdk/ui/actions');
 
     let sidebar = Sidebar({
       id: 'twitter-sidebar',
