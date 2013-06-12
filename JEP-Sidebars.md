@@ -60,6 +60,7 @@ Note: Currently Firefox Sidebars are reloaded when shown, and closed when they a
 
 `lib/main.js`:
 
+```js
     const { Sidebar } = require('sdk/ui');
 
     let sidebar = Sidebar({
@@ -75,6 +76,7 @@ Note: Currently Firefox Sidebars are reloaded when shown, and closed when they a
     })
     sidebar.show(); // shows in most recent window
     sidebar.hide();  // hides in most recent window
+```
 
 `data/twitter.html`
 
