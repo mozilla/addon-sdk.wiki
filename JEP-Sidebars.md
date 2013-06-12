@@ -34,7 +34,7 @@ Note: Currently Firefox Sidebars are reloaded when shown, and closed when they a
 * options
   * [id]: a unique identifier, this can be optional
   * icon: a icon descriptor
-  * contentURL: a remote or local url of content for the sidebar
+  * url: a remote or local url of content for the sidebar
   * title: a title used for the sidebar and the menuitem
   * [position]?: `top`, `bottom`, `left`, `right`
   * [length]?: this can be done at a later time, it would control the height/width.
