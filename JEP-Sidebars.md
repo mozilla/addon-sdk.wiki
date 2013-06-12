@@ -65,7 +65,7 @@ Note: Currently Firefox Sidebars are reloaded when shown, and closed when they a
 
     let sidebar = Sidebar({
       id: 'twitter-sidebar',
-      contentURL: require('self').data.url('twitter.html'), // Has access to a `addon` global to communicate with the addon
+      url: require('self').data.url('twitter.html'), // Has access to a `addon` global to communicate with the addon
       title: 'Twitter'
     });
     sidebar.on('attach', function(worker) {
