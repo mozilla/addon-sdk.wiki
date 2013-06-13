@@ -82,7 +82,7 @@ Note: Currently Firefox Sidebars are reloaded when shown, and closed when they a
 
     <script>
     addon.port.on('message', function(msg) {
-      addon.port.emit('message', msg + " World")
+      addon.port.emit('message', msg + " World!")
     })
     </script>
 
