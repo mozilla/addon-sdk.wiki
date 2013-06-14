@@ -83,6 +83,7 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
 - [Content Policy](https://github.com/erikvold/content-policy-jplib): by [@erikvold](https://github.com/erikvold)
   Allows one to reject network requests.
 - [Content Permissions](https://github.com/erikvold/content-permissions-jplib) by [@erikvold] Allows one to set permissions for content domains.
+- [addon-folder](https://github.com/erikvold/addon-folder-jplib) by [@erikvold] Provides a folder in the user's profile directory that can be used to read and write files or more folders.
 
 ## Async JavaScript APIs ##
 
