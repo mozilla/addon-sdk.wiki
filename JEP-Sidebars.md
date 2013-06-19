@@ -44,6 +44,7 @@ Note: Currently Firefox Sidebars are reloaded when shown, and closed when they a
 
 * id: the sidebar id (this won't contain the id prefix that will be used)
 * title: the title displayed for the sidebar
+* url: the url for the sidebar
 
 ###### Methods
 
