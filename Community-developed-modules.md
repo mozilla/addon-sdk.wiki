@@ -115,7 +115,7 @@ The [Add-on Pathfinder](https://github.com/erikvold/addon-pathfinder) is a colle
 - [`pathfinder/devtools/gcli`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/devtools/gcli.js)
   Makes it easy to add new gcli commands.
 - [`pathfinder/xul/browser`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/xul/browser.js) A simple package to add any XUL to browser windows.
-- [`pathfinder/ui/awesomebar`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/ui/awesomebar.js)
+- [`pathfinder/ui/awesomebar`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/ui/awesomebar.js) add suggestions to the awesomebar
 - [`pathfinder/ui/toolbarbutton`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/ui/toolbarbutton.js)
   Adds buttons (ie: `toolbarbutton`) to toolbars, instead of widgets.
 - [`pathfinder/ui/menuitems`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/ui/menuitems.js)
@@ -127,6 +127,7 @@ The [Add-on Pathfinder](https://github.com/erikvold/addon-pathfinder) is a colle
 - [`pathfinder/userscript`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/userscript.js)
   Runs user scripts (used by Scriptish and Greasemonkey).
 - [`pathfinder/redirect`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/redirect.js) allows one to setup network request redirects.
+- [`pathfinder/connections`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/connections.js) allows one to add request headers to network requests
 
 ## Wanted ##
 
