@@ -12,39 +12,21 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
   _work in progress_
 - [Badged Widgets](http://autonome.wordpress.com/2011/03/27/badged-widgets-with-the-firefox-4-add-on-sdk/) by [@autonome]
 - [awesomebar](http://autonome.wordpress.com/2011/06/08/extensibly-awesome/) by [@autonome]
-- [awesomebar](https://github.com/voldsoftware/awesomebar-jplib) by [@erikvold]
-- [Toolbar Buttons](https://github.com/voldsoftware/toolbarbutton-jplib) by [@erikvold].
-  Adds buttons (ie: `toolbarbutton`) to toolbars, instead of widgets.
 - [Toolbar Widgets](https://github.com/Rob--W/toolbarwidget-jplib) by [@Rob--W].
   Place Jetpack widgets on any toolbar.
 - [BarButton](https://github.com/AbdullahDiaa/BarButton) by [@AbdullahDiaa](https://github.com/AbdullahDiaa).
   Adds Images to Address bar with panels.
 - [UrlbarButton](https://github.com/voxpelli/moz-urlbarbutton) by [@VoxPelli](https://github.com/VoxPelli).
   Adds images to address bar.
-- [Menuitems](https://github.com/voldsoftware/menuitems-jplib) by [@erikvold].
-  Adds menu items to the main menus like 'File', 'Edit', 'Tools', etc.. 
-- [XUL Hotkeys](https://github.com/voldsoftware/xulkeys-jplib) by [@erikvold].
-  Creates XUL `<key>` elements.
 - [User Scripts](https://github.com/scriptish/userscripts-jetpack-package) by [@erikvold].
   Runs user scripts (used by Scriptish and Greasemonkey).
-- [UserStyles](https://github.com/voldsoftware/userstyles-jplib) by [@erikvold]
-  Add CSS to any page, including chrome URIs with user styles
 - [Sys tray](https://github.com/ochameau/jetintray) by [@ochameau]
   Jetpack library to create system tray.
 - [Chrome-mod](https://github.com/ochameau/tree-tabs/blob/master/lib/chrome-mod.js) by [@ochameau].
   Like page-mod, but for chrome documents. Allows modifying browser UI with a chrome script.
-- [Addon Provider](https://github.com/erikvold/addonprovider-jplib) by [@erikvold].
-  Extends the Extension Manager with a new addon type.
-- [Addon Warning](https://github.com/erikvold/addon-warning-jplib) by [@erikvold].
-  Adds a warning tab that can be used to ask for a confirmation.
-- [Find Bar](https://github.com/erikvold/findbar-jplib) by [@erikvold].
-  Allows one to add find bar suggestions.
-- [GCLI Commands](https://github.com/erikvold/gcli-jplib) by [@erikvold]
-  Makes it easy to add new gcli commands.
 - [NativeWindow](https://gist.github.com/4093972) by [@canuckistani] a small module that allows you to add Menus, etc on Firefox for Android via the [NativeWindow](https://developer.mozilla.org/en-US/docs/DOM/window.NativeWindow) API.
 - [Bottom Panel](https://github.com/yelloroadie/bottom_panel)  by @yelloroadie.
   Add a content panel below the main window. Useful if you want content to show constantly while the user is browsing, or if your content is too large for the SDK Panel module. 
-- [XUL](https://github.com/erikvold/xul-jplib/) by [@erikvold] A simple package to add any XUL to browser windows (soon any XUL window).
 
 ## Web APIs ##
 
@@ -62,7 +44,6 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
 - [Define custom URI protocols](http://hg.mozilla.org/users/avarma_mozilla.com/atul-packages/file/793c25db8523/packages/cuddlefish-lab/lib/cuddlefish-lab.js) by [@toolness]
 - [Define custom URI protocols](https://github.com/Gozala/jetpack-protocol) by [@gozala]
   Supports async protocol handlers.
-- [Download](https://github.com/erikvold/download-jplib) by [@erikvold] Easy API for downloading files to the HD.
 - [Sync for Panorama](https://github.com/ttaubert/sync-for-panorama) by [@ttaubert]
   show synchronized devices as dedicated groups in Panorama
   (used by [Stylish](https://addons.mozilla.org/en-US/firefox/addon/stylish/)). 
@@ -76,14 +57,9 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
   SDK API for registering new resource URIs
 - [chrome](https://gist.github.com/3493210) by [@gozala]
   API for chrome URI registration
-- [about](https://github.com/erikvold/about-jplib/blob/master/lib/about.js) by [@erikvold] API to create `about:what` URLs
 - [ShowForPage](https://github.com/voxpelli/moz-showforpage) by [@VoxPelli](https://github.com/VoxPelli).
   API for acting on page load related events.
 - [Geolocation](https://github.com/ZER0/geolocation)
-- [Content Policy](https://github.com/erikvold/content-policy-jplib): by [@erikvold](https://github.com/erikvold)
-  Allows one to reject network requests.
-- [Content Permissions](https://github.com/erikvold/content-permissions-jplib) by [@erikvold] Allows one to set permissions for content domains.
-- [addon-folder](https://github.com/erikvold/addon-folder-jplib) by [@erikvold] Provides a folder in the user's profile directory that can be used to read and write files or more folders.
 
 ## Async JavaScript APIs ##
 
@@ -118,9 +94,38 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
 - [Alien FX LED lights manipulation](https://github.com/ochameau/jetalienfx) by [@ochameau]
   Alien FX library for LED lights manipulation on Alienware laptops.
 - [OrderedMap](http://fidesfit-client.git.sourceforge.net/git/gitweb.cgi?p=fidesfit-client/orseis-common;a=blob_plain;f=ordered_map.js;hb=HEAD) by [@madarche], a structure to hold ordered key/value mappings (like Python dict, Ruby Hash or Java HashMap) with a "max_items" option to delete oldest key/value mappings when maximum count is reached.
-- [Zip Utils](https://github.com/voldsoftware/ziputils-jplib) by [@erikvold], a collection of zip file utility functions.
-- [Panic!](https://github.com/erikvold/panic-jplib) by [@erikvold], a module that can cause a panic!
 - [Fennec Utils](https://github.com/erikvold/fennec-utils-jplib), quickly hacked together modules for Fennec, like context menu items.
+
+## Add-on Pathfinder
+
+The [Add-on Pathfinder](https://github.com/erikvold/addon-pathfinder) is a collection of modules made by [@erikvold] which includes:
+
+- [Zip Utils](https://github.com/voldsoftware/ziputils-jplib) a collection of zip file utility functions.
+- [Panic!](https://github.com/erikvold/panic-jplib) a module that can cause a panic!
+- [Content Policy](https://github.com/erikvold/content-policy-jplib)
+  Allows one to reject network requests.
+- [Content Permissions](https://github.com/erikvold/content-permissions-jplib) Allows one to set permissions for content domains.
+- [addon-folder](https://github.com/erikvold/addon-folder-jplib) Provides a folder in the user's profile directory that can be used to read and write files or more folders.
+- [about](https://github.com/erikvold/about-jplib/blob/master/lib/about.js) API to create `about:what` URLs
+- [Download](https://github.com/erikvold/download-jplib) Easy API for downloading files to the HD.
+- [Addon Provider](https://github.com/erikvold/addonprovider-jplib)
+  Extends the Extension Manager with a new addon type.
+- [Addon Warning](https://github.com/erikvold/addon-warning-jplib)
+  Adds a warning tab that can be used to ask for a confirmation.
+- [Find Bar](https://github.com/erikvold/findbar-jplib)
+  Allows one to add find bar suggestions.
+- [GCLI Commands](https://github.com/erikvold/gcli-jplib)
+  Makes it easy to add new gcli commands.
+- [XUL](https://github.com/erikvold/xul-jplib/) A simple package to add any XUL to browser windows (soon any XUL window).
+- [awesomebar](https://github.com/voldsoftware/awesomebar-jplib)
+- [Toolbar Buttons](https://github.com/voldsoftware/toolbarbutton-jplib)
+  Adds buttons (ie: `toolbarbutton`) to toolbars, instead of widgets.
+- [Menuitems](https://github.com/voldsoftware/menuitems-jplib)
+  Adds menu items to the main menus like 'File', 'Edit', 'Tools', etc.. 
+- [XUL Hotkeys](https://github.com/voldsoftware/xulkeys-jplib)
+  Creates XUL `<key>` elements.
+- [UserStyles](https://github.com/voldsoftware/userstyles-jplib)
+  Add CSS to any page, including chrome URIs with user styles
 
 ## Wanted ##
 
@@ -134,7 +139,7 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
   [menu docs](https://developer.mozilla.org/en-US/docs/HTML/Element/menu)
 - **Dominant Color**
   Given an image URI, find the most representative color for that image based on the frequency of each color, [see here](https://developer.mozilla.org/en-US/docs/XPCOM_Interface_Reference/mozIColorAnalyzer)
-  
+
 
 [@Mcepl]:https://gitorious.org/~mcepl "Matěj Cepl"
 [@autonome]:https://github.com/autonome/ "Dietrich Ayala"
