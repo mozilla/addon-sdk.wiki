@@ -18,8 +18,6 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
   Adds Images to Address bar with panels.
 - [UrlbarButton](https://github.com/voxpelli/moz-urlbarbutton) by [@VoxPelli](https://github.com/VoxPelli).
   Adds images to address bar.
-- [User Scripts](https://github.com/scriptish/userscripts-jetpack-package) by [@erikvold].
-  Runs user scripts (used by Scriptish and Greasemonkey).
 - [Sys tray](https://github.com/ochameau/jetintray) by [@ochameau]
   Jetpack library to create system tray.
 - [Chrome-mod](https://github.com/ochameau/tree-tabs/blob/master/lib/chrome-mod.js) by [@ochameau].
@@ -120,12 +118,14 @@ The [Add-on Pathfinder](https://github.com/erikvold/addon-pathfinder) is a colle
 - [awesomebar](https://github.com/voldsoftware/awesomebar-jplib)
 - [Toolbar Buttons](https://github.com/voldsoftware/toolbarbutton-jplib)
   Adds buttons (ie: `toolbarbutton`) to toolbars, instead of widgets.
-- [Menuitems](https://github.com/voldsoftware/menuitems-jplib)
+- [`pathfinder/ui/menuitems`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/ui/menuitems.js)
   Adds menu items to the main menus like 'File', 'Edit', 'Tools', etc.. 
-- [XUL Hotkeys](https://github.com/voldsoftware/xulkeys-jplib)
+- [`pathfinder/xul/key`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/xul/key.js)
   Creates XUL `<key>` elements.
 - [`pathfinder/userstyles`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/userstyles.js)
   Add CSS to any page, including chrome URIs with user styles
+- [`pathfinder/userscript`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/userscript.js)
+  Runs user scripts (used by Scriptish and Greasemonkey).
 - [`pathfinder/redirect`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/redirect.js) allows one to setup network request redirects.
 
 ## Wanted ##
