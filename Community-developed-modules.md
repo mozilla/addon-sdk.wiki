@@ -115,8 +115,8 @@ The [Add-on Pathfinder](https://github.com/erikvold/addon-pathfinder) is a colle
 - [`pathfinder/devtools/gcli`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/devtools/gcli.js)
   Makes it easy to add new gcli commands.
 - [`pathfinder/xul/browser`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/xul/browser.js) A simple package to add any XUL to browser windows.
-- [awesomebar](https://github.com/voldsoftware/awesomebar-jplib)
-- [Toolbar Buttons](https://github.com/voldsoftware/toolbarbutton-jplib)
+- [`pathfinder/ui/awesomebar`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/ui/awesomebar.js)
+- [`pathfinder/ui/toolbarbutton`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/ui/toolbarbutton.js)
   Adds buttons (ie: `toolbarbutton`) to toolbars, instead of widgets.
 - [`pathfinder/ui/menuitems`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/ui/menuitems.js)
   Adds menu items to the main menus like 'File', 'Edit', 'Tools', etc.. 
