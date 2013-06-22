@@ -98,7 +98,7 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
 
 ## Add-on Pathfinder
 
-The [Add-on Pathfinder](https://github.com/erikvold/addon-pathfinder) is a collection of modules made by [@erikvold] which includes:
+The [Add-on Pathfinder](https://github.com/erikvold/addon-pathfinder) is a collection of modules made by [@erikvold] which include:
 
 - [Zip Utils](https://github.com/voldsoftware/ziputils-jplib) a collection of zip file utility functions.
 - [Panic!](https://github.com/erikvold/panic-jplib) a module that can cause a panic!
