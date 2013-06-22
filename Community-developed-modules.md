@@ -98,13 +98,13 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
 
 The [Add-on Pathfinder](https://github.com/erikvold/addon-pathfinder) is a collection of modules made by [@erikvold] which include:
 
-- [Zip Utils](https://github.com/voldsoftware/ziputils-jplib) a collection of zip file utility functions.
-- [Panic!](https://github.com/erikvold/panic-jplib) a module that can cause a panic!
-- [Content Policy](https://github.com/erikvold/content-policy-jplib)
+- [`pathfinder/zip/utils`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/zip/utils.js) a collection of zip file utility functions.
+- [`pathfinder/panic`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/panic.js) a module that can cause a panic!
+- [`pathfinder/content/policy`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/content/policy.js)
   Allows one to reject network requests.
-- [Content Permissions](https://github.com/erikvold/content-permissions-jplib) Allows one to set permissions for content domains.
-- [addon-folder](https://github.com/erikvold/addon-folder-jplib) Provides a folder in the user's profile directory that can be used to read and write files or more folders.
-- [about](https://github.com/erikvold/about-jplib/blob/master/lib/about.js) API to create `about:what` URLs
+- [`pathfinder/content/permissions`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/content/permissions.js) Allows one to set permissions for content domains.
+- [`pathfinder/addon/folder`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/addon/folder.js) Provides a folder in the user's profile directory that can be used to read and write files or more folders.
+- [`pathfinder/scheme/about`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/scheme/about.js) API to create `about:what` URLs
 - [`pathfinder/download`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/download.js) Easy API for downloading files to the HD.
 - [`pathfinder/aom/provider`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/aom/provider.js)
   Extends the Extension Manager with a new addon type.
