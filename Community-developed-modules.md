@@ -108,13 +108,13 @@ The [Add-on Pathfinder](https://github.com/erikvold/addon-pathfinder) is a colle
 - [`pathfinder/download`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/download.js) Easy API for downloading files to the HD.
 - [`pathfinder/aom/provider`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/aom/provider.js)
   Extends the Extension Manager with a new addon type.
-- [Addon Warning](https://github.com/erikvold/addon-warning-jplib)
+- [`pathdiner/ui/warning`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/ui/warning.js)
   Adds a warning tab that can be used to ask for a confirmation.
-- [Find Bar](https://github.com/erikvold/findbar-jplib)
+- [`pathfinder/ui/finderbar/suggestion`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/ui/findbar/suggestion.js)
   Allows one to add find bar suggestions.
 - [`pathfinder/devtools/gcli`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/devtools/gcli.js)
   Makes it easy to add new gcli commands.
-- [XUL](https://github.com/erikvold/xul-jplib/) A simple package to add any XUL to browser windows (soon any XUL window).
+- [`pathfinder/xul/browser`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/xul/browser.js) A simple package to add any XUL to browser windows.
 - [awesomebar](https://github.com/voldsoftware/awesomebar-jplib)
 - [Toolbar Buttons](https://github.com/voldsoftware/toolbarbutton-jplib)
   Adds buttons (ie: `toolbarbutton`) to toolbars, instead of widgets.
