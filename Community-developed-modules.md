@@ -124,8 +124,9 @@ The [Add-on Pathfinder](https://github.com/erikvold/addon-pathfinder) is a colle
   Adds menu items to the main menus like 'File', 'Edit', 'Tools', etc.. 
 - [XUL Hotkeys](https://github.com/voldsoftware/xulkeys-jplib)
   Creates XUL `<key>` elements.
-- [UserStyles](https://github.com/voldsoftware/userstyles-jplib)
+- [`pathfinder/userstyles`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/userstyles.js)
   Add CSS to any page, including chrome URIs with user styles
+- [`pathfinder/redirect`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/redirect.js) allows one to setup network request redirects.
 
 ## Wanted ##
 
