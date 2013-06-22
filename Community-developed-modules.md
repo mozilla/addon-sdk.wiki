@@ -105,14 +105,14 @@ The [Add-on Pathfinder](https://github.com/erikvold/addon-pathfinder) is a colle
 - [Content Permissions](https://github.com/erikvold/content-permissions-jplib) Allows one to set permissions for content domains.
 - [addon-folder](https://github.com/erikvold/addon-folder-jplib) Provides a folder in the user's profile directory that can be used to read and write files or more folders.
 - [about](https://github.com/erikvold/about-jplib/blob/master/lib/about.js) API to create `about:what` URLs
-- [Download](https://github.com/erikvold/download-jplib) Easy API for downloading files to the HD.
-- [Addon Provider](https://github.com/erikvold/addonprovider-jplib)
+- [`pathfinder/download`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/download.js) Easy API for downloading files to the HD.
+- [`pathfinder/aom/provider`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/aom/provider.js)
   Extends the Extension Manager with a new addon type.
 - [Addon Warning](https://github.com/erikvold/addon-warning-jplib)
   Adds a warning tab that can be used to ask for a confirmation.
 - [Find Bar](https://github.com/erikvold/findbar-jplib)
   Allows one to add find bar suggestions.
-- [GCLI Commands](https://github.com/erikvold/gcli-jplib)
+- [`pathfinder/devtools/gcli`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/devtools/gcli.js)
   Makes it easy to add new gcli commands.
 - [XUL](https://github.com/erikvold/xul-jplib/) A simple package to add any XUL to browser windows (soon any XUL window).
 - [awesomebar](https://github.com/voldsoftware/awesomebar-jplib)
