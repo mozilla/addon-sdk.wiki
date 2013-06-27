@@ -35,12 +35,12 @@ Takes an object of properties, and returns a new `Bookmark` object.
 * `Number index`: The position of the bookmark within its parent. Defaults to the last position. *(Default: -1)* **MAY BE REMOVED**
 * `Set tags`: A `Set` of tags.
 
-```js
+```
 let { Bookmark } = require('bookmark');
 
 Bookmark({
 	title: 'Mozilla',
-	url: 'http://www.mozilla.org'
+	url: 'http://www.mozilla.org
 });
 ```
 
@@ -75,7 +75,7 @@ Pushes properties of `items` to their platform counterparts -- returns a promise
 
 Options object has one property, `resolve`, which is a function accepting `mine` and `theirs` arguments, which are the item attempting to save and the item currently saved on the platform. `resolve` is called if attempting to save a `BookmarkItem` that has been updated since the object was fetched from the platform to perform a manual diff.
 
-```js
+```
 
 let { Bookmark, save } = require('bookmarks');
 
@@ -93,7 +93,7 @@ save(bookmarks).on('data', function (bookmark) {
 
 Resolving
 
-```js
+```
 let { search, save } = require('bookmarks');
 
 search({ url: 'http://mozilla.org' }).on('data', updateBookmark);
@@ -125,7 +125,7 @@ function updateBookmark (bm) {
 
 Recursive Saving
 
-```js
+```
 let { Bookmark, Group, save } = require('bookmarks');
 
 var g = Group({ title: "Mine" });
@@ -141,32 +141,37 @@ save([b1, b2])
 
 Duck Typing (requires `type` property)
 
-```js
+```
 save({ url: 'http://foo', title: 'foo', type: 'bookmark' })
 
 ```
 
-##### search(…options)
+##### search(queries, options)
 
+* @param {Array|Object} queries
 * @param {Object} options
 * @return {Emitter}
 
 Queries can be performed on bookmark items by passing in one or more query options. Each query option can take several properties, which are AND'd together to make one complete query. For additional queries within the query, passing more query options in will OR the total results.
 
-Search options:
 
-** SHOULD THESE BE SINGULAR OR PLURAL? **
+* `String url`: A string indicating what URLs are acceptable results. Possible syntax:
+	* `mozilla.com` matches any URL with 'mozilla.com' as a host name
+	* `*.mozilla.com` matches any URL with 'mozilla.com' as a host, or any subdomain of mozilla.com
+	* `http://mozilla.com/` matches only the URL 'http://mozilla.com/'
+	* `http://mozilla.com/*` matches any URL that begins with 'http://mozilla.com/*'
+* `String query`: Search terms to search url, title, tags
+* `Array tags`: Bookmarks with corresponding tags. These are AND'd together.
+* `Group group`: Group instance that should be owners of the returned children bookmarks. If no `group` specified, all bookmarks are under the search space.
 
-** Multiple groups should not be allow within a single query. Other properties are AND'd together, and even properties within itself (multiple tags for example) are AND'd, and while it wouldn't make sense to AND groups, following this pattern makes more sense **
 
-* `String|Array tags`: Bookmarks with corresponding tags
-* `String|Array urls`: URLs that should match bookmarks
-* `Group group`: Group instances that should be owners of the returned children bookmarks
-* `String query`: Search terms to search url, title
+**NOTE: Searching bookmarks currently only returns bookmarks. To return `folders` and `separators` as well, a [simple query](https://developer.mozilla.org/en-US/docs/Retrieving_part_of_the_bookmarks_tree) must be performed -- that is, a search with only one query object with the only property passed being the `group` property.**
+
+**Need to investigate if this can be changed on the platform, or other workarounds -- currently a workaround is implemented in our Places API to allow non-root folders to be used as `setFolders` in the `nsINavHistoryService`, to result in the same interface for our bookmarks `search`**
 
 More properties may be added via the HistoryQuerying service, such as searching titles.
 
-```js
+```
 let { search } = require('bookmarks');
 
 // Assume we have group `g1`
@@ -209,7 +214,7 @@ Here are some platform methods converted to using this API
 
 ###### Getting Children
 
-```js
+```
 search({ query: 'my-folder' }).on('data', (g) => {
   search({ group: g }).on('end', function (children) {
     // children
@@ -221,7 +226,7 @@ search({ query: 'my-folder' }).on('data', (g) => {
 ###### Removing Children
 
 
-```js
+```
 search({ query: 'my-folder' }).on('data', (g) => {
   search({ group: g }).on('data', compose(save, remove));
 });
@@ -234,20 +239,20 @@ let remove = (item) => item.remove = true && item
 
 ###### Get Bookmarks by URL
 
-```js
+```
 search({ url: 'http://mozilla.org' })
 ```
 
 
 ###### Get Bookmarks by Tag
 
-```js
+```
 search({ tags: 'firefox' })
 ```
 
 ###### Is URL bookmarked
 
-```js
+```
 search({ url: 'http://mozilla.org' }).on('data', (x) => {
   console.log(!!x.length);
 });
@@ -297,36 +302,60 @@ These constants are `Group` instances of default groups/folders on the platform.
 
 #### Functions
 
-##### query(options)
+##### search(queries, options)
 
+* @param {Array|Object} queries
 * @param {Object} options
 * @return {Emitter}
 
+Takes an object, or array of objects, as query parameter objects, and optionally an `options` object. Like Bookmark's `search`, query parameters are AND'd together, and multiple queries are OR'd together.
+
+**TODO DESCRIBE PROMISE EMITTER**
 Returns a promise for an array of history items that match the query's `options`.
+
+###### Query Parameters
+
+*  `String url`: A string indicating what URLs are acceptable results. Possible syntax:
+	* `mozilla.com` matches any URL with 'mozilla.com' as a host name
+	* `*.mozilla.com` matches any URL with 'mozilla.com' as a host, or any subdomain of mozilla.com
+	* `http://mozilla.com/` matches only the URL 'http://mozilla.com/'
+	* `http://mozilla.com/*` matches any URL that begins with 'http://mozilla.com/*'
+*  `String query`: Search terms to match history results with `query` in its URL or title.
+* `Date|Number from`: Time relative from the [epoch](http://en.wikipedia.org/wiki/Unix_time) that history results should be limited to occuring after. Can accept a `Date` object, or milliseconds from the epoch. Default is from the epoch (all time).
+* `Date|Number to`: Time relative from the [epoch](http://en.wikipedia.org/wiki/Unix_time) that history results should be limited to occuring before. Can accept a `Date` object, or milliseconds from the epoch. Default is the current time.
 
 ###### Options
 
 * `String sort`: A string to specify the type of sort to use. Possible options: `'title'`, `'date'`, `'url'`, `'visitCount'`, `'keyword'`, `'dateAdded'`, `'lastModified'`. Default is unsorted.
-* `Boolean ascending`: Whether or not the sorted results should be ascending. Default is `false`, which returns the results in a descending order. Has no effect if `sort` is undefined.
+* `Boolean descending`: Whether or not the sorted results should be in descending order. Default is `false`, which returns the results in an ascending order. Has no effect if `sort` is undefined.
 * `Number count`: Upper limit of how many items are returned. Default is no limit.
-* `Date|Number from`: Time relative from the [epoch](http://en.wikipedia.org/wiki/Unix_time) that history results should be limited to occuring after. Can accept a `Date` object, or milliseconds from the epoch. Default is from the epoch (all time).
-* `Date|Number to`: Time relative from the [epoch](http://en.wikipedia.org/wiki/Unix_time) that history results should be limited to occuring before. Can accept a `Date` object, or milliseconds from the epoch. Default is the current time.
-*  `String query`: Search terms to match history results with `query` in its URL or title.
-*  `String domain`: Limit results that originated from a specific domain. Can limit to when `domain` is only the host, like `'mozilla.org'`, or specify that subdomains are allowed like `'*.mozilla.org'`.
 
+```javascript
+let { search } = require('sdk/places/history');
 
-```js
-let { query } = require('sdk/places/history');
+/*
+ * This query is all page visits from the year 2010
+ * with "google" in their URL or title, and also all
+ * page visits from the year 2011 with "mozilla" in their URL
+ * or title. The result is sorted by visit count, and the first
+ * 20 are returned
+ */
+let results = search({
+  from: new Date('1/1/2010'),
+  to: new Date('12/31/2010'),
+  query: 'google'
+}, {
+  from: new Date('1/1/2011'),
+  to: new Date('12/31/2011'),
+  query: 'mozilla'
+}, {
+  sort: 'visitCount',
+  count: 20
+});
 
-query({
-  sort: 'date',
-  count: 15,
-  from: new Date('1/1/2006'),
-  to: new Date('12/31/2006')
-}).on('end', function (items) {
-  // `items` contain the first 15 results
-  // from the year 2006 in order
-})
+results.then(data => {
+
+});
 
 ```
 
@@ -340,7 +369,7 @@ query({
 * Robust query interface for bookmarks via `.get({}, {}, …)` have properties like `tags`, `urls`, and other bookmark fields. Will use several services to get the aggregate results. ANDs properties in a single query object, and ORs the results of several query objects (need intersection/union operators on bookmarks).
 * Always return a new data object, do not respect identity -- for example querying a bookmark will give you a *snapshot* of its current state, and should be thought of as representation of state rather than the item itself
 
-```js
+```
 var bm = Bookmark({…});
 save(bm).then(function (bookmark) {
   // bm !== bookmark
@@ -348,7 +377,7 @@ save(bm).then(function (bookmark) {
 ```
 * Add a resolution function to save, in case of out-of-date bookmark, as to not make unwanted or accidental changes and let the developer specify how to resolve a conflict, either ignore the save (return theirs) or do a full overwrite (return mine) or just deal with a diff of one property that was saved
 
-```js
+```
 save({}, { resolve: function (mine, theirs) {
   // If you want to clobber changes, just return mine
   // if out of date -- or can only overwrite something like
