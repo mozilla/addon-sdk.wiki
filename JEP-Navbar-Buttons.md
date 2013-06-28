@@ -59,7 +59,9 @@ The API follows the standard convention we have in jetpack for the high level AP
     let detailedButton = Button({
       id: "detailed-button",
       label: "A detailed button",
-      // 16, 32, 48 are currently the only value supported
+      // any size is allowed, the button will choose the one that fit
+      // depends by the area where the button is (toolbar, panel) and
+      // the pixel's ratio of the device (e.g. HiDPI devices)
       icon: {
         "16": "./icon-16.png",
         "32": "./icon-32.png",
@@ -177,7 +179,7 @@ The `state` is also passed automatically to the event's handler, as first parame
         // here the state is applied to the active Tab,
         // it means the badge color and text would be
         // displayed only on this tab, when is active
-        this.stateFor(tabs.activeTab, newState);
+        this.state(tabs.activeTab, newState);
       }
     });
 
@@ -200,7 +202,7 @@ The `state` is also passed automatically to the event's handler, as first parame
         }
 
         // set the new icon only for the active window
-        this.stateFor(windows.activeWindow, newState);
+        this.state(windows.activeWindow, newState);
       }
     });
 ```
