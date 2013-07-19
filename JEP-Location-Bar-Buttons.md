@@ -91,3 +91,9 @@ The `tabs` collection of `LocationButton` / `PageButton` gives to the add-on dev
 ## Mockup
 
 <img src="http://people.mozilla.com/~shorlander/files/addons-in-toolbar-i01/images/addon-types.png">
+
+## Existing Work
+
+* ﻿http://digdug2k.wordpress.com/2013/07/18/the-new-pageactions-are-here/
+* https://github.com/mfinkle/skeleton-addon-fxandroid/blob/master/bootstrap.js
+* 
