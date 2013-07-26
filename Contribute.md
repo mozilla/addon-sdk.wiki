@@ -1,6 +1,6 @@
 ##  Overview
 
-- Changes should follow the [design guidelines][] for Jetpack
+- Changes should follow the [design guidelines] for Jetpack
 - All changes must be accompanied by tests
 - In order to land, changes must have review from a core Jetpack developer
 - Changes should have additional API review when needed
@@ -25,24 +25,25 @@ If you have code that you'd like to contribute the Jetpack project, follow these
 
 All changes must be reviewed by someone on the Jetpack review crew:
 
-- [@ochameau][]
-- [@mossop][]
-- [@gozala][]
-- [@wbamberg][]
-- [@ZER0][]
-- [@erikvold][]
+- [@ochameau]
+- [@mossop]
+- [@gozala]
+- [@wbamberg]
+- [@ZER0]
+- [@erikvold]
+* [@jsantell]
 
 ### Reviewer Emeritus
 
-- [@warner][]
-- [@autonome][] a.k.a. **dietrich** on IRC & Bugzilla
-- [@0c0w3][]
-- [@mhammond][]
-- [@mykmelez][]
-- [@toolness][]
+- [@warner]
+- [@autonome] a.k.a. **dietrich** on IRC & Bugzilla
+- [@0c0w3]
+- [@mhammond]
+- [@mykmelez]
+- [@toolness]
 
-For review of Mozilla platform usage and best practices, ask [@autonome][],
-[@0c0w3][], or [@mossop][] to find the domain expert.
+For review of Mozilla platform usage and best practices, ask [@autonome],
+[@0c0w3], or [@mossop] to find the domain expert.
 
 For API and developer ergonomics review, ask [@gozala]. 
 
@@ -66,4 +67,4 @@ For API and developer ergonomics review, ask [@gozala].
 [@toolness]:https://github.com/toolness/
 [@ZER0]:https://github.com/ZER0/
 [@erikvold]:https://github.com/erikvold/
-
+[@jsantell]:https://github.com/jsantell
