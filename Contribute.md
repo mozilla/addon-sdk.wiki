@@ -21,6 +21,10 @@ If you have code that you'd like to contribute the Jetpack project, follow these
 6. Ask for code review to one of the Jetpack reviewers listed below. This
    step is optional, but could speed things up.
 
+## Good First Bugs
+
+There is a list of [good first bugs here](https://bugzilla.mozilla.org/buglist.cgi?list_id=7345714&columnlist=bug_severity%2Cpriority%2Cassigned_to%2Cbug_status%2Ctarget_milestone%2Cresolution%2Cshort_desc%2Cchangeddate&query_based_on=jetpack-good-1st-bugs&status_whiteboard_type=allwordssubstr&query_format=advanced&status_whiteboard=[good%20first%20bug]&bug_status=UNCONFIRMED&bug_status=NEW&bug_status=ASSIGNED&bug_status=REOPENED&bug_status=VERIFIED&product=Add-on%20SDK&known_name=jetpack-good-1st-bugs).
+
 ## Reviewers
 
 All changes must be reviewed by someone on the Jetpack review crew:
