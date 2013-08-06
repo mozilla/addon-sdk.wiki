@@ -17,10 +17,10 @@ On the GUI side, this phase can reuse the code heavily from the existing browser
 debugger implementation, the only main change being the use of a different actor
 on the server side, as specified above. The debugger will work naturally as a separate process.
 
-Additionaly, the add-on debugger should provide support for debugging content
+Additionally, the add-on debugger should provide support for debugging content
 scripts loaded in browser tabs. They can be displayed in the same debugger window.
 
-The next step is to enable debugging addons as they are loaded, i.e. being able
+The next step is to enable debugging add-ons as they are loaded, i.e. being able
 to set breakpoints on entry points of the add-on code. This can be achieved via implementing [bug #882341](https://bugzilla.mozilla.org/show_bug.cgi?id=882341) and then adding a way to explicitly reload add-ons.
 
 Another convenient functionality is to be able to blackbox add-on SDK sources and frames
