@@ -17,22 +17,41 @@ The design would closely match that for Context Menuitems, but leave out all of 
 ##### Menuitem
 
 * options
-  * [id]: a unique identifier, this can be optional
-
+  * `String` label: the text displayed in the menuitem.
+  * `Array` `Integer` or `String` parent: describes the parent for the menuitem.  If a array is used then the first valid parent in the array will be used.
+  * `Boolean` [enabled]: this should be `false` if you want the menuitem to be displayed and unclickable.
+  * `Boolean` [visible]: this should be `false` if you want the menuitem to be hidden, default is `true`.
+  * `String` [type]: possible value is `checkable`.
+  * `Boolean` [checked]: this should be `true` if you want a check mark displayed beside the menuitem (type must be `checkable`).
 
 ###### Properties
 
-
-###### Methods
+  * `String` label: the text displayed in the menuitem.
+  * `Boolean` enabled: the enabled state of the menuitem.
+  * `Boolean` visible: the visible state of the menuitem.
+  * `String` type: the type of the menuitem.
+  * `Boolean` checked: the checked state menuitem.
 
 ###### Events
 
-* check/uncheck
 * click
 
 ### Examples
 
+```javascript
+var { Menuitem } = require('sdk/ui');
 
+var menuitem = Menuitem({
+  label: "Not Checked",
+  parent: [ Menuitem.FILE_MENU, Menuitem.APP_MENU ],
+  type: "checkable",
+  checked: false,
+  onClick: function() {
+    menuitem.checked = !menuitem.checked;
+    menuitem.label = (menuitem.checked  ? "" : "Not ") + "Checked";
+  }
+})
+```
 
 ## Prior Art
 
