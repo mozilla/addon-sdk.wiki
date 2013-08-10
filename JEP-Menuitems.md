@@ -18,7 +18,7 @@ The design would closely match that for Context Menuitems, but leave out all of 
 
 * options
   * `String` label: the text displayed in the menuitem.
-  * `Array` `Integer` or `String` parent: describes the parent for the menuitem.  If a array is used then the first valid parent in the array will be used.
+  * `Array` `Integer` or `String` attachTo: describes the parent for the menuitem.  If a array is used then the first valid parent in the array will be used.
   * `Boolean` [enabled]: this should be `false` if you want the menuitem to be displayed and unclickable.
   * `Boolean` [visible]: this should be `false` if you want the menuitem to be hidden, default is `true`.
   * `String` [type]: possible value is `checkbox`.
@@ -35,6 +35,7 @@ The design would closely match that for Context Menuitems, but leave out all of 
 
 ##### Methods
 
+ * attachTo: attaches the menuitem to a menu, or perhaps one day a button too.
  * destroy: destroys the menuitem
 
 ###### Events
@@ -48,7 +49,7 @@ var { Menuitem } = require('sdk/ui');
 
 var menuitem = Menuitem({
   label: "Not Checked",
-  parent: [ Menuitem.FILE_MENU, Menuitem.APP_MENU ],
+  attachTo: [ Menuitem.FILE_MENU, Menuitem.APP_MENU ],
   type: "checkbox",
   checked: false,
   onClick: function() {
