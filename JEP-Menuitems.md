@@ -35,14 +35,16 @@ The design would closely match that for Context Menuitems, but leave out all of 
 
 ##### Methods
 
- * attachTo: attaches the menuitem to a menu, or perhaps one day a button too.
  * destroy: destroys the menuitem
 
 ###### Events
 
 * click
+* change*
 
 ### Examples
+
+#### Using `Menuitem` constants for `attachTo`
 
 ```javascript
 var { Menuitem } = require('sdk/ui');
@@ -50,6 +52,23 @@ var { Menuitem } = require('sdk/ui');
 var menuitem = Menuitem({
   label: "Not Checked",
   attachTo: [ Menuitem.FILE_MENU, Menuitem.APP_MENU ],
+  type: "checkbox",
+  checked: false,
+  onClick: function() {
+    menuitem.checked = !menuitem.checked;
+    menuitem.label = (menuitem.checked  ? "" : "Not ") + "Checked";
+  }
+})
+```
+
+#### Using Strings in `attachTo`
+
+```javascript
+var { Menuitem } = require('sdk/ui');
+
+var menuitem = Menuitem({
+  label: "Not Checked",
+  attachTo: [ 'file', 'application' ],
   type: "checkbox",
   checked: false,
   onClick: function() {
