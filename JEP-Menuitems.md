@@ -27,7 +27,7 @@ The design would closely match that for Context Menuitems, but leave out all of 
 ###### Properties
 
   * `String` id  (only getter): the id for the menuitem.
-  * `String` label (getter and setter): the text displayed in the menuitem.
+  * `String` label (only getter): the text displayed in the menuitem.
   * `Boolean` enabled (getter and setter):: the enabled state of the menuitem.
   * `Boolean` visible (getter and setter):: the visible state of the menuitem.
   * `String` type (only getter?): the type of the menuitem.
