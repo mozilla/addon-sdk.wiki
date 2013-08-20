@@ -112,7 +112,7 @@ provide specific places context constants in which buttons may be placed.
 Users of the API can declare desired context at the instantiation:
 
 ```js
-    let { ActionButton, ToggleButton, Navbar } = require(".
+    let { ActionButton, ToggleButton, Navbar } = require("sdk/ui");
     let actionButton = ActionButton({
       id: "my-button",
       label: "My Button",
