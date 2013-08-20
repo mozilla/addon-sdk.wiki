@@ -240,7 +240,7 @@ The `state` is also passed automatically to the event's handler, as first parame
 
 ## Discussions
 
-- https://etherpad.mozilla.org/navbar-buttons
+- https://bugzilla.mozilla.org/show_bug.cgi?id=907374
 
 ## Mockups
 ### Buttons
