@@ -47,8 +47,6 @@ var { Menuitem } = require('sdk/ui');
 var menuitem = Menuitem({
   label: "Not Checked",
   menu: [ Menuitem.FILE_MENU, Menuitem.APP_MENU ],
-  type: "checkbox",
-  checked: false,
   onClick: function() {
     // do something..
   }
