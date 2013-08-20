@@ -2,24 +2,24 @@ This Button component is the foundation of mostly all the new UI components we'r
 
 ## Requirements
 
-* two button modes: _'Toggle'_ and _'Action'_
-* toggle mode has two visual states, on & off
-* when the button is in 'toggle' mode, the API allows developers to react to this change.
-* when the API is in 'action' mode, the API allows developers to assign a callback to handle the event created when a user clicks on the button.
-* following UI specs, the size of a button can be only 16x16 (default), 32x16 or 64x16.
-* button has an icon and a label. However, in default Firefox settings label for button are hidden.
-* button can be disabled
-* button can have a badge to display text (around 3, 4 characters, tipically numbers), or a small icons from a preset (e.g. "warning" type, etc) see [badge mockup](JEP-Navbar-Buttons#badge).
+* Two button types: _'Toggle'_ and _'Action'_
+* Toggle buttons have two visual states, on & off
+* Toggle button allows developers to react to on / off state changes.
+* Action button allows developers to react on user clicks.
+* Following UI specs, the size of a button can be only 16x16 (default), 32x16 or 64x16.
+* Button has an icon and a label. However, in default Firefox settings label for buttons are hidden.
+* Button can be disabled
+* Button can have a badge to display text (around 3, 4 characters, typically numbers), or a small icons from a preset (e.g. "warning" type, etc) see [badge mockup](JEP-Navbar-Buttons#badge).
 
 ## API
 
-The API follows the standard convention we have in jetpack for the high level APIs.
+The API follows the standard convention we have in SDK for the high level APIs.
 
 ```js
-    const { Button } = require("sdk/ui");
+    const { ActionButton, ToggleButton } = require("sdk/ui");
 
     // Minimal "action" button
-    let actionButton = Button({
+    let actionButton = ActionButton({
       id: "my-button",
       label: "My Button",
       // Only local resource.
@@ -27,13 +27,12 @@ The API follows the standard convention we have in jetpack for the high level AP
       icon: "./action.png"
     });
 
+
     // Minimal "toggle" button
-    let toggleButton = Button({
+    let toggleButton = ToggleButton({
       id: "another-button",
       label: "Another Button",
-      icon: "./toggle.png",
-      // `type` takes "button" (default) or "checkbox"
-      type: "checkbox" // it's consistent with web and XUL
+      icon: "./toggle.png"
     });
 
     actionButton.on("click", function() {
@@ -46,8 +45,8 @@ The API follows the standard convention we have in jetpack for the high level AP
     }
 
     toggleButton.on("click", function() {
-      // this is fired before "change" event when the state
-      // is not changed yet
+      // this is fired before state is change
+      // Associated "change" event will happen afterwards
     });
 
     actionButton.on("change", function() {
@@ -74,8 +73,6 @@ The API follows the standard convention we have in jetpack for the high level AP
       id: "drink-button",
       label: "Drink Beer",
       icon: "./beer.png",
-      // default value, could be omitted
-      type: "button",
       // `disabled` can be set in the options too
       disabled: true,
       // `size` can takes:
@@ -104,9 +101,38 @@ The API follows the standard convention we have in jetpack for the high level AP
     drinkButton.click();
 
     // Once `size` is set, it can't be change, it's read-only. Therefore this code
-    // will throw an exception
+    // will throw an exception in strict mode or will have no effect in non strict mode.
     drinkButton.size = "small";
 ```
+
+### Button contexts & locations
+
+Buttons created via this API will be placed in the browser UI. SDK will
+provide specific places context constants in which buttons may be placed.
+Users of the API can declare desired context at the instantiation:
+
+```js
+    let { ActionButton, ToggleButton, Navbar } = require(".
+    let actionButton = ActionButton({
+      id: "my-button",
+      label: "My Button",
+      // Only local resource.
+      // Without scheme takes the file from `data` folder
+      icon: "./action.png",
+      context: Navbar
+    });
+
+    let toggleButton = ToggleButton({
+      id: "another-button",
+      label: "Another Button",
+      icon: "./toggle.png",
+      context: Navbar
+    });
+```
+
+Note that above case use of `context` attribute is redundant  as a default context
+is `Navbar`. However there will be more contexts that may affect look and feel and
+placement of these buttons, see [Location Bar Buttons][] for more details.
 
 ### One Button, multiple states
 
@@ -128,15 +154,17 @@ When a `Button` is created, is automatically added to all existing windows, and 
 ```
 Will update all the badge's text and color of this button across all the windows. Plus, the new window will inherit that; so if a window is opened after the button was clicked three times, the badge on this new window will have `3` as text.
 
-Sometimes this is useful, especially for button that represent a functionality across the whole browser. Other times it's preferable having a more fine granularity, and be able to set – and get – the property for a specific window, or tab.
+Sometimes this is useful, especially when button triggers functionality associated with an whole browser.
+Other times it maybe preferable to have a more granular control, to set and get properties for a specific
+window, or tab.
 
 Therefore we have a set of "states", or more properly a "states chain":
 
-- General State
+- Common State
   - Window State
       - Tab State
 
-The _General State_ are the properties set in the options given to the constructor, or set directly to the button's instance, like the examples above. The _Window State_ and the _Tab State_ are set by the developer, in order to have some properties (e.g. text, badge, icon) only for a specific window, or tab. Because it's a chain, the _Tab State_ takes the precedence over _Window State_, and _Window State_ take the precedence over _General State_. See the example above:
+The _Common State_ are the properties set in the options given to a constructor, or set directly on the button instance, like in examples above. The _Window State_ and the _Tab State_ are set by the developer, in order to have some properties (e.g. text, badge, icon) only for a specific window, or tab. Because it's a chain, the _Tab State_ takes the precedence over _Window State_, and _Window State_ take the precedence over _Common State_. See the example above:
 
 ```js
 const tabs = require("sdk/tabs");
@@ -155,7 +183,7 @@ tabs.on("active", function(tab) {
 The `state` is also passed automatically to the event's handler, as first parameter:
 
 ```js
-    let drinkButton = Button({
+    let drinkButton = ActionButton({
       id: "drink-button",
       label: "Drink Beer",
       icon: "./beer.png",
@@ -183,11 +211,10 @@ The `state` is also passed automatically to the event's handler, as first parame
       }
     });
 
-    let drinkButton = Button({
+    let drinkButton = ToggleButton({
       id: "drink-button",
       label: "Drink Beer",
       icon: "./beer.png",
-      type: "checkbox",
       onChange: function(state) {
         if (state.checked) {
           let newState = {
@@ -209,7 +236,7 @@ The `state` is also passed automatically to the event's handler, as first parame
 
 ## Notes
 
-- The `badge` API here described are "nice to have" for the first iteration.
+- The `badge` API here described are "nice to have" and may not be present in first cut.
 
 ## Discussions
 
@@ -221,3 +248,5 @@ The `state` is also passed automatically to the event's handler, as first parame
 
 ### Badge
 ![Badge Mockup](http://people.mozilla.com/~mferretti/files/addons-in-toolbar/badge-mockup.png)
+
+[Location Bar Buttons]:https://github.com/mozilla/addon-sdk/wiki/JEP-Location-Bar-Buttons-2
