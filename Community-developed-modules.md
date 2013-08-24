@@ -92,42 +92,6 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
 - [Alien FX LED lights manipulation](https://github.com/ochameau/jetalienfx) by [@ochameau]
   Alien FX library for LED lights manipulation on Alienware laptops.
 - [OrderedMap](http://fidesfit-client.git.sourceforge.net/git/gitweb.cgi?p=fidesfit-client/orseis-common;a=blob_plain;f=ordered_map.js;hb=HEAD) by [@madarche], a structure to hold ordered key/value mappings (like Python dict, Ruby Hash or Java HashMap) with a "max_items" option to delete oldest key/value mappings when maximum count is reached.
-- [Fennec Utils](https://github.com/erikvold/fennec-utils-jplib), quickly hacked together modules for Fennec, like context menu items.
-
-## Add-on Pathfinder
-
-The [Add-on Pathfinder](https://github.com/erikvold/addon-pathfinder) is a collection of modules made by [@erikvold] which include:
-
-- [`pathfinder/zip/utils`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/zip/utils.js) a collection of zip file utility functions.
-- [`pathfinder/panic`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/panic.js) a module that can cause a panic!
-- [`pathfinder/content/policy`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/content/policy.js)
-  Allows one to reject network requests.
-- [`pathfinder/content/permissions`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/content/permissions.js) Allows one to set permissions for content domains.
-- [`pathfinder/addon/folder`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/addon/folder.js) Provides a folder in the user's profile directory that can be used to read and write files or more folders.
-- [`pathfinder/scheme/about`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/scheme/about.js) API to create `about:what` URLs
-- [`pathfinder/download`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/download.js) Easy API for downloading files to the HD.
-- [`pathfinder/aom/provider`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/aom/provider.js)
-  Extends the Extension Manager with a new addon type.
-- [`pathdiner/ui/warning`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/ui/warning.js)
-  Adds a warning tab that can be used to ask for a confirmation.
-- [`pathfinder/ui/finderbar/suggestion`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/ui/findbar/suggestion.js)
-  Allows one to add find bar suggestions.
-- [`pathfinder/devtools/gcli`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/devtools/gcli.js)
-  Makes it easy to add new gcli commands.
-- [`pathfinder/xul/browser`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/xul/browser.js) A simple package to add any XUL to browser windows.
-- [`pathfinder/ui/awesomebar`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/ui/awesomebar.js) add suggestions to the awesomebar
-- [`pathfinder/ui/toolbarbutton`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/ui/toolbarbutton.js)
-  Adds buttons (ie: `toolbarbutton`) to toolbars, instead of widgets.
-- [`pathfinder/ui/menuitems`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/ui/menuitems.js)
-  Adds menu items to the main menus like 'File', 'Edit', 'Tools', etc.. 
-- [`pathfinder/xul/key`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/xul/key.js)
-  Creates XUL `<key>` elements.
-- [`pathfinder/userstyles`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/userstyles.js)
-  Add CSS to any page, including chrome URIs with user styles
-- [`pathfinder/userscript`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/userscript.js)
-  Runs user scripts (used by Scriptish and Greasemonkey).
-- [`pathfinder/redirect`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/redirect.js) allows one to setup network request redirects.
-- [`pathfinder/connections`](https://github.com/erikvold/addon-pathfinder/blob/master/lib/connections.js) allows one to add request headers to network requests
 
 ## Wanted ##
 
@@ -146,7 +110,6 @@ The [Add-on Pathfinder](https://github.com/erikvold/addon-pathfinder) is a colle
 [@Mcepl]:https://gitorious.org/~mcepl "Matěj Cepl"
 [@autonome]:https://github.com/autonome/ "Dietrich Ayala"
 [@Mitcho]:https://github.com/mitcho
-[@erikvold]:https://github.com/erikvold "Erik Vold"
 [@ttaubert]:https://github.com/ttaubert/ "Tim Taubert"
 [@toolness]:https://github.com/toolness "Atul Varma"
 [@gozala]:https://github.com/Gozala "Irakli Gozalishvili"
