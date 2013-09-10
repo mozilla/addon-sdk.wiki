@@ -33,7 +33,6 @@ Note: Currently Firefox Sidebars are reloaded when shown, and closed when they a
 
 * options
   * [id]: a unique identifier, this can be optional
-  * icon: a icon descriptor
   * url: a remote or local url of content for the sidebar
   * title: a title used for the sidebar and the menuitem
   * [position]?: `top`, `bottom`, `left`, `right`
@@ -45,7 +44,6 @@ Note: Currently Firefox Sidebars are reloaded when shown, and closed when they a
 * id: the sidebar id (this won't contain the id prefix that will be used)
 * title: the title displayed for the sidebar
 * url: the url for the sidebar
-* image: an image for the associated toolbar button.
 
 ###### Methods
 
