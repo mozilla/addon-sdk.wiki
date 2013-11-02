@@ -42,6 +42,21 @@ const browsers = Cc["@mozilla.org/appshell/window-mediator;1"]
                   .getEnumerator("navigator:browser");
 ```
 
+Avoid use of error prone `undefined` (which can be redefined) and prefer
+`void(0)` instead.
+
+```js
+// Good
+if (x === void(0)) {
+  // ...
+}
+
+// Bad
+if (x === undefined) {
+  // ...
+}
+```
+
 # Declarations
 
 ## Variables
