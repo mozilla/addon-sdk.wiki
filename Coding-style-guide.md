@@ -218,14 +218,6 @@ function getInnerId(window) {
           getInterface(Ci.nsIDOMWindowUtils).
           currentInnerWindowID;
 };
-
-// No No No!!
-const getInnerId = window =>
-  window.
-  QueryInterface(Ci.nsIInterfaceRequestor).
-  getInterface(Ci.nsIDOMWindowUtils).
-  currentInnerWindowID;
-
 ```
 
 Identify arguments that function ignores via `_` name:
