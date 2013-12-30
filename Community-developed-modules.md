@@ -123,3 +123,4 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
 [@madarche]:https://developer.mozilla.org/User:madarche "Marc-Aurèle Darche"
 [@canuckistani]:https://github.com/canuckistani "Jeff Griffiths"
 [@Rob--W]:https://github.com/Rob--W "Rob Wu"
+[@fczbkk]:https://github.com/fczbkk "Riki Fridrich"
