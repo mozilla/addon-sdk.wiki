@@ -72,6 +72,7 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
 ## Storage/persistence ##
 
 - [sqlite-jetpack](https://github.com/julianceballos/sqlite-jetpack) by [@julianceballos]
+- [cookie-manager](https://github.com/fczbkk/cookie-manager) by [@fczbkk]
 
 ## Dev tools ##
 
