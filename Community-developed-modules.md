@@ -100,8 +100,6 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
   Polls a directory, notifies listeners of events like file added, deleted, changed, etc.
 - **Cookie Manager**
   Provides access to `nsICookieManager` and `nsICookieManager2`
-- **Notifications**
-  Provides the ability to make notifications, [see here](https://developer.mozilla.org/en-US/docs/DOM/Displaying_notifications), [and here for more information](https://developer.mozilla.org/en-US/docs/XPCOM_Interface_Reference/nsIAlertsService).
 - **Menu**
   [menu docs](https://developer.mozilla.org/en-US/docs/HTML/Element/menu)
 - **Dominant Color**
