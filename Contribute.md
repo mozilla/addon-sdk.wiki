@@ -29,7 +29,6 @@ There is a list of [good first bugs here](https://bugzilla.mozilla.org/buglist.c
 
 All changes must be reviewed by someone on the Jetpack review crew:
 
-- [@ochameau]
 - [@mossop]
 - [@gozala]
 - [@wbamberg]
@@ -39,6 +38,7 @@ All changes must be reviewed by someone on the Jetpack review crew:
 
 ### Reviewer Emeritus
 
+- [@ochameau]
 - [@warner]
 - [@autonome] a.k.a. **dietrich** on IRC & Bugzilla
 - [@0c0w3]
