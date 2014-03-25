@@ -1,11 +1,13 @@
 This page lists some community-developed libraries / modules not included in the SDK. Feel free to link yours to share with the community!
 
 ## Browser UI ##
-- [Notification Box](https://github.com/lduros/notificationbox) by @lduros
+- [dialog](https://github.com/ZER0/dialog) by [@ZER0]
+Open a window dialog with features and content scripts
+- [Notification Box](https://github.com/lduros/notificationbox) by [@lduros]
 Add notification warnings to the browser.
-- [Popup Notification](https://github.com/ZER0/doorhanger) by @ZER0
+- [Popup Notification](https://github.com/ZER0/doorhanger) by [@ZER0]
 Add notification popup to the browser.
-- [Addon Tab](https://github.com/lduros/addon-tab) by @lduros
+- [Addon Tab](https://github.com/lduros/addon-tab) by [@lduros]
 Open a tab with any local page, hide the navigation bar and style the tab itself (color, font, ...)
 - [set new-tab page content](https://github.com/autonome/Jetpack-Modules/blob/master/newtab.js) by [@autonome]
 - [module for interacting with Panorama](https://bugzilla.mozilla.org/show_bug.cgi?id=615590) by [@Mitcho]
@@ -124,3 +126,5 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
 [@Rob--W]:https://github.com/Rob--W "Rob Wu"
 [@fczbkk]:https://github.com/fczbkk "Riki Fridrich"
 [@fredw]:https://github.com/fred-wang/ "Frédéric Wang"
+[@lduros]:https://github.com/lduros/ "Loic Duros"
+[@ZER0]: https://github.com/ZER0 "Matteo Ferretti"
