@@ -34,7 +34,8 @@ All changes must be reviewed by someone on the Jetpack review crew:
 - [@wbamberg]
 - [@ZER0]
 - [@erikvold]
-* [@jsantell]
+- [@jsantell]
+- [@zombie]
 
 ### Reviewer Emeritus
 
@@ -72,3 +73,4 @@ For API and developer ergonomics review, ask [@gozala].
 [@ZER0]:https://github.com/ZER0/
 [@erikvold]:https://github.com/erikvold/
 [@jsantell]:https://github.com/jsantell
+[@zombie]:https://github.com/zombie
