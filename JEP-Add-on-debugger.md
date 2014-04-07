@@ -42,7 +42,7 @@ This JEP is not dependent on any other JEPs.
 API
 =========
 
-The add-on debugger does not expose any additional APIs, apart of the extensions to the
+The add-on debugger does not expose any additional APIs, apart from the extensions to the
 RDP.
 
 Discussion
