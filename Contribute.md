@@ -1,6 +1,6 @@
 ##  Overview
 
-- Changes should follow the [design guidelines] for Jetpack
+- Changes should follow the [design guidelines], as well as [coding style guide] for Jetpack
 - All changes must be accompanied by tests
 - In order to land, changes must have review from a core Jetpack developer
 - Changes should have additional API review when needed
@@ -16,10 +16,10 @@ If you have code that you'd like to contribute the Jetpack project, follow these
 2. If no bug exists, [submit one][submit bug]
 3. Make your changes, per the Overview
 4. Write a test ([intro][test intro], [API][test API])
-5. Submit pull request with a changes or attach patch to the bug. In case of
-   pull request please use title in a form of `Bug XXX - description`.
-6. Ask for code review to one of the Jetpack reviewers listed below. This
-   step is optional, but could speed things up.
+5. Submit pull request with changes and a title in a form of `Bug XXX - description`
+6. Copy the pull request link from GitHub and paste it in as an attachment to the bug
+7. Flag the attachment for code review from one of the Jetpack reviewers listed below.
+   This step is optional, but could speed things up.
 
 ## Good First Bugs
 
@@ -59,6 +59,7 @@ For API and developer ergonomics review, ask [@gozala].
 [submit bug]:https://bugzilla.mozilla.org/enter_bug.cgi?product=Add-on%20SDK&component=general
 [test intro]:https://jetpack.mozillalabs.com/sdk/latest/docs/#guide/implementing-reusable-module
 [test API]:https://jetpack.mozillalabs.com/sdk/latest/docs/#module/api-utils/unit-test
+[coding style guide]:https://github.com/mozilla/addon-sdk/wiki/Coding-style-guide
 
 [@ochameau]:https://github.com/ochameau/
 [@warner]:https://github.com/warner/
