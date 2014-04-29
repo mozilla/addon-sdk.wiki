@@ -26,7 +26,8 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
   Like page-mod, but for chrome documents. Allows modifying browser UI with a chrome script.
 - [NativeWindow](https://gist.github.com/4093972) by [@canuckistani] a small module that allows you to add Menus, etc on Firefox for Android via the [NativeWindow](https://developer.mozilla.org/en-US/docs/DOM/window.NativeWindow) API.
 - [Bottom Panel](https://github.com/yelloroadie/bottom_panel)  by @yelloroadie.
-  Add a content panel below the main window. Useful if you want content to show constantly while the user is browsing, or if your content is too large for the SDK Panel module. 
+  Add a content panel below the main window. Useful if you want content to show constantly while the user is browsing, or if your content is too large for the SDK Panel module.
+- [Panelview](https://github.com/freaktechnik/jetpack-panelview) by [@freaktechnik]. Allows SDK-like creation of panelviews, which were introduced with Australis and are used by all the default buttons of Firefox.
 
 ## Web APIs ##
 
@@ -128,3 +129,4 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
 [@fredw]:https://github.com/fred-wang/ "Frédéric Wang"
 [@lduros]:https://github.com/lduros/ "Loic Duros"
 [@ZER0]: https://github.com/ZER0 "Matteo Ferretti"
+[@freaktechnik]:https://github.com/freaktechnik/ "Martin Giger"
