@@ -5,8 +5,8 @@ This page lists some community-developed libraries / modules not included in the
 Open a window dialog with features and content scripts
 - [Notification Box](https://github.com/lduros/notificationbox) by [@lduros]
 Add notification warnings to the browser.
-- [Popup Notification](https://github.com/ZER0/doorhanger) by [@ZER0]
-Add notification popup to the browser.
+- [Doorhanger / Popup Notification](https://github.com/ZER0/doorhanger) by [@ZER0]
+Add a doorhanger / notification in both Firefox Mobile and Desktop.
 - [Addon Tab](https://github.com/lduros/addon-tab) by [@lduros]
 Open a tab with any local page, hide the navigation bar and style the tab itself (color, font, ...)
 - [set new-tab page content](https://github.com/autonome/Jetpack-Modules/blob/master/newtab.js) by [@autonome]
