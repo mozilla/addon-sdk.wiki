@@ -57,7 +57,7 @@ For API and developer ergonomics review, ask [@gozala].
 [Jetpack mailing list]:http://groups.google.com/group/mozilla-labs-jetpack
 [open bugs]:https://bugzilla.mozilla.org/buglist.cgi?quicksearch=product%3ASDK
 [submit bug]:https://bugzilla.mozilla.org/enter_bug.cgi?product=Add-on%20SDK&component=general
-[test intro]:https://jetpack.mozillalabs.com/sdk/latest/docs/#guide/implementing-reusable-module
+[test intro]:https://developer.mozilla.org/en-US/Add-ons/SDK/Tutorials/Unit_testing
 [test API]:https://jetpack.mozillalabs.com/sdk/latest/docs/#module/api-utils/unit-test
 [coding style guide]:https://github.com/mozilla/addon-sdk/wiki/Coding-style-guide
 
