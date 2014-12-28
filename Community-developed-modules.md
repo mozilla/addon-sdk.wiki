@@ -1,4 +1,6 @@
-This page lists some community-developed libraries / modules not included in the SDK. Feel free to link yours to share with the community!
+This page lists some the older community-developed libraries.
+
+For a new list check for [the "jetpack" tag on npmjs.org](https://www.npmjs.com/search?q=jetpack).
 
 ## Browser UI ##
 - [dialog](https://github.com/ZER0/dialog) by [@ZER0]
