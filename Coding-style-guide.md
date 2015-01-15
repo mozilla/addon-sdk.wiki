@@ -760,7 +760,7 @@ const result = someArray.map(fn);  // better
 
 * [Mozilla coding style guidelines][]
 
-[JSDoc]:http://code.google.com/p/jsdoc-toolkit/wiki/TagReference
+[JSDoc]: http://code.google.com/p/jsdoc-toolkit/wiki/TagReference
 [Mozilla coding style guidelines]:https://developer.mozilla.org/En/Developer_Guide/Coding_Style
 [JS 1.7]:https://developer.mozilla.org/en/New_in_JavaScript_1.7
 [JS 1.8]:https://developer.mozilla.org/en/New_in_JavaScript_1.8
