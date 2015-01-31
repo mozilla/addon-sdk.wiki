@@ -549,7 +549,6 @@ then `while`, plain `for` loops is a last resort! If you have
 internal doubts read [Learnable Programming] essay.
 
 ```js
-
 // best
 xs.reduce((sum, x) => sum + x)
 
@@ -566,11 +565,11 @@ while (index < count)
   sum = sum + xs[index];
 
 // bad
-
 const count = xs.length;
 let sum = 0;
 for (let i = 0; i < count; i++)
   sum = sum + xs[i];
+```
 
 # Try - Catch
 
