@@ -34,7 +34,9 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
 ## Web APIs ##
 
 - [Add APIs to web content](https://github.com/mozilla/f1/blob/develop/extensions/firefox-share/src/modules/injector.js)
-  (ie: extending the navigator object), from Mozilla F1 
+  (ie: extending the navigator object), from Mozilla F1
+
+- [Google OAuth2 API](https://www.npmjs.com/package/addon-google-oauth2) 
 
 ## Browser Internals ##
 
