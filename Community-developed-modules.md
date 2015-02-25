@@ -30,6 +30,7 @@ Open a tab with any local page, hide the navigation bar and style the tab itself
 - [Bottom Panel](https://github.com/yelloroadie/bottom_panel)  by @yelloroadie.
   Add a content panel below the main window. Useful if you want content to show constantly while the user is browsing, or if your content is too large for the SDK Panel module.
 - [Panelview](https://github.com/freaktechnik/jetpack-panelview) by [@freaktechnik]. Allows SDK-like creation of panelviews, which were introduced with Australis and are used by all the default buttons of Firefox.
+- [Home Panel](https://github.com/freaktechnik/jetpack-homepanel) by [@freaktechnik]. Create panels in the about:home of Firefox for Android.
 
 ## Web APIs ##
 
