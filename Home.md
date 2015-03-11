@@ -5,7 +5,7 @@ Welcome to the Jetpack Project! Jetpack's mission is to make it easy to create a
 - Talk to us on the Jetpack [mailing list][] or the [#jetpack][irc channel] channel
   on [Mozilla's IRC network][]
 - Browse the list of [open bugs][] or [raise one yourself][submit bug]
-- Learn how to [contribute](wiki/contribute) and [document][] your code 
+- Learn how to [contribute](https://github.com/mozilla/addon-sdk/blob/master/CONTRIBUTING.md) and [document][] your code 
 
 ## Developing Add-ons with the SDK ##
 
