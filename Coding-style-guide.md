@@ -700,7 +700,7 @@ an exported property. This is both faster and future proof, since
 in upcoming standard JS modules `export` will be a statement and
 exports will have to be referenced via local name:
 
-```
+```js
 // Good 
 const doThis = () => {
   // ...
@@ -719,7 +719,7 @@ const doThis = () => {
 Same rules apply to non function exports as well:
 
 
-```
+```js
 // Good
 var foo = {
   // ...
