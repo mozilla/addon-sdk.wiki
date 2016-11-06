@@ -107,7 +107,7 @@ while (index < count) {
 
 // Acceptable if file only uses var
 var count = observers.length;
-// Do not use `var` if `let` or `var` used in file.
+// Do not use `var` if `let` or `const` used in file.
 var index = 0;
 while (index < count) {
   observers[index](...args);
